@@ -45,6 +45,21 @@
   .band { height:200px; margin:0 0 32px; background: linear-gradient(160deg, #efe4cf 0%, #d9c7a6 55%, #f7f2e9 100%); background-size:cover; background-position:center; position:relative; overflow:hidden; }
   .band::after { content:""; position:absolute; inset:0; background: radial-gradient(300px circle at 75% 30%, rgba(255,253,248,.75), transparent 70%); }
   .band.photo { background-color:#d9c7a6; }
+  .poem-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap:18px; margin-top:12px; }
+  .pcard { border:1px solid #e3d9c8; background:#fffdf8; padding:0; text-align:left; cursor:pointer; font:inherit; color:var(--ink); transition: transform .35s, box-shadow .35s; }
+  .pcard:hover { transform: translateY(-5px); box-shadow: 0 16px 34px rgba(120,95,60,.18); }
+  .thumb { display:block; height:150px; background-size:cover; background-position:center; }
+  .t1 { background: radial-gradient(circle at 70% 30%, #ffe2a0 0%, transparent 42%), linear-gradient(160deg, #efe4cf, #c9ab7c); }
+  .t2 { background: radial-gradient(circle at 25% 70%, #fffdf8 0%, transparent 45%), linear-gradient(200deg, #f3ead9, #b9a07a); }
+  .t3 { background: radial-gradient(circle at 60% 25%, #fff6e4 0%, transparent 40%), linear-gradient(170deg, #e8dcc4, #a88d63); }
+  .t4 { background: radial-gradient(circle at 50% 80%, #ffe9c2 0%, transparent 50%), linear-gradient(190deg, #f4ecdd, #cdb48b); }
+  .pcard b { display:block; padding:14px 16px 4px; font-weight:normal; font-size:18px; line-height:1.3; }
+  .pcard small { display:block; padding:0 16px 16px; color:var(--muted); font:13px system-ui, sans-serif; }
+  .poem-view { position:fixed; inset:0; background:rgba(247,242,233,.97); z-index:10; overflow:auto; }
+  .poem-view[hidden] { display:none; }
+  .pv-inner { max-width:680px; margin:0 auto; padding:88px 24px 64px; }
+  .pv-close { position:fixed; top:16px; left:20px; background:none; border:none; color:var(--muted); font:inherit; cursor:pointer; z-index:11; }
+  .ptitle { font-weight:normal; font-size:30px; color:var(--glow); margin:0 0 12px; }
   @media (max-width: 480px) { .blocks { grid-template-columns: 1fr; } nav { top:10px; right:10px; } nav button { margin-left:8px; } }
 </style>
 </head>
@@ -139,8 +154,22 @@
   <button class="back" data-go="cover">← back to the lamp</button>
   <div class="band" style="background-image:url('photos/sky.jpg')"></div>
   <h2>Poems</h2>
+  <p>Tap a poem to open it.</p>
+  <div class="poem-grid">
+    <button class="pcard" data-poem="chirag"><span class="thumb t1"></span><b>मैं चिराग हूँ</b><small>Chirag, the lamp</small></button>
+    <button class="pcard" data-poem="warmth"><span class="thumb t2"></span><b>The Warmth That Finds You Unasked</b><small>happiness, returned</small></button>
+    <button class="pcard" data-poem="five"><span class="thumb t3"></span><b>Five Again</b><small>hope, and a heart beating again</small></button>
+    <button class="pcard" data-poem="happy"><span class="thumb t4"></span><b>Finding Happiness Again</b><small>full text to come</small></button>
+  </div>
 
-  <div class="poem">मैं कौन हूँ!
+  <div class="poem-view" id="poemView" hidden>
+    <button class="pv-close" id="pvClose">close ×</button>
+    <div class="pv-inner" id="pvBody"></div>
+  </div>
+
+  <template id="t-chirag">
+    <h3 class="ptitle">मैं चिराग हूँ</h3>
+    <div class="poem">मैं कौन हूँ!
 चिराग।
 क्या सच में अलादीन का चिराग?
 या जो हर अंधेरे को रोशन कर दे, वो चिराग।
@@ -176,8 +205,11 @@ But in the end I am happy, as I am.
 I am a lamp.
 For others, Aladdin's lamp,
 and for myself, simply a lamp.</span></div>
+  </template>
 
-  <div class="poem">The warmth that finds you unasked
+  <template id="t-warmth">
+    <h3 class="ptitle">The Warmth That Finds You Unasked</h3>
+    <div class="poem">The warmth that finds you unasked
 is the only kind that stays.
 You can request a hundred kindnesses —
 they arrive polite, and leave on time.
@@ -212,10 +244,11 @@ is less like fireworks
 and more like earth beneath my feet.
 The feeling of no distance —
 returned, after an eternity of it.</div>
+  </template>
 
-  <div class="poem">Five Again
-
-The one we missed yesterday
+  <template id="t-five">
+    <h3 class="ptitle">Five Again</h3>
+    <div class="poem">The one we missed yesterday
 will return tomorrow,
 and last forever.
 That day would feel like
@@ -229,6 +262,12 @@ I had lost something.
 And it's been long now.
 Something never meant to fade —
 but it did.</div>
+  </template>
+
+  <template id="t-happy">
+    <h3 class="ptitle">Finding Happiness Again</h3>
+    <div class="poem">Full text coming soon.</div>
+  </template>
 </section>
 
 <section id="contact">
@@ -256,6 +295,14 @@ but it did.</div>
     root.style.setProperty('--my', e.clientY + 'px');
   });
   document.getElementById('today').textContent = new Date().toLocaleDateString('en-AU', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+  const view = document.getElementById('poemView');
+  const pvBody = document.getElementById('pvBody');
+  document.querySelectorAll('.pcard').forEach(card => card.addEventListener('click', () => {
+    pvBody.innerHTML = document.getElementById('t-' + card.dataset.poem).innerHTML;
+    view.hidden = false;
+    view.scrollTop = 0;
+  }));
+  document.getElementById('pvClose').addEventListener('click', () => { view.hidden = true; });
   document.querySelectorAll('[data-go]').forEach(el => el.addEventListener('click', () => show(el.dataset.go)));
 </script>
 </body>
