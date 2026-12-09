@@ -30,6 +30,18 @@
   .poem .en { display:block; margin-top:14px; color:var(--muted); font-style:italic; }
   a { color:var(--glow); }
   .back { color:var(--muted); cursor:pointer; background:none; border:none; font:inherit; padding:0; margin-bottom:24px; }
+  .cover { position:relative; overflow:hidden; }
+  .glow { position:fixed; inset:0; pointer-events:none; z-index:0;
+    background: radial-gradient(420px circle at var(--mx,50%) var(--my,40%), rgba(246,200,103,.22), transparent 60%); transition: background .15s; }
+  .cover > * { position:relative; z-index:1; }
+  .chip { display:inline-block; border:1px solid #3a3229; border-radius:999px; padding:6px 14px; font:13px system-ui, sans-serif; color:var(--muted); margin:0 0 28px; }
+  .hi { margin:0; font-style:italic; color:var(--glow); }
+  .cover .tagline { max-width:520px; margin:0 0 36px; }
+  .block { display:flex; flex-direction:column; align-items:flex-start; gap:6px; text-align:left; font-size:18px; }
+  .block span { color:var(--glow); font:13px system-ui, sans-serif; }
+  .block small { color:var(--muted); font:13px system-ui, sans-serif; line-height:1.4; }
+  .block:hover small { color:#d9d1c3; }
+  .hint { margin-top:32px; font:13px system-ui, sans-serif; color:var(--muted); }
   @media (max-width: 480px) { .blocks { grid-template-columns: 1fr; } nav { top:10px; right:10px; } nav button { margin-left:8px; } }
 </style>
 </head>
@@ -43,15 +55,18 @@
 </nav>
 
 <section id="cover" class="cover active">
-  <div class="lamp"></div>
+  <div class="glow" aria-hidden="true"></div>
+  <p class="chip" id="today"></p>
+  <p class="hi">hi, I'm</p>
   <h1>Chirag Singh</h1>
-  <p>Chirag means lamp. Tap a light to explore.</p>
+  <p class="tagline">Chirag means lamp. I help brands and teams see what's working.</p>
   <div class="blocks">
-    <button class="block" data-go="about">About me</button>
-    <button class="block" data-go="work">My work</button>
-    <button class="block" data-go="poems">Poems</button>
-    <button class="block" data-go="contact">Let's talk</button>
+    <button class="block" data-go="about"><span>01</span>About me<small>story, education, skills</small></button>
+    <button class="block" data-go="work"><span>02</span>My work<small>four consulting projects</small></button>
+    <button class="block" data-go="poems"><span>03</span>Poems<small>three poems, one notebook</small></button>
+    <button class="block" data-go="contact"><span>04</span>Let's talk<small>open to roles in Melbourne</small></button>
   </div>
+  <p class="hint">move your cursor · tap a block</p>
 </section>
 
 <section id="about">
@@ -228,6 +243,12 @@ but it did.</div>
     document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.go === id));
     window.scrollTo(0, 0);
   }
+  const root = document.documentElement;
+  document.addEventListener('mousemove', e => {
+    root.style.setProperty('--mx', e.clientX + 'px');
+    root.style.setProperty('--my', e.clientY + 'px');
+  });
+  document.getElementById('today').textContent = new Date().toLocaleDateString('en-AU', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
   document.querySelectorAll('[data-go]').forEach(el => el.addEventListener('click', () => show(el.dataset.go)));
 </script>
 </body>
