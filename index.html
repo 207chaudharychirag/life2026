@@ -42,6 +42,9 @@
   .block small { color:var(--muted); font:13px system-ui, sans-serif; line-height:1.4; }
   .block:hover small { color:#4a4339; }
   .hint { margin-top:32px; font:13px system-ui, sans-serif; color:var(--muted); }
+  .band { height:200px; margin:0 0 32px; background: linear-gradient(160deg, #efe4cf 0%, #d9c7a6 55%, #f7f2e9 100%); background-size:cover; background-position:center; position:relative; overflow:hidden; }
+  .band::after { content:""; position:absolute; inset:0; background: radial-gradient(300px circle at 75% 30%, rgba(255,253,248,.75), transparent 70%); }
+  .band.photo { background-color:#d9c7a6; }
   @media (max-width: 480px) { .blocks { grid-template-columns: 1fr; } nav { top:10px; right:10px; } nav button { margin-left:8px; } }
 </style>
 </head>
@@ -71,6 +74,7 @@
 
 <section id="about">
   <button class="back" data-go="cover">← back to the lamp</button>
+  <div class="band" style="background-image:url('photos/about.jpg')"></div>
   <h2>About me</h2>
   <p>Delhi to Melbourne. English Honours to MBA. Warehouse floor to boardroom. Every chapter added a new lens, and together they give me range, grit and a people-first way of thinking.</p>
   <p>I'm open to business analyst, marketing, brand and digital roles in Melbourne, where data and people meet.</p>
@@ -105,6 +109,7 @@
 
 <section id="work">
   <button class="back" data-go="cover">← back to the lamp</button>
+  <div class="band" style="background-image:url('photos/work.jpg')"></div>
   <h2>My work</h2>
   <p>Four consulting and innovation projects from my MBA, each with real organisations and real problems.</p>
   <div class="blocks" style="grid-template-columns: repeat(3, 1fr); margin-bottom:24px;">
@@ -132,6 +137,7 @@
 
 <section id="poems">
   <button class="back" data-go="cover">← back to the lamp</button>
+  <div class="band" style="background-image:url('photos/sky.jpg')"></div>
   <h2>Poems</h2>
 
   <div class="poem">मैं कौन हूँ!
@@ -227,6 +233,7 @@ but it did.</div>
 
 <section id="contact">
   <button class="back" data-go="cover">← back to the lamp</button>
+  <div class="band" style="background-image:url('photos/contact.jpg')"></div>
   <h2>Let's talk</h2>
   <p>I'm open to business analyst, marketing, brand and digital strategy roles in Melbourne. Let's talk about where your team is heading.</p>
   <p>
