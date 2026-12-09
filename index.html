@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chirag Singh · Lamp</title>
+<style>
+  :root { --ink:#f5efe4; --glow:#f6c867; --muted:#a79f92; --bg:#100e0c; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family: Georgia, "Times New Roman", serif; min-height:100vh; }
+  section { min-height:100vh; padding:80px 24px; display:none; max-width:880px; margin:0 auto; }
+  section.active { display:block; }
+  nav { position:fixed; top:16px; right:20px; font: 14px system-ui, sans-serif; z-index:5; }
+  nav button { background:none; border:none; color:var(--muted); cursor:pointer; margin-left:14px; font:inherit; }
+  nav button:hover, nav button.on { color:var(--glow); }
+  .cover { display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
+  .lamp { width:120px; height:120px; border-radius:50%; background: radial-gradient(circle, var(--glow) 0%, rgba(246,200,103,.25) 40%, transparent 70%); animation: pulse 4s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity:.7; transform:scale(.96); } }
+  .cover h1 { font-weight:normal; font-size:44px; margin:24px 0 8px; }
+  .cover p { color:var(--muted); margin:0 0 36px; }
+  .blocks { display:grid; grid-template-columns: repeat(2, 160px); gap:14px; }
+  .block { border:1px solid #3a3229; padding:22px 10px; background:#17130f; color:var(--ink); cursor:pointer; font:inherit; transition: border-color .3s, box-shadow .3s; }
+  .block:hover { border-color:var(--glow); box-shadow:0 0 24px rgba(246,200,103,.35); }
+  h2 { font-weight:normal; font-size:34px; margin:0 0 18px; color:var(--glow); }
+  p, li { line-height:1.7; color:#d9d1c3; }
+  .card { border:1px solid #3a3229; padding:22px; margin:14px 0; background:#17130f; }
+  .card h3 { margin:0 0 6px; font-weight:normal; font-size:20px; }
+  .tag { color:var(--muted); font-size:14px; }
+  .poem { white-space:pre-line; line-height:1.9; border-left:2px solid var(--glow); padding-left:18px; margin:28px 0; color:#e8e0d2; }
+  .poem .en { display:block; margin-top:14px; color:var(--muted); font-style:italic; }
+  a { color:var(--glow); }
+  .back { color:var(--muted); cursor:pointer; background:none; border:none; font:inherit; padding:0; margin-bottom:24px; }
+  @media (max-width: 480px) { .blocks { grid-template-columns: 1fr; } nav { top:10px; right:10px; } nav button { margin-left:8px; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <button data-go="about">About</button>
+  <button data-go="work">Work</button>
+  <button data-go="poems">Poems</button>
+  <button data-go="contact">Contact</button>
+</nav>
+
+<section id="cover" class="cover active">
+  <div class="lamp"></div>
+  <h1>Chirag Singh</h1>
+  <p>Chirag means lamp. Tap a light to explore.</p>
+  <div class="blocks">
+    <button class="block" data-go="about">About me</button>
+    <button class="block" data-go="work">My work</button>
+    <button class="block" data-go="poems">Poems</button>
+    <button class="block" data-go="contact">Let's talk</button>
+  </div>
+</section>
+
+<section id="about">
+  <button class="back" data-go="cover">← back to the lamp</button>
+  <h2>About me</h2>
+  <p>Delhi to Melbourne. English Honours to MBA. Warehouse floor to boardroom. Every chapter added a new lens, and together they give me range, grit and a people-first way of thinking.</p>
+  <p>I'm open to business analyst, marketing, brand and digital roles in Melbourne, where data and people meet.</p>
+  <div class="card">
+    <h3>MBA, RMIT University</h3>
+    <div class="tag">Melbourne · 2024 – 2026 · Completed</div>
+    <p>Focus on digital transformation, strategy and leadership.</p>
+  </div>
+  <div class="card">
+    <h3>Bachelor of Arts (Honours), English</h3>
+    <div class="tag">FIMT, GGSIPU · Delhi, India · 2019 – 2022</div>
+    <p>Critical analysis, communication and turning complex ideas into clear stories.</p>
+  </div>
+  <div class="card">
+    <h3>Experience</h3>
+    <p>Woolworths Group, Online Team Member (2024 – present) · Linfox, Warehouse Associate (2024 – 2025) · Hyundai Motor India, Brand Experience Associate (2019 – 2020) · HP Premium Laptops, Event Marketing Representative (2019 – 2020)</p>
+  </div>
+  <div class="card">
+    <h3>Certifications</h3>
+    <p>Data Analytics Job Simulation, Deloitte Australia (Forage, 2025) · Job Simulation Program, Goldman Sachs (Forage, 2025)</p>
+  </div>
+  <div class="card">
+    <h3>What I bring</h3>
+    <p>Turning messy operational and customer data into clear decisions. I connect the analyst's numbers to the marketer's story, so the recommendation is both right and easy to act on.</p>
+  </div>
+  <div class="card">
+    <h3>What drives me</h3>
+    <p>Making things clearer for the people around me, and building work that lasts, like a lamp that keeps lighting the room.</p>
+  </div>
+  <p class="tag">Availability: immediate · Full working rights in Australia</p>
+</section>
+
+<section id="work">
+  <button class="back" data-go="cover">← back to the lamp</button>
+  <h2>My work</h2>
+  <p>Four consulting and innovation projects from my MBA, each with real organisations and real problems.</p>
+  <div class="blocks" style="grid-template-columns: repeat(3, 1fr); margin-bottom:24px;">
+    <button class="block" data-go="work">01 · Consulting</button>
+    <button class="block" data-go="about">02 · Simulations</button>
+    <button class="block" data-go="poems">03 · Poems</button>
+  </div>
+  <div class="card">
+    <h3>Life Saving Victoria: Digital Transformation Strategy</h3>
+    <p>Led a 5-person team to analyse pain points and propose a multi-phase roadmap covering customer experience, technology and operations. Presented to senior stakeholders.</p>
+  </div>
+  <div class="card">
+    <h3>Cargill: AI-Enabled Supply Chain Consulting</h3>
+    <p>Stakeholder mapping and governance assessment for a global agribusiness, with recommendations for using AI to improve forecasting and reduce waste.</p>
+  </div>
+  <div class="card">
+    <h3>RMIT MBA: Product Innovation</h3>
+    <p>Reframed the MBA as a digital product. Primary research with 30+ current students and benchmarking across 8 competitor programs, leading to an AI feature roadmap.</p>
+  </div>
+  <div class="card">
+    <h3>RMIT MBA: Digital Entrepreneurship Ventures</h3>
+    <p>Developed two digital business concepts to pitch-ready stage, with lean models, market sizing and competitor analysis.</p>
+  </div>
+</section>
+
+<section id="poems">
+  <button class="back" data-go="cover">← back to the lamp</button>
+  <h2>Poems</h2>
+
+  <div class="poem">मैं कौन हूँ!
+चिराग।
+क्या सच में अलादीन का चिराग?
+या जो हर अंधेरे को रोशन कर दे, वो चिराग।
+
+न वो उदास था, न वो परेशान था,
+बस एक खुश-सा बच्चा,
+जो कभी ना नहीं कह सका।
+
+पर मेरी रोशनी का क्या,
+मुझे मेरा चिराग कब मिलेगा।
+
+कहाँ गई मेरी खुशी, कहाँ गया मेरा बचपन,
+कहाँ खो गया वो चिराग जिसे मैं वापस पाना चाहता हूँ।
+
+वो चिराग जो खुद के लिए सबसे बड़ा सहारा था,
+रोशनी का ज़रिया था।
+
+पर अंत में मैं खुश हूँ, जैसा हूँ वैसा हूँ।
+मैं चिराग हूँ।
+लोगों के लिए अलादीन का चिराग,
+और खुद के लिए सिर्फ़ चिराग।
+<span class="en">Who am I? Chirag.
+Is it really Aladdin's lamp?
+Or the one that lights up every darkness?
+He wasn't sad, wasn't troubled,
+just a happy child who could never say no.
+But what about my light? When will I find my lamp?
+Where did my happiness go, where did my childhood go,
+where is the lamp I want back?
+The lamp that was my greatest support,
+the source of light for myself.
+But in the end I am happy, as I am.
+I am a lamp.
+For others, Aladdin's lamp,
+and for myself, simply a lamp.</span></div>
+
+  <div class="poem">The warmth that finds you unasked
+is the only kind that stays.
+You can request a hundred kindnesses —
+they arrive polite, and leave on time.
+But the one that comes on its own,
+chosen freely, out of nowhere —
+that one melts something
+you didn't know had frozen.
+Happiness, I've learned,
+rarely knocks where you're waiting.
+It walks in through a door
+you didn't know you'd left open —
+and suddenly, no distance.
+
+Somewhere along the way, it fell silent.
+Not lost in a single day —
+it waned slowly, courteously,
+and I was too consumed with becoming someone
+to notice what had ceased to follow.
+I still laughed at jokes.
+That is how artfully the hollowness hid.
+Then warmth found me — unsummoned.
+Not requested, not earned, not performed for.
+Bestowed, freely, out of nowhere.
+And it thawed something
+I never knew had frozen.
+That was when I understood:
+it was never gone, only entombed —
+awaiting one uninvited kindness
+to beckon it back to the surface.
+Happiness, reclaimed,
+is less like fireworks
+and more like earth beneath my feet.
+The feeling of no distance —
+returned, after an eternity of it.</div>
+
+  <div class="poem">Five Again
+
+The one we missed yesterday
+will return tomorrow,
+and last forever.
+That day would feel like
+you are five again —
+just happy to be alive.
+Your heart will beat,
+but in ways it never has,
+in ways you didn't think it could.
+Growing up, I realised
+I had lost something.
+And it's been long now.
+Something never meant to fade —
+but it did.</div>
+</section>
+
+<section id="contact">
+  <button class="back" data-go="cover">← back to the lamp</button>
+  <h2>Let's talk</h2>
+  <p>I'm open to business analyst, marketing, brand and digital strategy roles in Melbourne. Let's talk about where your team is heading.</p>
+  <p>
+    <a href="mailto:207chaudharychirag@gmail.com">207chaudharychirag@gmail.com</a><br>
+    +61 425 196 399<br>
+    <a href="https://www.linkedin.com/in/chirag-singh-292193186">LinkedIn</a>
+  </p>
+  <p class="tag">Melbourne, VIC, Australia</p>
+</section>
+
+<script>
+  function show(id) {
+    document.querySelectorAll('section').forEach(s => s.classList.toggle('active', s.id === id));
+    document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.go === id));
+    window.scrollTo(0, 0);
+  }
+  document.querySelectorAll('[data-go]').forEach(el => el.addEventListener('click', () => show(el.dataset.go)));
+</script>
+</body>
+</html>
