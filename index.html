@@ -4,162 +4,162 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chirag Singh · Lamp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root { --ink:#2a2620; --glow:#b8925a; --muted:#7d7466; --bg:#f7f2e9; }
-  * { box-sizing: border-box; }
-  body { margin:0; background: radial-gradient(900px circle at 50% 0%, #fffdf8 0%, rgba(255,253,248,0) 70%), var(--bg); color:var(--ink); font-family: Georgia, "Times New Roman", serif; min-height:100vh; }
-  section { min-height:100vh; padding:80px 24px; display:none; max-width:880px; margin:0 auto; }
-  section.active { display:block; }
-  nav { position:fixed; top:16px; right:20px; font: 14px system-ui, sans-serif; z-index:5; }
-  nav button { background:none; border:none; color:var(--muted); cursor:pointer; margin-left:14px; font:inherit; }
-  nav button:hover, nav button.on { color:var(--glow); }
-  .cover { display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
-  .lamp { width:120px; height:120px; border-radius:50%; background: radial-gradient(circle, var(--glow) 0%, rgba(184,146,90,.22) 40%, transparent 70%); animation: pulse 4s ease-in-out infinite; }
-  @keyframes pulse { 50% { opacity:.7; transform:scale(.96); } }
-  .cover h1 { font-weight:normal; font-size:44px; margin:24px 0 8px; }
-  .cover p { color:var(--muted); margin:0 0 36px; }
-  .blocks { display:grid; grid-template-columns: repeat(2, 160px); gap:14px; }
-  .block { border:1px solid #e3d9c8; padding:22px 10px; background:#fffdf8; color:var(--ink); cursor:pointer; font:inherit; transition: border-color .3s, box-shadow .3s; }
-  .block:hover { border-color:var(--glow); box-shadow:0 0 24px rgba(184,146,90,.3); }
-  h2 { font-weight:normal; font-size:34px; margin:0 0 18px; color:var(--glow); }
-  p, li { line-height:1.7; color:#4a4339; }
-  .card { border:1px solid #e3d9c8; padding:22px; margin:14px 0; background:#fffdf8; }
-  .card h3 { margin:0 0 6px; font-weight:normal; font-size:20px; }
-  .tag { color:var(--muted); font-size:14px; }
-  .poem { white-space:pre-line; line-height:1.9; border-left:2px solid var(--glow); padding-left:18px; margin:28px 0; color:#2a2620; }
-  .poem .en { display:block; margin-top:14px; color:var(--muted); font-style:italic; }
-  a { color:var(--glow); }
-  .back { color:var(--muted); cursor:pointer; background:none; border:none; font:inherit; padding:0; margin-bottom:24px; }
-  .cover { position:relative; overflow:hidden; }
-  .glow { position:fixed; inset:0; pointer-events:none; z-index:0;
-    background: radial-gradient(420px circle at var(--mx,50%) var(--my,40%), rgba(184,146,90,.18), transparent 60%); transition: background .15s; }
-  .cover > * { position:relative; z-index:1; }
-  .chip { display:inline-block; border:1px solid #e3d9c8; border-radius:999px; padding:6px 14px; font:13px system-ui, sans-serif; color:var(--muted); margin:0 0 28px; }
-  .hi { margin:0; font-style:italic; color:var(--glow); }
-  .cover .tagline { max-width:520px; margin:0 0 36px; }
-  .block { display:flex; flex-direction:column; align-items:flex-start; gap:6px; text-align:left; font-size:18px; }
-  .block span { color:var(--glow); font:13px system-ui, sans-serif; }
-  .block small { color:var(--muted); font:13px system-ui, sans-serif; line-height:1.4; }
-  .block:hover small { color:#4a4339; }
-  .hint { margin-top:32px; font:13px system-ui, sans-serif; color:var(--muted); }
-  .band { height:200px; margin:0 0 32px; background: linear-gradient(160deg, #efe4cf 0%, #d9c7a6 55%, #f7f2e9 100%); background-size:cover; background-position:center; position:relative; overflow:hidden; }
-  .band::after { content:""; position:absolute; inset:0; background: radial-gradient(300px circle at 75% 30%, rgba(255,253,248,.75), transparent 70%); }
-  .band.photo { background-color:#d9c7a6; }
-  .poem-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap:18px; margin-top:12px; }
-  .pcard { border:1px solid #e3d9c8; background:#fffdf8; padding:0; text-align:left; cursor:pointer; font:inherit; color:var(--ink); transition: transform .35s, box-shadow .35s; }
-  .pcard:hover { transform: translateY(-5px); box-shadow: 0 16px 34px rgba(120,95,60,.18); }
-  .thumb { display:block; height:150px; background-size:cover; background-position:center; }
-  .t1 { background: radial-gradient(circle at 70% 30%, #ffe2a0 0%, transparent 42%), linear-gradient(160deg, #efe4cf, #c9ab7c); }
-  .t2 { background: radial-gradient(circle at 25% 70%, #fffdf8 0%, transparent 45%), linear-gradient(200deg, #f3ead9, #b9a07a); }
-  .t3 { background: radial-gradient(circle at 60% 25%, #fff6e4 0%, transparent 40%), linear-gradient(170deg, #e8dcc4, #a88d63); }
-  .t4 { background: radial-gradient(circle at 50% 80%, #ffe9c2 0%, transparent 50%), linear-gradient(190deg, #f4ecdd, #cdb48b); }
-  .pcard b { display:block; padding:14px 16px 4px; font-weight:normal; font-size:18px; line-height:1.3; }
-  .pcard small { display:block; padding:0 16px 16px; color:var(--muted); font:13px system-ui, sans-serif; }
-  .poem-view { position:fixed; inset:0; background:rgba(247,242,233,.97); z-index:10; overflow:auto; }
+  :root { --ink:#2a2620; --muted:#7d7466; --bg:#f7f2e9; --paper:#fffdf8; --line:#e3d9c8; --gold:#b8925a; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:Inter, system-ui, sans-serif; line-height:1.65; min-height:100vh; }
+  h1,h2,h3 { font-family:"Cormorant Garamond", Georgia, serif; font-weight:400; margin:0; line-height:1.05; }
+  p { margin:0 0 16px; color:#4a4339; }
+  a { color:var(--gold); }
+  section { display:none; min-height:100vh; }
+  section.active { display:block; animation: rise .6s ease both; }
+  @keyframes rise { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
+
+  nav { position:fixed; inset:0 0 auto 0; z-index:20; display:flex; justify-content:space-between; align-items:center; padding:18px 28px; backdrop-filter:blur(10px); background:rgba(247,242,233,.7); border-bottom:1px solid var(--line); }
+  nav .mark { font-family:"Cormorant Garamond", serif; font-size:22px; font-style:italic; color:var(--ink); cursor:pointer; }
+  nav .links button { background:none; border:none; font:14px Inter, sans-serif; color:var(--muted); cursor:pointer; margin-left:22px; padding:4px 0; border-bottom:1px solid transparent; }
+  nav .links button:hover, nav .links button.on { color:var(--ink); border-bottom-color:var(--gold); }
+
+  .cover { position:relative; padding:120px 28px 64px; max-width:1180px; margin:0 auto; }
+  .glow { position:fixed; inset:0; pointer-events:none; z-index:0; background:radial-gradient(520px circle at var(--mx,60%) var(--my,30%), rgba(184,146,90,.16), transparent 60%); }
+  .cover > *:not(.glow) { position:relative; z-index:1; }
+  .eyebrow { font:13px Inter, sans-serif; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); margin-bottom:18px; }
+  .cover h1 { font-size:clamp(64px, 11vw, 150px); letter-spacing:-.02em; }
+  .cover h1 em { color:var(--gold); }
+  .tagline { font-family:"Cormorant Garamond", serif; font-size:clamp(22px, 2.6vw, 30px); color:#4a4339; max-width:640px; margin:22px 0 48px; font-style:italic; }
+  .tiles { display:grid; grid-template-columns:repeat(4, 1fr); gap:14px; }
+  .tile { position:relative; height:300px; border:0; padding:0; overflow:hidden; cursor:pointer; background:var(--paper); color:#fff; text-align:left; }
+  .tile img { width:100%; height:100%; object-fit:cover; transition:transform .8s cubic-bezier(.2,.7,.2,1); display:block; }
+  .tile::after { content:""; position:absolute; inset:0; background:linear-gradient(to top, rgba(20,15,8,.7), transparent 55%); }
+  .tile .lbl { position:absolute; left:18px; right:18px; bottom:16px; z-index:1; transform:translateY(6px); transition:transform .5s; }
+  .tile .lbl b { display:block; font:400 30px "Cormorant Garamond", serif; }
+  .tile .lbl small { font:13px Inter, sans-serif; opacity:.85; }
+  .tile:hover img { transform:scale(1.07); }
+  .tile:hover .lbl { transform:none; }
+  .hint { margin-top:22px; font:13px Inter, sans-serif; color:var(--muted); }
+
+  .hero { position:relative; height:46vh; min-height:300px; overflow:hidden; margin-top:64px; }
+  .hero img { width:100%; height:100%; object-fit:cover; display:block; }
+  .hero::after { content:""; position:absolute; inset:0; background:linear-gradient(to top, rgba(247,242,233,1) 0%, rgba(247,242,233,0) 60%); }
+  .wrap { max-width:1000px; margin:-80px auto 0; padding:0 28px 80px; position:relative; z-index:2; }
+  .back { background:none; border:none; font:14px Inter, sans-serif; color:var(--muted); cursor:pointer; padding:0; margin-bottom:18px; }
+  .wrap h2 { font-size:clamp(48px, 7vw, 84px); margin-bottom:18px; }
+  .lead { font-family:"Cormorant Garamond", serif; font-size:24px; font-style:italic; color:var(--ink); max-width:680px; }
+
+  .cards { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:18px; margin-top:36px; }
+  .card { background:var(--paper); border:1px solid var(--line); padding:28px; transition:transform .4s, box-shadow .4s; }
+  .card:hover { transform:translateY(-4px); box-shadow:0 18px 40px rgba(120,95,60,.14); }
+  .card .num { font:13px Inter, sans-serif; color:var(--gold); letter-spacing:.1em; }
+  .card h3 { font-size:28px; margin:8px 0 10px; }
+  .card .tag { font:13px Inter, sans-serif; color:var(--muted); margin-bottom:12px; }
+  .card p { font-size:15px; }
+
+  .poem-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:18px; margin-top:36px; }
+  .pcard { border:1px solid var(--line); background:var(--paper); padding:0; text-align:left; cursor:pointer; font:inherit; color:var(--ink); transition:transform .4s, box-shadow .4s; }
+  .pcard:hover { transform:translateY(-5px); box-shadow:0 16px 34px rgba(120,95,60,.18); }
+  .thumb { display:block; height:180px; background-size:cover; background-position:center; }
+  .t1 { background:linear-gradient(160deg,#efe4cf,#c9ab7c); }
+  .t2 { background:linear-gradient(200deg,#f3ead9,#b9a07a); }
+  .t3 { background:linear-gradient(170deg,#e8dcc4,#a88d63); }
+  .t4 { background:linear-gradient(190deg,#f4ecdd,#cdb48b); }
+  .pcard b { display:block; padding:16px 18px 4px; font:400 24px "Cormorant Garamond", serif; line-height:1.2; }
+  .pcard small { display:block; padding:0 18px 18px; color:var(--muted); font-size:13px; }
+
+  .poem-view { position:fixed; inset:0; background:rgba(247,242,233,.97); z-index:30; overflow:auto; }
   .poem-view[hidden] { display:none; }
-  .pv-inner { max-width:680px; margin:0 auto; padding:88px 24px 64px; }
-  .pv-close { position:fixed; top:16px; left:20px; background:none; border:none; color:var(--muted); font:inherit; cursor:pointer; z-index:11; }
-  .ptitle { font-weight:normal; font-size:30px; color:var(--glow); margin:0 0 12px; }
-  @media (max-width: 480px) { .blocks { grid-template-columns: 1fr; } nav { top:10px; right:10px; } nav button { margin-left:8px; } }
+  .pv-inner { max-width:680px; margin:0 auto; padding:96px 24px 64px; }
+  .pv-close { position:fixed; top:18px; left:24px; background:none; border:none; color:var(--muted); font:14px Inter, sans-serif; cursor:pointer; z-index:31; }
+  .ptitle { font:400 46px "Cormorant Garamond", serif; color:var(--ink); margin:0 0 22px; }
+  .poem { white-space:pre-line; font-family:"Cormorant Garamond", serif; font-size:21px; line-height:1.75; border-left:2px solid var(--gold); padding-left:22px; color:#3a342b; }
+  .poem .en { display:block; margin-top:16px; color:var(--muted); font-style:italic; font-size:18px; }
+
+  .contact-big { font-size:clamp(60px, 9vw, 120px); font-style:italic; color:var(--gold); }
+  .buttons { display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
+  .btn { display:inline-block; padding:14px 22px; border:1px solid var(--ink); color:var(--ink); text-decoration:none; font:14px Inter, sans-serif; transition:background .3s, color .3s; }
+  .btn:hover { background:var(--ink); color:var(--paper); }
+
+  .footer { text-align:center; font:13px Inter, sans-serif; color:var(--muted); padding:40px 0 60px; }
+  @media (max-width: 900px) { .tiles { grid-template-columns:1fr 1fr; } .tile { height:240px; } }
+  @media (max-width: 480px) { nav { padding:14px 16px; } nav .links button { margin-left:12px; font-size:13px; } .tiles { grid-template-columns:1fr; } .tile { height:200px; } .wrap { padding:0 18px 60px; } }
 </style>
 </head>
 <body>
 
+<div class="glow" aria-hidden="true"></div>
+
 <nav>
-  <button data-go="about">About</button>
-  <button data-go="work">Work</button>
-  <button data-go="poems">Poems</button>
-  <button data-go="contact">Contact</button>
+  <span class="mark" data-go="cover">Chirag Singh</span>
+  <div class="links">
+    <button data-go="about">About</button>
+    <button data-go="work">Work</button>
+    <button data-go="poems">Poems</button>
+    <button data-go="contact">Contact</button>
+  </div>
 </nav>
 
-<section id="cover" class="cover active">
-  <div class="glow" aria-hidden="true"></div>
-  <p class="chip" id="today"></p>
-  <p class="hi">hi, I'm</p>
-  <h1>Chirag Singh</h1>
-  <p class="tagline">Chirag means lamp. I help brands and teams see what's working.</p>
-  <div class="blocks">
-    <button class="block" data-go="about"><span>01</span>About me<small>story, education, skills</small></button>
-    <button class="block" data-go="work"><span>02</span>My work<small>four consulting projects</small></button>
-    <button class="block" data-go="poems"><span>03</span>Poems<small>three poems, one notebook</small></button>
-    <button class="block" data-go="contact"><span>04</span>Let's talk<small>open to roles in Melbourne</small></button>
+<section id="cover" class="active">
+  <div class="cover">
+    <p class="eyebrow" id="today"></p>
+    <h1>Chirag <em>Singh</em></h1>
+    <p class="tagline">Chirag means lamp. I help brands and teams see what's working, and I write the words that keep people company.</p>
+    <div class="tiles">
+      <button class="tile" data-go="about"><img src="photos/about.jpg" alt=""><span class="lbl"><b>About</b><small>story, education, skills</small></span></button>
+      <button class="tile" data-go="work"><img src="photos/work.jpg" alt=""><span class="lbl"><b>Work</b><small>four consulting projects</small></span></button>
+      <button class="tile" data-go="poems"><img src="photos/sky.jpg" alt=""><span class="lbl"><b>Poems</b><small>three poems and one more</small></span></button>
+      <button class="tile" data-go="contact"><img src="photos/contact.jpg" alt=""><span class="lbl"><b>Let's talk</b><small>open to roles in Melbourne</small></span></button>
+    </div>
+    <p class="hint">move your cursor · tap a tile</p>
   </div>
-  <p class="hint">move your cursor · tap a block</p>
 </section>
 
 <section id="about">
-  <button class="back" data-go="cover">← back to the lamp</button>
-  <div class="band" style="background-image:url('photos/about.jpg')"></div>
-  <h2>About me</h2>
-  <p>Delhi to Melbourne. English Honours to MBA. Warehouse floor to boardroom. Every chapter added a new lens, and together they give me range, grit and a people-first way of thinking.</p>
-  <p>I'm open to business analyst, marketing, brand and digital roles in Melbourne, where data and people meet.</p>
-  <div class="card">
-    <h3>MBA, RMIT University</h3>
-    <div class="tag">Melbourne · 2024 – 2026 · Completed</div>
-    <p>Focus on digital transformation, strategy and leadership.</p>
+  <div class="hero"><img src="photos/about.jpg" alt=""></div>
+  <div class="wrap">
+    <button class="back" data-go="cover">← back</button>
+    <h2>About me</h2>
+    <p class="lead">Delhi to Melbourne. English Honours to MBA. Warehouse floor to boardroom. Every chapter added a new lens.</p>
+    <p style="margin-top:22px">I'm open to business analyst, marketing, brand and digital roles in Melbourne, where data and people meet.</p>
+    <div class="cards">
+      <div class="card"><span class="num">01 · EDUCATION</span><h3>MBA, RMIT University</h3><div class="tag">Melbourne · 2024 – 2026 · Completed</div><p>Focus on digital transformation, strategy and leadership.</p></div>
+      <div class="card"><span class="num">02 · EDUCATION</span><h3>BA (Honours), English</h3><div class="tag">FIMT, GGSIPU · Delhi · 2019 – 2022</div><p>Critical analysis, communication and turning complex ideas into clear stories.</p></div>
+      <div class="card"><span class="num">03 · EXPERIENCE</span><h3>Woolworths Group</h3><div class="tag">Online Team Member · 2024 – present</div><p>Picking and fulfilling 200+ orders a day at 98%+ accuracy.</p></div>
+      <div class="card"><span class="num">04 · EXPERIENCE</span><h3>Hyundai &amp; HP</h3><div class="tag">Brand experience, New Delhi · 2019 – 2020</div><p>On-ground activations and event marketing at India's busiest airport.</p></div>
+      <div class="card"><span class="num">05 · CERTIFICATIONS</span><h3>Deloitte &amp; Goldman Sachs</h3><div class="tag">Forage job simulations · 2025</div><p>Data modelling, Tableau, risk analysis and critical thinking.</p></div>
+      <div class="card"><span class="num">06 · WHAT I BRING</span><h3>Data into decisions</h3><div class="tag">Analytics + storytelling</div><p>I connect the analyst's numbers to the marketer's story, so the recommendation is right and easy to act on.</p></div>
+    </div>
   </div>
-  <div class="card">
-    <h3>Bachelor of Arts (Honours), English</h3>
-    <div class="tag">FIMT, GGSIPU · Delhi, India · 2019 – 2022</div>
-    <p>Critical analysis, communication and turning complex ideas into clear stories.</p>
-  </div>
-  <div class="card">
-    <h3>Experience</h3>
-    <p>Woolworths Group, Online Team Member (2024 – present) · Linfox, Warehouse Associate (2024 – 2025) · Hyundai Motor India, Brand Experience Associate (2019 – 2020) · HP Premium Laptops, Event Marketing Representative (2019 – 2020)</p>
-  </div>
-  <div class="card">
-    <h3>Certifications</h3>
-    <p>Data Analytics Job Simulation, Deloitte Australia (Forage, 2025) · Job Simulation Program, Goldman Sachs (Forage, 2025)</p>
-  </div>
-  <div class="card">
-    <h3>What I bring</h3>
-    <p>Turning messy operational and customer data into clear decisions. I connect the analyst's numbers to the marketer's story, so the recommendation is both right and easy to act on.</p>
-  </div>
-  <div class="card">
-    <h3>What drives me</h3>
-    <p>Making things clearer for the people around me, and building work that lasts, like a lamp that keeps lighting the room.</p>
-  </div>
-  <p class="tag">Availability: immediate · Full working rights in Australia</p>
 </section>
 
 <section id="work">
-  <button class="back" data-go="cover">← back to the lamp</button>
-  <div class="band" style="background-image:url('photos/work.jpg')"></div>
-  <h2>My work</h2>
-  <p>Four consulting and innovation projects from my MBA, each with real organisations and real problems.</p>
-  <div class="blocks" style="grid-template-columns: repeat(3, 1fr); margin-bottom:24px;">
-    <button class="block" data-go="work">01 · Consulting</button>
-    <button class="block" data-go="about">02 · Simulations</button>
-    <button class="block" data-go="poems">03 · Poems</button>
-  </div>
-  <div class="card">
-    <h3>Life Saving Victoria: Digital Transformation Strategy</h3>
-    <p>Led a 5-person team to analyse pain points and propose a multi-phase roadmap covering customer experience, technology and operations. Presented to senior stakeholders.</p>
-  </div>
-  <div class="card">
-    <h3>Cargill: AI-Enabled Supply Chain Consulting</h3>
-    <p>Stakeholder mapping and governance assessment for a global agribusiness, with recommendations for using AI to improve forecasting and reduce waste.</p>
-  </div>
-  <div class="card">
-    <h3>RMIT MBA: Product Innovation</h3>
-    <p>Reframed the MBA as a digital product. Primary research with 30+ current students and benchmarking across 8 competitor programs, leading to an AI feature roadmap.</p>
-  </div>
-  <div class="card">
-    <h3>RMIT MBA: Digital Entrepreneurship Ventures</h3>
-    <p>Developed two digital business concepts to pitch-ready stage, with lean models, market sizing and competitor analysis.</p>
+  <div class="hero"><img src="photos/work.jpg" alt=""></div>
+  <div class="wrap">
+    <button class="back" data-go="cover">← back</button>
+    <h2>My work</h2>
+    <p class="lead">Four consulting and innovation projects from my MBA, each with a real organisation and a real problem.</p>
+    <div class="cards">
+      <div class="card"><span class="num">01</span><h3>Life Saving Victoria</h3><div class="tag">Digital transformation strategy</div><p>Led a 5-person team to analyse pain points and propose a multi-phase roadmap across customer experience, technology and operations. Presented to senior stakeholders.</p></div>
+      <div class="card"><span class="num">02</span><h3>Cargill</h3><div class="tag">AI-enabled supply chain consulting</div><p>Stakeholder mapping and governance assessment for a global agribusiness, with recommendations for AI in forecasting and waste reduction.</p></div>
+      <div class="card"><span class="num">03</span><h3>RMIT MBA: Product Innovation</h3><div class="tag">Primary research · 30+ students</div><p>Reframed the MBA as a digital product, benchmarked 8 competitor programs and proposed an AI feature roadmap.</p></div>
+      <div class="card"><span class="num">04</span><h3>RMIT MBA: Ventures</h3><div class="tag">Digital entrepreneurship</div><p>Developed two digital business concepts to pitch-ready stage, with lean models, market sizing and competitor analysis.</p></div>
+    </div>
   </div>
 </section>
 
 <section id="poems">
-  <button class="back" data-go="cover">← back to the lamp</button>
-  <div class="band" style="background-image:url('photos/sky.jpg')"></div>
-  <h2>Poems</h2>
-  <p>Tap a poem to open it.</p>
-  <div class="poem-grid">
-    <button class="pcard" data-poem="chirag"><span class="thumb t1" style="background-image:url('photos/thumb1.jpg')"></span><b>मैं चिराग हूँ</b><small>Chirag, the lamp</small></button>
-    <button class="pcard" data-poem="warmth"><span class="thumb t2" style="background-image:url('photos/thumb2.jpg')"></span><b>The Warmth That Finds You Unasked</b><small>happiness, returned</small></button>
-    <button class="pcard" data-poem="five"><span class="thumb t3" style="background-image:url('photos/thumb3.jpg')"></span><b>Five Again</b><small>hope, and a heart beating again</small></button>
-    <button class="pcard" data-poem="happy"><span class="thumb t4" style="background-image:url('photos/thumb4.jpg')"></span><b>Finding Happiness Again</b><small>the keeper, not just its guest</small></button>
+  <div class="hero"><img src="photos/sky.jpg" alt=""></div>
+  <div class="wrap">
+    <button class="back" data-go="cover">← back</button>
+    <h2>Poems</h2>
+    <p class="lead">Tap a poem to open it.</p>
+    <div class="poem-grid">
+      <button class="pcard" data-poem="chirag"><span class="thumb t1" style="background-image:url('photos/thumb1.jpg')"></span><b>मैं चिराग हूँ</b><small>Chirag, the lamp</small></button>
+      <button class="pcard" data-poem="warmth"><span class="thumb t2" style="background-image:url('photos/thumb2.jpg')"></span><b>The Warmth That Finds You Unasked</b><small>happiness, returned</small></button>
+      <button class="pcard" data-poem="five"><span class="thumb t3" style="background-image:url('photos/thumb3.jpg')"></span><b>Five Again</b><small>hope, and a heart beating again</small></button>
+      <button class="pcard" data-poem="happy"><span class="thumb t4" style="background-image:url('photos/thumb4.jpg')"></span><b>Finding Happiness Again</b><small>the keeper, not just its guest</small></button>
+    </div>
   </div>
 
   <div class="poem-view" id="poemView" hidden>
@@ -328,28 +328,29 @@ No longer its guest.</div>
 </section>
 
 <section id="contact">
-  <button class="back" data-go="cover">← back to the lamp</button>
-  <div class="band" style="background-image:url('photos/contact.jpg')"></div>
-  <h2>Let's talk</h2>
-  <p>I'm open to business analyst, marketing, brand and digital strategy roles in Melbourne. Let's talk about where your team is heading.</p>
-  <p>
-    <a href="mailto:207chaudharychirag@gmail.com">207chaudharychirag@gmail.com</a><br>
-    +61 425 196 399<br>
-    <a href="https://www.linkedin.com/in/chirag-singh-292193186">LinkedIn</a>
-  </p>
-  <p class="tag">Melbourne, VIC, Australia</p>
+  <div class="hero"><img src="photos/contact.jpg" alt=""></div>
+  <div class="wrap">
+    <button class="back" data-go="cover">← back</button>
+    <h2 class="contact-big">Let's talk.</h2>
+    <p class="lead">I'm open to business analyst, marketing, brand and digital strategy roles in Melbourne. Let's talk about where your team is heading.</p>
+    <div class="buttons">
+      <a class="btn" href="mailto:207chaudharychirag@gmail.com">Email</a>
+      <a class="btn" href="https://www.linkedin.com/in/chirag-singh-292193186">LinkedIn</a>
+      <a class="btn" href="tel:+61425196399">+61 425 196 399</a>
+    </div>
+    <p class="footer">Melbourne, VIC, Australia · © 2026 Chirag Singh</p>
+  </div>
 </section>
 
 <script>
   function show(id) {
     document.querySelectorAll('section').forEach(s => s.classList.toggle('active', s.id === id));
-    document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.go === id));
+    document.querySelectorAll('nav .links button').forEach(b => b.classList.toggle('on', b.dataset.go === id));
     window.scrollTo(0, 0);
   }
-  const root = document.documentElement;
   document.addEventListener('mousemove', e => {
-    root.style.setProperty('--mx', e.clientX + 'px');
-    root.style.setProperty('--my', e.clientY + 'px');
+    document.documentElement.style.setProperty('--mx', e.clientX + 'px');
+    document.documentElement.style.setProperty('--my', e.clientY + 'px');
   });
   document.getElementById('today').textContent = new Date().toLocaleDateString('en-AU', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
   const view = document.getElementById('poemView');
