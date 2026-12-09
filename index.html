@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chirag Singh · Lamp</title>
 <style>
-  :root { --ink:#f5efe4; --glow:#f6c867; --muted:#a79f92; --bg:#100e0c; }
+  :root { --ink:#f4f1ea; --glow:#ffb547; --muted:#8d96ad; --bg:#0b1020; }
   * { box-sizing: border-box; }
   body { margin:0; background:var(--bg); color:var(--ink); font-family: Georgia, "Times New Roman", serif; min-height:100vh; }
   section { min-height:100vh; padding:80px 24px; display:none; max-width:880px; margin:0 auto; }
@@ -14,33 +14,33 @@
   nav button { background:none; border:none; color:var(--muted); cursor:pointer; margin-left:14px; font:inherit; }
   nav button:hover, nav button.on { color:var(--glow); }
   .cover { display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
-  .lamp { width:120px; height:120px; border-radius:50%; background: radial-gradient(circle, var(--glow) 0%, rgba(246,200,103,.25) 40%, transparent 70%); animation: pulse 4s ease-in-out infinite; }
+  .lamp { width:120px; height:120px; border-radius:50%; background: radial-gradient(circle, var(--glow) 0%, rgba(255,181,71,.25) 40%, transparent 70%); animation: pulse 4s ease-in-out infinite; }
   @keyframes pulse { 50% { opacity:.7; transform:scale(.96); } }
   .cover h1 { font-weight:normal; font-size:44px; margin:24px 0 8px; }
   .cover p { color:var(--muted); margin:0 0 36px; }
   .blocks { display:grid; grid-template-columns: repeat(2, 160px); gap:14px; }
-  .block { border:1px solid #3a3229; padding:22px 10px; background:#17130f; color:var(--ink); cursor:pointer; font:inherit; transition: border-color .3s, box-shadow .3s; }
-  .block:hover { border-color:var(--glow); box-shadow:0 0 24px rgba(246,200,103,.35); }
+  .block { border:1px solid #27314f; padding:22px 10px; background:#141b33; color:var(--ink); cursor:pointer; font:inherit; transition: border-color .3s, box-shadow .3s; }
+  .block:hover { border-color:var(--glow); box-shadow:0 0 24px rgba(255,181,71,.35); }
   h2 { font-weight:normal; font-size:34px; margin:0 0 18px; color:var(--glow); }
-  p, li { line-height:1.7; color:#d9d1c3; }
-  .card { border:1px solid #3a3229; padding:22px; margin:14px 0; background:#17130f; }
+  p, li { line-height:1.7; color:#c9d0e0; }
+  .card { border:1px solid #27314f; padding:22px; margin:14px 0; background:#141b33; }
   .card h3 { margin:0 0 6px; font-weight:normal; font-size:20px; }
   .tag { color:var(--muted); font-size:14px; }
-  .poem { white-space:pre-line; line-height:1.9; border-left:2px solid var(--glow); padding-left:18px; margin:28px 0; color:#e8e0d2; }
+  .poem { white-space:pre-line; line-height:1.9; border-left:2px solid var(--glow); padding-left:18px; margin:28px 0; color:#e6e9f2; }
   .poem .en { display:block; margin-top:14px; color:var(--muted); font-style:italic; }
   a { color:var(--glow); }
   .back { color:var(--muted); cursor:pointer; background:none; border:none; font:inherit; padding:0; margin-bottom:24px; }
   .cover { position:relative; overflow:hidden; }
   .glow { position:fixed; inset:0; pointer-events:none; z-index:0;
-    background: radial-gradient(420px circle at var(--mx,50%) var(--my,40%), rgba(246,200,103,.22), transparent 60%); transition: background .15s; }
+    background: radial-gradient(420px circle at var(--mx,50%) var(--my,40%), rgba(255,181,71,.22), transparent 60%); transition: background .15s; }
   .cover > * { position:relative; z-index:1; }
-  .chip { display:inline-block; border:1px solid #3a3229; border-radius:999px; padding:6px 14px; font:13px system-ui, sans-serif; color:var(--muted); margin:0 0 28px; }
+  .chip { display:inline-block; border:1px solid #27314f; border-radius:999px; padding:6px 14px; font:13px system-ui, sans-serif; color:var(--muted); margin:0 0 28px; }
   .hi { margin:0; font-style:italic; color:var(--glow); }
   .cover .tagline { max-width:520px; margin:0 0 36px; }
   .block { display:flex; flex-direction:column; align-items:flex-start; gap:6px; text-align:left; font-size:18px; }
   .block span { color:var(--glow); font:13px system-ui, sans-serif; }
   .block small { color:var(--muted); font:13px system-ui, sans-serif; line-height:1.4; }
-  .block:hover small { color:#d9d1c3; }
+  .block:hover small { color:#c9d0e0; }
   .hint { margin-top:32px; font:13px system-ui, sans-serif; color:var(--muted); }
   @media (max-width: 480px) { .blocks { grid-template-columns: 1fr; } nav { top:10px; right:10px; } nav button { margin-left:8px; } }
 </style>
