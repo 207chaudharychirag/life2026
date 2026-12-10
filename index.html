@@ -49,11 +49,25 @@ nav{position:fixed;top:0;left:0;right:0;z-index:80;display:flex;align-items:cent
 
 /* hero */
 .hero{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:110px 20px 70px;z-index:2}
-.kicker{font:600 12px Manrope;letter-spacing:.55em;color:var(--muted);text-transform:uppercase;margin-bottom:24px}
+.kicker{font:600 12px Manrope;letter-spacing:.55em;color:var(--muted);text-transform:uppercase;margin-bottom:clamp(70px,9vw,120px)}
 .name{position:relative;font:300 clamp(96px,22vw,300px)/.82 Fraunces;letter-spacing:-.045em;color:var(--cocoa);white-space:nowrap}
 .name em{font-style:italic;color:var(--clay)}
 .idot{position:relative;display:inline-block}
-.isrc{position:absolute;left:50%;top:-.02em;width:.34em;height:.5em;transform:translate(-50%,-74%);border:0;background:none;padding:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#pc{position:absolute;inset:0;z-index:0;touch-action:pan-y}
+.hero>.kicker,.hero>.lede,.hero>.how,.hero>.meter,.hero>.litmsg,.hero>.namebox,.hero>.scrollcue{z-index:1}
+.hero>.kicker,.hero>.lede,.hero>.how,.hero>.meter,.hero>.litmsg{position:relative}
+.namebox{width:100%;height:clamp(150px,24vw,330px);pointer-events:none}
+.hero .isrc{position:absolute;z-index:3;left:50%;top:40%;width:60px;height:96px;transform:translate(-50%,-100%);border:0;background:none;padding:0;
+  transition:left 1s cubic-bezier(.3,.8,.3,1),top 1s cubic-bezier(.3,.8,.3,1),width .6s,height .6s}
+.isrc .tag{position:absolute;left:50%;top:-30px;transform:translateX(-50%);white-space:nowrap;font:700 10.5px Manrope;letter-spacing:.25em;color:var(--clay);opacity:.9;animation:bob2 2s ease-in-out infinite}
+@keyframes bob2{50%{transform:translate(-50%,-5px)}}
+.taken .isrc .tag{opacity:0}
+.litmsg{margin-top:14px;font:700 13px Manrope;letter-spacing:.08em;color:var(--clay);opacity:0;transform:translateY(8px);transition:opacity .8s,transform .8s}
+.litmsg.on{opacity:1;transform:none}
+.meter{display:inline-flex;align-items:center;gap:10px;margin-top:16px;font:700 11px Manrope;letter-spacing:.2em;color:var(--muted)}
+.meter i{display:block;width:140px;height:4px;border-radius:4px;background:rgba(74,53,39,.12);overflow:hidden}
+.meter i b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--amber));transition:width .3s}
 .isrc svg{width:100%;height:100%;overflow:visible}
 .isrc .ring{position:absolute;left:50%;top:68%;width:105%;aspect-ratio:1;transform-origin:center;translate:-50% -50%;border-radius:50%;border:1.5px dashed rgba(198,145,63,.7);animation:spin 9s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -172,7 +186,26 @@ nav{position:fixed;top:0;left:0;right:0;z-index:80;display:flex;align-items:cent
 /* 2 projects */
 .projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
 .proj{padding:22px 22px 24px;position:relative;overflow:hidden}
-.proj:hover{transform:translateY(-4px)}
+.proj{transition:transform .25s ease-out,box-shadow .25s linear;transform-style:preserve-3d}
+.proj::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--gx,50%) var(--gy,50%),rgba(255,214,130,.38),transparent 60%)}
+.proj:hover::after{opacity:1}
+/* journey */
+.journey{padding:18px 18px 10px;margin-bottom:22px}
+.journey svg{width:100%;height:auto;display:block;overflow:visible}
+.journey .jcap{text-align:center;font:700 10.5px Manrope;letter-spacing:.3em;color:var(--muted);margin-top:4px}
+/* lantern */
+.lantern-box{margin-top:30px;padding:22px 22px 18px;max-width:560px;display:grid;gap:10px}
+.lb-h{font:400 italic 26px Fraunces;color:var(--cocoa)}
+.lantern-box input,.lantern-box textarea{font:inherit;font-size:15px;border:1px solid var(--sand);background:#fffdf8;border-radius:12px;padding:11px 14px;color:var(--ink);resize:vertical;width:100%}
+.lantern-box input:focus,.lantern-box textarea:focus{outline:2px solid var(--amber);outline-offset:1px}
+.lantern-box small{color:var(--muted);font-size:12px}
+.lantern-box .btn{justify-self:start;border:0}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.lan{position:fixed;z-index:95;width:96px;height:128px;margin:-64px 0 0 -48px;pointer-events:none;animation:rise 3.6s cubic-bezier(.45,0,.55,1) forwards}
+.lan svg{width:100%;height:100%;overflow:visible}
+@keyframes rise{0%{transform:translate(0,0) scale(.5);opacity:0}12%{opacity:1;transform:translate(0,-40px) scale(1)}40%{transform:translate(-22px,-32vh) rotate(-5deg)}70%{transform:translate(18px,-62vh) rotate(4deg)}100%{transform:translate(0,-115vh) rotate(0) scale(.75);opacity:.9}}
+.sent{font:400 italic 18px Fraunces;color:var(--clay);min-height:24px}
 .proj .n{font:300 46px/1 Fraunces;color:var(--sand)}
 .proj h3{font:400 24px/1.15 Fraunces;margin:10px 0 4px}
 .proj .tag{font:700 11.5px Manrope;color:var(--gold);letter-spacing:.06em}
@@ -232,6 +265,8 @@ footer{position:relative;z-index:2;display:flex;justify-content:space-between;fl
 .mx{position:absolute;right:16px;top:14px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:18px}
 .ptitle{font:400 clamp(28px,4vw,40px)/1.1 Fraunces;margin:0 0 20px;padding-right:40px}
 .poem{white-space:pre-line;font:300 19px/1.85 Fraunces;color:#3d3128;border-left:2px solid var(--gold);padding-left:22px}
+.poem .ln{display:block;opacity:0;filter:blur(5px);transform:translateY(8px);animation:ln 1s forwards}
+@keyframes ln{to{opacity:1;filter:none;transform:none}}
 .poem .en{display:block;margin-top:16px;color:var(--muted);font-style:italic;font-size:16px}
 
 @media(max-width:820px){
@@ -251,6 +286,7 @@ footer{position:relative;z-index:2;display:flex;justify-content:space-between;fl
     <linearGradient id="gClay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cf8250"/><stop offset="1" stop-color="#8f4626"/></linearGradient>
     <linearGradient id="gOil" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5a2f17"/><stop offset=".6" stop-color="#8a5a24"/><stop offset="1" stop-color="#c9933e"/></linearGradient>
     <radialGradient id="gHalo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd98c" stop-opacity=".75"/><stop offset=".5" stop-color="#ffd98c" stop-opacity=".18"/><stop offset="1" stop-color="#ffd98c" stop-opacity="0"/></radialGradient>
+    <radialGradient id="lanG" cx=".5" cy=".62" r=".6"><stop offset="0" stop-color="#fff4cc"/><stop offset=".55" stop-color="#f6b55a"/><stop offset="1" stop-color="#d9772b"/></radialGradient>
     <g id="flame"><path d="M0 0 C-11 -6 -12 -24 0 -46 C12 -24 11 -6 0 0Z" fill="url(#gOuter)"/><path class="core" d="M0 -2 C-5 -5 -5 -15 0 -26 C5 -15 5 -5 0 -2Z" fill="url(#gCore)"/><ellipse cx="0" cy="-3" rx="3.2" ry="2.2" fill="#7fb4ff" opacity=".55"/></g>
     <g id="diya">
       <ellipse cx="100" cy="128" rx="78" ry="8" fill="rgba(74,53,39,.18)"/>
@@ -282,9 +318,14 @@ footer{position:relative;z-index:2;display:flex;justify-content:space-between;fl
 
 <header class="hero" id="top">
   <div class="kicker">a portfolio you light yourself</div>
-  <h1 class="name" aria-label="Chirag">ch<span class="idot">ı<button class="isrc" id="isrc" aria-label="Take the flame"><span class="ring"></span><svg viewBox="-17 -54 34 58"><use href="#flame" class="fl"/></svg></button></span><em>rag</em></h1>
+  <canvas id="pc" aria-hidden="true"></canvas>
+  <h1 class="sr">Chirag Singh</h1>
+  <div class="namebox" id="namebox"></div>
+  <button class="isrc" id="isrc" aria-label="Take the flame"><span class="tag">TAKE ME</span><span class="ring"></span><svg viewBox="-17 -54 34 58"><use href="#flame" class="fl"/></svg></button>
   <p class="lede"><span class="hi">चिराग</span> · Chirag means <b>lamp</b>.<br>Take the flame from the <b>i</b>, carry it down, and light five lamps to meet me.</p>
-  <p class="how" id="how">click the flame · bring it close to a lamp's wick · or just tap a lamp</p>
+  <p class="how" id="how">move over my name · take the flame from the i · paint my name with light</p>
+  <div class="meter" id="meter">NAME LIT <i><b id="meterb"></b></i> <span id="meterp">0%</span></div>
+  <p class="litmsg" id="litmsg">✦ you lit my name. now carry the flame down and light the five lamps ↓</p>
   <div class="scrollcue">scroll</div>
 </header>
 
@@ -382,6 +423,21 @@ footer{position:relative;z-index:2;display:flex;justify-content:space-between;fl
     <div class="ask"><button data-light>✦ light this lamp <span>· bring the flame or tap</span></button></div>
     <div class="veil stag">
       <p class="big">From airport floors to warehouse floors. <em>Every chapter added a new lens.</em></p>
+      <div class="journey cast">
+        <svg viewBox="0 0 640 240" aria-label="From Delhi to Melbourne">
+          <path d="M90 76 C 230 -30, 470 0, 556 176" fill="none" stroke="#d9c6a5" stroke-width="2" stroke-dasharray="3 8" stroke-linecap="round"/>
+          <path id="jlit" d="M90 76 C 230 -30, 470 0, 556 176" fill="none" stroke="#e8a33d" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="90" cy="76" r="8" fill="#4a3527"/><circle cx="90" cy="76" r="14" fill="none" stroke="#4a3527" stroke-opacity=".2" stroke-width="2"/>
+          <circle cx="556" cy="176" r="8" fill="#b8673c"/><circle cx="556" cy="176" r="14" fill="none" stroke="#b8673c" stroke-opacity=".25" stroke-width="2"/>
+          <text x="58" y="116" font-family="Fraunces, Georgia, serif" font-size="26" fill="#4a3527">Delhi</text>
+          <text x="58" y="138" font-family="Manrope, sans-serif" font-size="11" font-weight="700" fill="#8a7a68" letter-spacing="1.5">BA (HONS) · HYUNDAI &amp; HP</text>
+          <text x="58" y="154" font-family="Manrope, sans-serif" font-size="11" fill="#8a7a68">2018 – 2022</text>
+          <text x="600" y="216" text-anchor="end" font-family="Fraunces, Georgia, serif" font-size="26" fill="#b8673c">Melbourne</text>
+          <text x="600" y="234" text-anchor="end" font-family="Manrope, sans-serif" font-size="11" font-weight="700" fill="#8a7a68" letter-spacing="1.5">MBA · LINFOX · WOOLWORTHS · 2024 →</text>
+          <g id="jdot"><circle r="26" fill="url(#gHalo)"/><g transform="scale(.5)"><use href="#flame" class="fl"/></g></g>
+        </svg>
+        <div class="jcap">scroll to carry the light from Delhi to Melbourne</div>
+      </div>
       <div class="path">
         <div class="stop cast"><small>MELBOURNE · 2024 – PRESENT</small><h3>Woolworths Group · Online Team Member</h3><p>Picking and fulfilling 200+ orders a day at 98%+ accuracy.</p></div>
         <div class="stop cast"><small>MELBOURNE · 2024 – 2025</small><h3>Linfox · Warehouse Associate</h3><p>Supply chain operations on the warehouse floor.</p></div>
@@ -431,10 +487,18 @@ footer{position:relative;z-index:2;display:flex;justify-content:space-between;fl
     <div class="veil stag talk">
       <h2>let's <em>talk.</em></h2>
       <p class="p">Open to business analyst, marketing, brand and digital roles in Melbourne. Full working rights in Australia.</p>
-      <div class="btns">
+      <div class="btns" id="btns">
         <a class="btn f" href="mailto:207chaudharychirag@gmail.com">207chaudharychirag@gmail.com</a>
         <a class="btn f" href="tel:+61425196399">+61 425 196 399</a>
         <a class="btn" href="https://www.linkedin.com/in/chirag-singh-292193186" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+      <div class="lantern-box cast">
+        <div class="lb-h">or send me a lantern</div>
+        <input id="lname" maxlength="40" placeholder="your name" autocomplete="name">
+        <textarea id="lmsg" maxlength="400" rows="3" placeholder="write a line: a role, an idea, or just hello"></textarea>
+        <button class="btn f" id="lsend">release the lantern ✦</button>
+        <div class="sent" id="sent"></div>
+        <small>It floats away, then your email app opens with your message addressed to me.</small>
       </div>
       <div class="strip">
         <figure class="cast"><img src="photos/p-about.jpg" alt="Rainbow lorikeets in Melbourne"></figure>
@@ -630,7 +694,7 @@ $('#row').innerHTML=chs.map(()=>`<svg viewBox="0 0 200 150"><circle cx="189" cy=
 
 /* take / return the flame */
 function setCarry(v){carry=v;body.classList.toggle('carry',v);$('.hero').classList.toggle('taken',v);
-  $('#how').textContent=v?'you are carrying the flame · bring it close to a wick · click the i to put it back':'click the flame · bring it close to a lamp\'s wick · or just tap a lamp';}
+  $('#how').textContent=v?'you are carrying the flame · paint my name, then bring it to each lamp\'s wick':'move over my name · take the flame from the i · paint my name with light';if(v&&words.length)setWord(0);}
 $('#isrc').addEventListener('click',e=>{e.stopPropagation();if(!fine){document.getElementById('l1').scrollIntoView({behavior:'smooth'});return;}setCarry(!carry);});
 
 /* pointer: flame follows, leans with motion, room light follows */
@@ -698,13 +762,18 @@ function ember(){
 }
 
 /* poems */
-$$('.pc').forEach(b=>b.addEventListener('click',()=>{const t=document.getElementById('t-'+b.dataset.poem);$('#rbody').innerHTML='';$('#rbody').appendChild(t.content.cloneNode(true));$('#reader').classList.add('on');body.classList.remove('carry');}));
+$$('.pc').forEach(b=>b.addEventListener('click',()=>{const t=document.getElementById('t-'+b.dataset.poem);$('#rbody').innerHTML='';$('#rbody').appendChild(t.content.cloneNode(true));
+  const po=$('#rbody .poem');if(po){const L=[];po.childNodes.forEach(n=>{if(n.nodeType===3){n.textContent.split('\n').forEach(x=>L.push({t:x}))}else L.push({el:n})});
+    while(L.length&&L[0].t!==undefined&&!L[0].t.trim())L.shift();while(L.length&&L[L.length-1].t!==undefined&&!L[L.length-1].t.trim())L.pop();
+    po.innerHTML='';po.style.whiteSpace='normal';L.forEach((l,k)=>{const sp=l.el||document.createElement('span');if(!l.el)sp.textContent=l.t.trim()?l.t:'\u00a0';sp.classList.add('ln');sp.style.animationDelay=(0.25+k*0.11)+'s';po.appendChild(sp);});}
+  $('#reader').classList.add('on');$('#reader .mbox').scrollTop=0;body.classList.remove('carry');}));
 $('#reader').addEventListener('click',e=>{if(e.target.id==='reader'||e.target.hasAttribute('data-close')){$('#reader').classList.remove('on');if(carry)body.classList.add('carry');}});
 addEventListener('keydown',e=>{if(e.key==='Escape'){$('#reader').classList.remove('on');if(carry)body.classList.add('carry');}});
 
 /* touch: lamps light themselves as you scroll to them */
 if(!fine){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=+e.target.dataset.i;setTimeout(()=>light(i),500);}}),{threshold:.35});chs.forEach(c=>io.observe(c));
-  $('#how').textContent='scroll down · each lamp lights as you reach it · or tap a lamp';}
+  $('.isrc .tag').textContent='TOUCH MY NAME';
+  $('#how').textContent='drag your finger across my name to light it · then scroll, each lamp lights as you reach it';}
 
 
 /* lanyard: drag to swing, tap to flip */
@@ -713,6 +782,85 @@ sw.addEventListener('pointerdown',e=>{drag=true;sx0=e.clientX;base=ang;moved=0;s
 sw.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-sx0;moved=Math.max(moved,Math.abs(dx));ang=Math.max(-40,Math.min(40,base+dx/5));vel=0;});
 sw.addEventListener('pointerup',()=>{drag=false;if(moved<6){sw.classList.toggle('flip');vel+=5;}});
 (function phys(){if(!drag){vel+=-ang*.02;vel*=.975;ang+=vel;}sw.style.transform=`rotate(${ang}deg)`;requestAnimationFrame(phys)})();
+
+
+/* ===== HERO: a name made of light ===== */
+const hero=$('.hero'),pc=$('#pc'),pctx=pc.getContext('2d'),isrc=$('#isrc'),namebox=$('#namebox');
+let PW=0,PH=0,parts=[],words=[],wi=0,heroOn=true,litDone=false,fsz=0,tx=-999,ty=-999;
+const WORDS=[{t:'chırag',f:'300 FSpx Fraunces, Georgia, serif'},{t:'चिराग',f:'400 FSpx "Tiro Devanagari Hindi", serif'},{t:'lamp.',f:'italic 300 FSpx Fraunces, Georgia, serif'}];
+function sample(w){
+  const c=document.createElement('canvas');c.width=PW;c.height=PH;const x=c.getContext('2d',{willReadFrequently:true});
+  const nb=namebox.getBoundingClientRect(),hr=hero.getBoundingClientRect();
+  fsz=Math.min(nb.height*1.02,PW*(PW<700?.29:.25));x.font=w.f.replace('FS',Math.round(fsz));x.textAlign='center';x.textBaseline='alphabetic';
+  const cx=PW/2,cy=nb.top-hr.top+nb.height*.8;x.fillStyle='#000';x.fillText(w.t,cx,cy);
+  const gap=PW<700?3:5,d=x.getImageData(0,0,PW,PH).data,pts=[];
+  for(let y=0;y<PH;y+=gap)for(let xx=0;xx<PW;xx+=gap)if(d[(y*PW+xx)*4+3]>140)pts.push([xx,y]);
+  let dot;
+  if(w.t==='chırag'){const tw=x.measureText(w.t).width,ch=x.measureText('ch').width,iw=x.measureText('ı').width;dot=[cx-tw/2+ch+iw/2,cy-fsz*.53];}
+  else{let m=1e9;for(const p of pts)if(p[1]<m)m=p[1];dot=[cx,m-6];}
+  for(let i=pts.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[pts[i],pts[j]]=[pts[j],pts[i]];}
+  return{pts,dot};
+}
+function buildHero(){
+  const r=hero.getBoundingClientRect();PW=Math.round(r.width);PH=Math.round(r.height);
+  pc.width=PW*devicePixelRatio;pc.height=PH*devicePixelRatio;pc.style.width=PW+'px';pc.style.height=PH+'px';pctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+  words=WORDS.map(sample);const N=Math.min(PW<700?2600:2800,Math.max(...words.map(w=>w.pts.length)));
+  const old=parts;parts=[];for(let i=0;i<N;i++)parts.push(old[i]||{x:Math.random()*PW,y:Math.random()*PH,vx:0,vy:0,h:0,s:Math.random()*.9+(PW<700?1.1:1.5)});
+  setWord(carry?0:wi);
+}
+function setWord(k){wi=k;const w=words[k];if(!w)return;parts.forEach((p,i)=>{const t=w.pts[i%w.pts.length];p.tx=t[0];p.ty=t[1];});
+  const sz=Math.max(30,fsz*.24);isrc.style.width=sz+'px';isrc.style.height=sz*1.6+'px';isrc.style.left=w.dot[0]+'px';isrc.style.top=w.dot[1]+'px';}
+setInterval(()=>{if(!carry&&heroOn&&!litDone&&words.length)setWord((wi+1)%WORDS.length);},4200);
+addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+addEventListener('touchmove',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+addEventListener('touchend',()=>setTimeout(()=>{tx=ty=-999},250),{passive:true});
+new IntersectionObserver(es=>{heroOn=es[0].isIntersecting},{threshold:0}).observe(hero);
+let mtick=0;
+function heroFrame(){
+  if(heroOn&&parts.length){
+    const r=pc.getBoundingClientRect(),mx=(fine?lx:tx)-r.left,my=(fine?ly:ty)-r.top,fy=fine?my-24:my,painting=carry||!fine;
+    pctx.clearRect(0,0,PW,PH);let hot=0;
+    for(const p of parts){
+      const dx=p.x-mx,dy=p.y-my,d2=dx*dx+dy*dy;
+      if(d2<10000){const d=Math.sqrt(d2)||1,f=(100-d)/100*2.6;p.vx+=dx/d*f;p.vy+=dy/d*f;}
+      if(painting){const ex=p.x-mx,ey=p.y-fy;if(ex*ex+ey*ey<4200)p.h=Math.min(1,p.h+.14);}
+      p.vx+=(p.tx-p.x)*.05;p.vy+=(p.ty-p.y)*.05;p.vx*=.85;p.vy*=.85;p.x+=p.vx;p.y+=p.vy;
+      if(p.h>.5)hot++;
+    }
+    pctx.fillStyle='rgba(74,53,39,.82)';
+    for(const p of parts)if(p.h<.5)pctx.fillRect(p.x,p.y,p.s,p.s);
+    for(const p of parts)if(p.h>=.5){pctx.fillStyle='rgba(255,196,96,.13)';pctx.fillRect(p.x-3,p.y-3,p.s+6,p.s+6);}
+    for(const p of parts)if(p.h>=.5){const f=.7+Math.random()*.3;pctx.fillStyle=`rgb(${226+Math.round(29*f)},${128+Math.round(60*f)},${40+Math.round(30*f)})`;pctx.fillRect(p.x,p.y,p.s+.4,p.s+.4);}
+    const pct=Math.round(hot/parts.length*100);
+    if(++mtick%6===0){$('#meterb').style.width=Math.min(100,pct/0.6)+'%';$('#meterp').textContent=Math.min(100,Math.round(pct/0.6))+'%';}
+    if(!litDone&&hot>parts.length*.6){litDone=true;$('#litmsg').classList.add('on');$('#meterb').style.width='100%';$('#meterp').textContent='100%';
+      for(let k=0;k<6;k++)setTimeout(()=>{const q=parts[Math.random()*parts.length|0];burst(q.x+r.left,q.y+r.top,22)},k*120);}
+  }
+  requestAnimationFrame(heroFrame);
+}
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(buildHero,250)});
+buildHero();(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(buildHero,50));
+heroFrame();
+
+/* ===== projects: tilt toward you, lit where you point ===== */
+$$('.proj').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  c.style.transform=`perspective(900px) rotateY(${x*12}deg) rotateX(${-y*12}deg) translateY(-4px)`;c.style.setProperty('--gx',(x+.5)*100+'%');c.style.setProperty('--gy',(y+.5)*100+'%');});
+  c.addEventListener('pointerleave',()=>{c.style.transform='';});});
+
+/* ===== journey: carry the light from Delhi to Melbourne ===== */
+const jlit=$('#jlit'),jdot=$('#jdot'),jbox=$('.journey'),JL=jlit.getTotalLength();jlit.style.strokeDasharray=JL;
+function journey(){const r=jbox.getBoundingClientRect();let p=(innerHeight*.9-r.top)/(innerHeight*.75);p=Math.max(0,Math.min(1,p));if(!lit[2])p=Math.min(p,.02);
+  jlit.style.strokeDashoffset=JL*(1-p);const pt=jlit.getPointAtLength(JL*p);jdot.setAttribute('transform',`translate(${pt.x} ${pt.y})`);}
+addEventListener('scroll',journey,{passive:true});journey();
+
+/* ===== lantern ===== */
+$('#lsend').addEventListener('click',()=>{const ta=$('#lmsg'),msg=ta.value.trim(),nm=$('#lname').value.trim();
+  if(!msg){ta.classList.remove('shake');void ta.offsetWidth;ta.classList.add('shake');ta.focus();return;}
+  const b=$('#lsend').getBoundingClientRect(),L=document.createElement('div');L.className='lan';L.style.left=(b.left+b.width/2)+'px';L.style.top=(b.top-40)+'px';
+  L.innerHTML='<svg viewBox="0 0 96 128"><circle cx="48" cy="64" r="64" fill="url(#gHalo)"/><path d="M26 22 Q48 10 70 22 L78 98 Q48 112 18 98Z" fill="url(#lanG)"/><g stroke="#c9772b" stroke-opacity=".45" fill="none"><path d="M37 17 L33 104"/><path d="M48 14 L48 108"/><path d="M59 17 L63 104"/></g><rect x="30" y="14" width="36" height="7" rx="3" fill="#8a4a22"/><rect x="24" y="100" width="48" height="6" rx="3" fill="#8a4a22"/><g transform="translate(48 96) scale(.32)"><use href="#flame"/></g></svg>';
+  document.body.appendChild(L);burst(b.left+b.width/2,b.top,24);$('#sent').textContent='Your lantern is on its way…';
+  const href='mailto:207chaudharychirag@gmail.com?subject='+encodeURIComponent('A lantern from '+(nm||'a visitor'))+'&body='+encodeURIComponent(msg+(nm?'\n\n— '+nm:''));
+  setTimeout(()=>{location.href=href;$('#sent').textContent='Lantern released ✦ your email app should open with your message.';},2600);setTimeout(()=>L.remove(),3800);});
 
 frame();ember();
 })();
