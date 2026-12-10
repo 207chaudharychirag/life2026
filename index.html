@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chirag Singh · Light the Lamps</title>
-<meta name="description" content="Chirag means lamp. Carry the flame and light five lamps to meet Chirag Singh: MBA graduate in Melbourne, marketing, brand and business analysis.">
+<meta name="description" content="Chirag means lamp. Carry the flame and light six lamps to meet Chirag Singh: MBA graduate in Melbourne, marketing, brand and business analysis.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=Manrope:wght@400;500;600;700;800&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
@@ -183,6 +183,48 @@ nav{position:fixed;top:0;left:0;right:0;z-index:80;display:flex;align-items:cent
 .bk-f{margin-top:auto;text-align:center;font:700 9.5px Manrope;letter-spacing:.3em;color:#c9a77b}
 .swinghint{position:absolute;bottom:0;left:0;right:0;text-align:center;font-size:11px;letter-spacing:.32em;color:var(--muted)}
 
+
+/* hobbies */
+.hob{padding:22px 24px 24px;margin-bottom:22px}
+.hob-h{margin-bottom:10px}
+.hob-k{font:800 10.5px Manrope;letter-spacing:.3em;color:var(--gold)}
+.hob h3{font:400 clamp(24px,2.6vw,32px)/1.15 Fraunces;color:var(--cocoa);margin-top:6px}
+.race{margin-top:10px}
+.road{width:100%;height:auto;display:block;overflow:visible}
+#rslide{width:100%;margin:6px 0 10px;accent-color:#b8673c;cursor:grab}
+.rread{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.rread div{background:var(--cream);border-radius:12px;padding:10px 12px}
+.rread small{display:block;font:800 9.5px Manrope;letter-spacing:.25em;color:var(--muted)}
+.rread b{font:400 clamp(20px,2.2vw,26px) Fraunces;color:var(--cocoa)}
+.rhint{margin-top:8px;font-size:12.5px;color:var(--muted)}
+.rhint.fin{color:var(--clay);font-weight:800}
+.devall{border:1px solid var(--sand);background:transparent;border-radius:20px;padding:3px 10px;font:700 11px Manrope;color:var(--cocoa);margin-left:6px}
+.devall:hover{background:var(--cocoa);color:var(--paper)}
+.devc{display:inline-block;margin-left:6px;font:700 12px Manrope;color:var(--clay)}
+.films{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 16px;margin-top:14px}
+.film{position:relative;border:0;padding:8px 8px 30px;border-radius:4px;background:#fffdf7}
+.film:nth-child(3n+1){transform:rotate(-2.5deg)}.film:nth-child(3n+2){transform:rotate(2deg)}.film:nth-child(3n){transform:rotate(-1deg)}
+.film .img,.film .chem{display:block;aspect-ratio:1;border-radius:2px}
+.film .img{background:center/cover;filter:sepia(1) blur(3px) brightness(1.15);transition:filter 2.8s ease}
+.film .chem{position:absolute;left:8px;right:8px;top:8px;background:linear-gradient(160deg,#5b4a3b,#3a2e24);transition:opacity 2.4s ease}
+.film .cap{position:absolute;left:4px;right:4px;bottom:7px;text-align:center;font:italic 400 13.5px Fraunces;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--cocoa);opacity:.35;transition:opacity 2s}
+.film.dev .img{filter:none}.film.dev .chem{opacity:0}.film.dev .cap{opacity:1}
+.cook{display:grid;grid-template-columns:260px 1fr;gap:24px;align-items:center}
+@media(max-width:700px){.cook{grid-template-columns:1fr}.films{grid-template-columns:repeat(2,1fr)}}
+.cloche{border:0;background:none;padding:0;position:relative}
+.cloche svg{width:100%;height:auto;overflow:visible}
+.cloche .dome{transition:transform .9s cubic-bezier(.3,1.5,.5,1);transform-box:view-box;transform-origin:222px 144px}
+.cloche.open .dome{transform:translate(18px,-56px) rotate(16deg)}
+.steam path{fill:none;stroke:#d9c6a5;stroke-width:3;stroke-linecap:round;opacity:0}
+.cloche.open .steam path{animation:steam 2.6s ease-in-out infinite}
+.cloche.open .steam path:nth-child(2){animation-delay:.5s}.cloche.open .steam path:nth-child(3){animation-delay:1s}
+@keyframes steam{0%{opacity:0;transform:translateY(10px)}40%{opacity:.9}100%{opacity:0;transform:translateY(-16px)}}
+.lift{display:block;text-align:center;font:700 11px Manrope;letter-spacing:.25em;color:var(--muted);text-transform:uppercase;margin-top:4px}
+.cloche.open .lift{opacity:0}
+.cooknote{font-size:15.5px;color:#55473a;opacity:.25;filter:blur(3px);transition:opacity .9s .3s,filter .9s .3s}
+.cooknote b{display:block;font:400 26px Fraunces;color:var(--clay);margin-bottom:4px}
+.cloche.open+.cooknote{opacity:1;filter:none}
+
 /* 2 projects */
 .projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
 .proj{padding:22px 22px 24px;position:relative;overflow:hidden}
@@ -310,7 +352,7 @@ footer{position:relative;z-index:2;display:flex;justify-content:space-between;fl
     <span>chirag<b>singh</b></span>
   </a>
   <div class="count">
-    <span class="lbl" id="countlbl">0 of 5 lamps lit</span>
+    <span class="lbl" id="countlbl">0 of 6 lamps lit</span>
     <div class="dots" id="dots"></div>
     <button class="lightall" id="lightall">light them all</button>
   </div>
@@ -322,10 +364,10 @@ footer{position:relative;z-index:2;display:flex;justify-content:space-between;fl
   <h1 class="sr">Chirag Singh</h1>
   <div class="namebox" id="namebox"></div>
   <button class="isrc" id="isrc" aria-label="Take the flame"><span class="tag">TAKE ME</span><span class="ring"></span><svg viewBox="-17 -54 34 58"><use href="#flame" class="fl"/></svg></button>
-  <p class="lede"><span class="hi">चिराग</span> · Chirag means <b>lamp</b>.<br>Take the flame from the <b>i</b>, carry it down, and light five lamps to meet me.</p>
+  <p class="lede"><span class="hi">चिराग</span> · Chirag means <b>lamp</b>.<br>Take the flame from the <b>i</b>, carry it down, and light six lamps to meet me.</p>
   <p class="how" id="how">move over my name · take the flame from the i · paint my name with light</p>
   <div class="meter" id="meter">NAME LIT <i><b id="meterb"></b></i> <span id="meterp">0%</span></div>
-  <p class="litmsg" id="litmsg">✦ you lit my name. now carry the flame down and light the five lamps ↓</p>
+  <p class="litmsg" id="litmsg">✦ you lit my name. now carry the flame down and light the six lamps ↓</p>
   <div class="scrollcue">scroll</div>
 </header>
 
@@ -333,7 +375,7 @@ footer{position:relative;z-index:2;display:flex;justify-content:space-between;fl
 <section class="ch" id="l1" data-i="0">
   <div class="lampcol"><div class="lampbox">
     <button class="diya" aria-label="Light lamp one"><svg viewBox="0 0 200 150"><circle class="glowc" cx="189" cy="30" r="70" fill="url(#gHalo)"/><use href="#diya"/><g transform="translate(189 47)"><use href="#flame" class="fl"/></g></svg><i class="wick"></i><i class="ignite"></i></button>
-    <div class="lampno">LAMP 01 / 05</div>
+    <div class="lampno">LAMP 01 / 06</div>
     <h2 class="lamptitle">who <em>I am</em></h2>
     <div class="status">unlit</div>
   </div></div>
@@ -393,7 +435,7 @@ footer{position:relative;z-index:2;display:flex;justify-content:space-between;fl
 <section class="ch" id="l2" data-i="1">
   <div class="lampcol"><div class="lampbox">
     <button class="diya" aria-label="Light lamp two"><svg viewBox="0 0 200 150"><circle class="glowc" cx="189" cy="30" r="70" fill="url(#gHalo)"/><use href="#diya"/><g transform="translate(189 47)"><use href="#flame" class="fl"/></g></svg><i class="wick"></i><i class="ignite"></i></button>
-    <div class="lampno">LAMP 02 / 05</div>
+    <div class="lampno">LAMP 02 / 06</div>
     <h2 class="lamptitle">what I've <em>built</em></h2>
     <div class="status">unlit</div>
   </div></div>
@@ -415,7 +457,7 @@ footer{position:relative;z-index:2;display:flex;justify-content:space-between;fl
 <section class="ch" id="l3" data-i="2">
   <div class="lampcol"><div class="lampbox">
     <button class="diya" aria-label="Light lamp three"><svg viewBox="0 0 200 150"><circle class="glowc" cx="189" cy="30" r="70" fill="url(#gHalo)"/><use href="#diya"/><g transform="translate(189 47)"><use href="#flame" class="fl"/></g></svg><i class="wick"></i><i class="ignite"></i></button>
-    <div class="lampno">LAMP 03 / 05</div>
+    <div class="lampno">LAMP 03 / 06</div>
     <h2 class="lamptitle">where I've <em>worked</em></h2>
     <div class="status">unlit</div>
   </div></div>
@@ -456,7 +498,7 @@ footer{position:relative;z-index:2;display:flex;justify-content:space-between;fl
 <section class="ch" id="l4" data-i="3">
   <div class="lampcol"><div class="lampbox">
     <button class="diya" aria-label="Light lamp four"><svg viewBox="0 0 200 150"><circle class="glowc" cx="189" cy="30" r="70" fill="url(#gHalo)"/><use href="#diya"/><g transform="translate(189 47)"><use href="#flame" class="fl"/></g></svg><i class="wick"></i><i class="ignite"></i></button>
-    <div class="lampno">LAMP 04 / 05</div>
+    <div class="lampno">LAMP 04 / 06</div>
     <h2 class="lamptitle">what I <em>write</em></h2>
     <div class="status">unlit</div>
   </div></div>
@@ -478,7 +520,78 @@ footer{position:relative;z-index:2;display:flex;justify-content:space-between;fl
 <section class="ch" id="l5" data-i="4">
   <div class="lampcol"><div class="lampbox">
     <button class="diya" aria-label="Light lamp five"><svg viewBox="0 0 200 150"><circle class="glowc" cx="189" cy="30" r="70" fill="url(#gHalo)"/><use href="#diya"/><g transform="translate(189 47)"><use href="#flame" class="fl"/></g></svg><i class="wick"></i><i class="ignite"></i></button>
-    <div class="lampno">LAMP 05 / 05</div>
+    <div class="lampno">LAMP 05 / 06</div>
+    <h2 class="lamptitle">what keeps <em>me lit</em></h2>
+    <div class="status">unlit</div>
+  </div></div>
+  <div class="body">
+    <div class="ask"><button data-light>✦ light this lamp <span>· bring the flame or tap</span></button></div>
+    <div class="veil stag">
+      <p class="big">Off the clock: <em>running, photographs,</em> and a kitchen I'll show you one day.</p>
+
+      <div class="hob cast">
+        <div class="hob-h"><span class="hob-k">01 · RUNNING</span><h3>From no 5K to a half marathon.</h3></div>
+        <p class="p">At the start of 2026 I couldn't properly run a 5K. On 11 October 2026 I ran my first half marathon, the Nike Melbourne Half, in <b>1:56:35</b>. Saturday mornings are with the Alive Minds run club, and I run without headphones. Next goal: sub-1:30.</p>
+        <div class="race">
+          <svg viewBox="0 0 640 150" class="road" aria-hidden="true">
+            <path id="rroad" d="M24 104 C 110 20, 190 140, 290 78 S 470 10, 616 92" fill="none" stroke="#e8d9c0" stroke-width="14" stroke-linecap="round"/>
+            <path d="M24 104 C 110 20, 190 140, 290 78 S 470 10, 616 92" fill="none" stroke="#fffaf1" stroke-width="1.5" stroke-dasharray="6 8"/>
+            <path id="rdone" d="M24 104 C 110 20, 190 140, 290 78 S 470 10, 616 92" fill="none" stroke="#e8a33d" stroke-width="5" stroke-linecap="round"/>
+            <g id="rkm"></g>
+            <g id="rdot"><circle r="22" fill="url(#gHalo)"/><circle r="8" fill="#b8673c" stroke="#fffaf1" stroke-width="3"/></g>
+          </svg>
+          <input type="range" id="rslide" min="0" max="1000" value="0" aria-label="Drag to run the half marathon">
+          <div class="rread"><div><small>DISTANCE</small><b id="rkmv">0.0 km</b></div><div><small>RACE CLOCK</small><b id="rtime">0:00:00</b></div><div><small>AVG PACE</small><b>5:32 /km</b></div></div>
+          <div class="rhint" id="rhint">drag the runner to replay my first half ↔</div>
+        </div>
+      </div>
+
+      <div class="hob cast">
+        <div class="hob-h"><span class="hob-k">02 · PHOTOGRAPHY</span><h3>Capturing moments: the light I catch, from Delhi to Melbourne.</h3></div>
+        <p class="p">Sixteen frames, instant-film style: point at one (or tap it) to develop it. <span class="devc" id="devc">0 of 16 developed</span> <button class="devall" id="devall">develop all ✦</button></p>
+        <div class="films">
+          <button class="film cast" aria-label="Develop photo: paper lanterns"><span class="img" style="background-image:url('photos/g01.jpg')"></span><span class="chem"></span><span class="cap">paper lanterns</span></button>
+          <button class="film cast" aria-label="Develop photo: city from above"><span class="img" style="background-image:url('photos/g02.jpg')"></span><span class="chem"></span><span class="cap">city from above</span></button>
+          <button class="film cast" aria-label="Develop photo: rooftop gold, Delhi"><span class="img" style="background-image:url('photos/g03.jpg')"></span><span class="chem"></span><span class="cap">rooftop gold, Delhi</span></button>
+          <button class="film cast" aria-label="Develop photo: city and star trails"><span class="img" style="background-image:url('photos/g04.jpg')"></span><span class="chem"></span><span class="cap">city and star trails</span></button>
+          <button class="film cast" aria-label="Develop photo: one cloud"><span class="img" style="background-image:url('photos/g05.jpg')"></span><span class="chem"></span><span class="cap">one cloud</span></button>
+          <button class="film cast" aria-label="Develop photo: fire sky"><span class="img" style="background-image:url('photos/g06.jpg')"></span><span class="chem"></span><span class="cap">fire sky</span></button>
+          <button class="film cast" aria-label="Develop photo: the stairwell"><span class="img" style="background-image:url('photos/g07.jpg')"></span><span class="chem"></span><span class="cap">the stairwell</span></button>
+          <button class="film cast" aria-label="Develop photo: monsoon over Delhi"><span class="img" style="background-image:url('photos/g08.jpg')"></span><span class="chem"></span><span class="cap">monsoon over Delhi</span></button>
+          <button class="film cast" aria-label="Develop photo: flight path"><span class="img" style="background-image:url('photos/g09.jpg')"></span><span class="chem"></span><span class="cap">flight path</span></button>
+          <button class="film cast" aria-label="Develop photo: sun through the gum"><span class="img" style="background-image:url('photos/g10.jpg')"></span><span class="chem"></span><span class="cap">sun through the gum</span></button>
+          <button class="film cast" aria-label="Develop photo: night, softly"><span class="img" style="background-image:url('photos/g11.jpg')"></span><span class="chem"></span><span class="cap">night, softly</span></button>
+          <button class="film cast" aria-label="Develop photo: red helicopter"><span class="img" style="background-image:url('photos/g12.jpg')"></span><span class="chem"></span><span class="cap">red helicopter</span></button>
+          <button class="film cast" aria-label="Develop photo: the spire, green"><span class="img" style="background-image:url('photos/g13.jpg')"></span><span class="chem"></span><span class="cap">the spire, green</span></button>
+          <button class="film cast" aria-label="Develop photo: golden hour"><span class="img" style="background-image:url('photos/g14.jpg')"></span><span class="chem"></span><span class="cap">golden hour</span></button>
+          <button class="film cast" aria-label="Develop photo: late dinner glow"><span class="img" style="background-image:url('photos/g15.jpg')"></span><span class="chem"></span><span class="cap">late dinner glow</span></button>
+          <button class="film cast" aria-label="Develop photo: big sky"><span class="img" style="background-image:url('photos/g16.jpg')"></span><span class="chem"></span><span class="cap">big sky</span></button>
+        </div>
+      </div>
+
+      <div class="hob cast">
+        <div class="hob-h"><span class="hob-k">03 · COOKING</span><h3>I love to cook.</h3></div>
+        <div class="cook">
+          <button class="cloche" id="cloche" aria-label="Lift the lid">
+            <svg viewBox="0 0 260 170" aria-hidden="true">
+              <g class="steam"><path d="M110 70c-8-12 8-18 0-30"/><path d="M130 66c-8-12 8-18 0-30"/><path d="M150 70c-8-12 8-18 0-30"/></g>
+              <ellipse cx="130" cy="150" rx="118" ry="14" fill="#e8d9c0"/><ellipse cx="130" cy="146" rx="100" ry="10" fill="#fffaf1"/>
+              <g class="dome"><path d="M38 144 C 40 70, 220 70, 222 144Z" fill="#d6c3a6"/><path d="M60 132 C 66 92, 110 80, 130 80" stroke="#fffaf1" stroke-width="6" stroke-linecap="round" fill="none" opacity=".6"/><rect x="30" y="140" width="200" height="8" rx="4" fill="#b8a283"/><circle cx="130" cy="74" r="9" fill="#b8a283"/></g>
+            </svg>
+            <span class="lift">tap to lift the lid</span>
+          </button>
+          <div class="cooknote"><b>No proof yet.</b> I don't have photos of my cooking, but I promise it's real. One day I'll show you, or better, cook for you.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LAMP 6 -->
+<section class="ch" id="l6" data-i="5">
+  <div class="lampcol"><div class="lampbox">
+    <button class="diya" aria-label="Light lamp six"><svg viewBox="0 0 200 150"><circle class="glowc" cx="189" cy="30" r="70" fill="url(#gHalo)"/><use href="#diya"/><g transform="translate(189 47)"><use href="#flame" class="fl"/></g></svg><i class="wick"></i><i class="ignite"></i></button>
+    <div class="lampno">LAMP 06 / 06</div>
     <h2 class="lamptitle">let's <em>talk</em></h2>
     <div class="status">unlit</div>
   </div></div>
@@ -500,13 +613,7 @@ footer{position:relative;z-index:2;display:flex;justify-content:space-between;fl
         <div class="sent" id="sent"></div>
         <small>It floats away, then your email app opens with your message addressed to me.</small>
       </div>
-      <div class="strip">
-        <figure class="cast"><img src="photos/p-about.jpg" alt="Rainbow lorikeets in Melbourne"></figure>
-        <figure class="cast"><img src="photos/p-bg-lake.jpg" alt="A lake under clouds"></figure>
-        <figure class="cast"><img src="photos/p-bg-moon.jpg" alt="The moon at dusk"></figure>
-        <figure class="cast"><img src="photos/p-bg-street.jpg" alt="A moonlit street"></figure>
-        <figure class="cast"><img src="photos/p-sky.jpg" alt="Sun through clouds"></figure>
-      </div>
+
     </div>
   </div>
 </section>
@@ -682,7 +789,7 @@ No longer its guest.</div>
 (function(){
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const root=document.documentElement,body=document.body;
-const chs=$$('.ch'),lit=[false,false,false,false,false];
+const chs=$$('.ch'),lit=chs.map(()=>false);
 const cf=$('#cf'),room=$('#room');
 const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
 let carry=false,px=innerWidth/2,py=innerHeight/3,lx=px,ly=py,lean=0;
@@ -724,10 +831,10 @@ function light(i,quiet){
   const ig=c.querySelector('.ignite');ig.classList.remove('go');void ig.offsetWidth;ig.classList.add('go');
   if(!quiet){const w=c.querySelector('.wick').getBoundingClientRect();burst(w.left,w.top-18,26);}
   if(i===0)setTimeout(()=>{vel+=7},400);
-  const n=lit.filter(Boolean).length;root.style.setProperty('--warm',n/5);
-  $('#countlbl').textContent=n===5?'every lamp is lit':`${n} of 5 lamps lit`;
+  const n=lit.filter(Boolean).length;root.style.setProperty('--warm',n/chs.length);
+  $('#countlbl').textContent=n===chs.length?'every lamp is lit':`${n} of ${chs.length} lamps lit`;
   $$('#dots button')[i].classList.add('on');
-  if(n===5){body.classList.add('alllit');if(!quiet)setTimeout(()=>{chs.forEach(cc=>{const w=cc.querySelector('.wick').getBoundingClientRect();burst(w.left,w.top-18,18)});},300);}
+  if(n===chs.length){body.classList.add('alllit');if(!quiet)setTimeout(()=>{chs.forEach(cc=>{const w=cc.querySelector('.wick').getBoundingClientRect();burst(w.left,w.top-18,18)});},300);}
 }
 chs.forEach((c,i)=>{c.querySelector('.diya').addEventListener('click',()=>light(i));c.querySelector('[data-light]').addEventListener('click',()=>light(i));});
 $('#lightall').onclick=()=>{chs.forEach((c,i)=>setTimeout(()=>light(i,true),i*220));setTimeout(()=>{const r=chs[0].getBoundingClientRect();if(r.top>innerHeight)chs[0].scrollIntoView({behavior:'smooth'});},300);};
@@ -771,7 +878,7 @@ $('#reader').addEventListener('click',e=>{if(e.target.id==='reader'||e.target.ha
 addEventListener('keydown',e=>{if(e.key==='Escape'){$('#reader').classList.remove('on');if(carry)body.classList.add('carry');}});
 
 /* touch: lamps light themselves as you scroll to them */
-if(!fine){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=+e.target.dataset.i;setTimeout(()=>light(i),500);}}),{threshold:.35});chs.forEach(c=>io.observe(c));
+if(!fine){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=+e.target.dataset.i;setTimeout(()=>light(i),500);}}),{rootMargin:'0px 0px -45% 0px',threshold:0});chs.forEach(c=>io.observe(c));
   $('.isrc .tag').textContent='TOUCH MY NAME';
   $('#how').textContent='drag your finger across my name to light it · then scroll, each lamp lights as you reach it';}
 
@@ -861,6 +968,26 @@ $('#lsend').addEventListener('click',()=>{const ta=$('#lmsg'),msg=ta.value.trim(
   document.body.appendChild(L);burst(b.left+b.width/2,b.top,24);$('#sent').textContent='Your lantern is on its way…';
   const href='mailto:207chaudharychirag@gmail.com?subject='+encodeURIComponent('A lantern from '+(nm||'a visitor'))+'&body='+encodeURIComponent(msg+(nm?'\n\n— '+nm:''));
   setTimeout(()=>{location.href=href;$('#sent').textContent='Lantern released ✦ your email app should open with your message.';},2600);setTimeout(()=>L.remove(),3800);});
+
+/* ===== hobbies: race replay ===== */
+const rroad=$('#rdone'),RL=rroad.getTotalLength(),rdot=$('#rdot'),rs=$('#rslide');rroad.style.strokeDasharray=RL;
+const TOT=6995,KM=21.0975;
+$('#rkm').innerHTML=[0,5,10,15,21.1].map(k=>{const pt=rroad.getPointAtLength(RL*Math.min(1,k/KM));return `<g transform="translate(${pt.x} ${pt.y})"><circle r="4" fill="#4a3527"/><text y="-14" text-anchor="middle" font-family="Manrope" font-weight="800" font-size="11" fill="#8a7a68">${k===21.1?'FINISH':k+' km'}</text></g>`}).join('');
+function race(v){const f=v/1000,pt=rroad.getPointAtLength(RL*f);rdot.setAttribute('transform',`translate(${pt.x} ${pt.y})`);rroad.style.strokeDashoffset=RL*(1-f);
+  $('#rkmv').textContent=(KM*f).toFixed(1)+' km';const t=Math.round(TOT*f),h=Math.floor(t/3600),m=Math.floor(t%3600/60),sc=t%60;
+  $('#rtime').textContent=`${h}:${String(m).padStart(2,'0')}:${String(sc).padStart(2,'0')}`;
+  const hn=$('#rhint');if(v>=1000){hn.textContent='✦ finished · 1:56:35 · my first half marathon';hn.classList.add('fin');}else{hn.textContent='drag the runner to replay my first half ↔';hn.classList.remove('fin');}}
+rs.addEventListener('input',()=>race(+rs.value));race(0);
+let raced=false;new IntersectionObserver(es=>{if(es[0].isIntersecting&&lit[4]&&!raced){raced=true;let v=0;const st=performance.now();(function go(t){v=Math.min(1000,(t-st)/4.5);rs.value=v;race(v);if(v<1000)requestAnimationFrame(go);else{const w=rdot.getBoundingClientRect();burst(w.left+w.width/2,w.top+w.height/2,26);}})(st);}},{threshold:.6}).observe($('.race'));
+
+/* ===== hobbies: develop the photos ===== */
+const films=$$('.film');function dev(f){if(f.classList.contains('dev'))return;f.classList.add('dev');const n=films.filter(x=>x.classList.contains('dev')).length;
+  $('#devc').textContent=n===films.length?'all '+n+' developed ✦':`${n} of ${films.length} developed`;}
+films.forEach(f=>{f.addEventListener('pointerenter',()=>dev(f));f.addEventListener('click',()=>dev(f));});
+$('#devall').addEventListener('click',()=>films.forEach((f,k)=>setTimeout(()=>dev(f),k*120)));
+
+/* ===== hobbies: lift the lid ===== */
+$('#cloche').addEventListener('click',()=>{const c=$('#cloche');c.classList.toggle('open');if(c.classList.contains('open')){const r=c.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height*.5,14);}});
 
 frame();ember();
 })();
