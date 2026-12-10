@@ -121,10 +121,17 @@ nav{position:fixed;top:0;left:0;right:0;z-index:80;display:flex;align-items:cent
 .p{color:#55473a;font-size:16px;margin:0 0 14px;max-width:640px}
 
 /* 1 who */
-.who{display:grid;grid-template-columns:230px 1fr;gap:30px;align-items:start}
+.who{display:grid;grid-template-columns:290px 1fr;gap:30px;align-items:start}
 @media(max-width:760px){.who{grid-template-columns:1fr}}
 .pola{padding:12px 12px 46px;transform:rotate(-3deg);position:relative}
-.pola img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 78%;border-radius:4px;filter:sepia(.15)}
+.pola img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center;border-radius:4px;filter:sepia(.1)}
+.pstack{position:relative;padding:0 26px 40px 0}
+.pola{margin:0}
+.pstack .pola{position:relative;z-index:2;transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+.pstack .pola2{position:absolute;z-index:1;left:34px;top:28px;right:-8px;transform:rotate(6deg)}
+.pstack:hover .pola{transform:rotate(-7deg) translateX(-14px)}
+.pstack:hover .pola2{transform:rotate(9deg) translateX(18px)}
+@media(max-width:760px){.pstack{max-width:280px;margin:0 auto}}
 .pola figcaption{position:absolute;left:0;right:0;bottom:13px;text-align:center;font:italic 400 17px Fraunces;color:var(--cocoa)}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:18px}
 .fact{padding:14px 16px}
@@ -264,7 +271,10 @@ footer{position:relative;z-index:2;display:flex;justify-content:space-between;fl
     <div class="veil stag">
       <p class="big">An English Honours graduate who came to marketing through <em>words</em>, and stayed for the <em>numbers</em>.</p>
       <div class="who">
-        <figure class="pola cast"><img src="photos/badge.jpg" alt="Chirag Singh smiling outdoors"><figcaption>that's me</figcaption></figure>
+        <div class="pstack">
+          <figure class="pola pola2 cast"><img src="photos/me-lift.jpg" alt="Chirag Singh smiling in a mirror selfie"><figcaption>city me</figcaption></figure>
+          <figure class="pola cast"><img src="photos/me-forest.jpg" alt="Chirag Singh laughing in the rain in a forest"><figcaption>that's me</figcaption></figure>
+        </div>
         <div>
           <p class="p">I'm an MBA graduate from RMIT University in Melbourne. I've launched brands on airport floors for Hyundai and HP, kept Melbourne's orders moving in warehouses, and solved problems for real organisations in MBA consulting teams.</p>
           <p class="p">I want to work where data and people meet: turning what the numbers say into a story a team can act on.</p>
