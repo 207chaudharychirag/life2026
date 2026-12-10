@@ -225,6 +225,14 @@ nav{position:fixed;top:0;left:0;right:0;z-index:80;display:flex;align-items:cent
 .cooknote b{display:block;font:400 26px Fraunces;color:var(--clay);margin-bottom:4px}
 .cloche.open+.cooknote{opacity:1;filter:none}
 
+
+.easel{position:relative;margin-top:14px;padding:14px;background:#fffdf7;border-radius:6px;box-shadow:inset 0 0 0 1px var(--sand),0 18px 40px rgba(74,53,39,.14);touch-action:none;cursor:crosshair}
+.easel img{display:block;width:100%;height:auto;border-radius:2px}
+.easel canvas{position:absolute;left:14px;top:14px;width:calc(100% - 28px);height:calc(100% - 28px);border-radius:2px;transition:opacity 1.2s}
+.easel.done canvas{opacity:0;pointer-events:none}
+.brushhint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:italic 400 22px Fraunces;color:var(--muted);pointer-events:none;transition:opacity .6s}
+.easel.started .brushhint{opacity:0}
+
 /* 2 projects */
 .projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
 .proj{padding:22px 22px 24px;position:relative;overflow:hidden}
@@ -527,7 +535,7 @@ footer{position:relative;z-index:2;display:flex;justify-content:space-between;fl
   <div class="body">
     <div class="ask"><button data-light>✦ light this lamp <span>· bring the flame or tap</span></button></div>
     <div class="veil stag">
-      <p class="big">Off the clock: <em>running, photographs,</em> and a kitchen I'll show you one day.</p>
+      <p class="big">Off the clock: <em>running, photographs, paint,</em> and a kitchen I'll show you one day.</p>
 
       <div class="hob cast">
         <div class="hob-h"><span class="hob-k">01 · RUNNING</span><h3>From no 5K to a half marathon.</h3></div>
@@ -570,7 +578,17 @@ footer{position:relative;z-index:2;display:flex;justify-content:space-between;fl
       </div>
 
       <div class="hob cast">
-        <div class="hob-h"><span class="hob-k">03 · COOKING</span><h3>I love to cook.</h3></div>
+        <div class="hob-h"><span class="hob-k">03 · PAINTING</span><h3>Sometimes I paint.</h3></div>
+        <p class="p">Boats, red flags and still water, painted by me. The canvas is blank for now: brush over it to paint it back in. <button class="devall" id="paintall">reveal it ✦</button></p>
+        <div class="easel" id="easel">
+          <img src="photos/painting.jpg" alt="Chirag's painting of boats with red flags on still water, hills behind">
+          <canvas id="pcv" aria-hidden="true"></canvas>
+          <span class="brushhint" id="brushhint">brush here ✎</span>
+        </div>
+      </div>
+
+      <div class="hob cast">
+        <div class="hob-h"><span class="hob-k">04 · COOKING</span><h3>I love to cook.</h3></div>
         <div class="cook">
           <button class="cloche" id="cloche" aria-label="Lift the lid">
             <svg viewBox="0 0 260 170" aria-hidden="true">
@@ -988,6 +1006,22 @@ $('#devall').addEventListener('click',()=>films.forEach((f,k)=>setTimeout(()=>de
 
 /* ===== hobbies: lift the lid ===== */
 $('#cloche').addEventListener('click',()=>{const c=$('#cloche');c.classList.toggle('open');if(c.classList.contains('open')){const r=c.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height*.5,14);}});
+
+/* ===== hobbies: paint the canvas back in ===== */
+const easel=$('#easel'),pcv=$('#pcv'),pg2=pcv.getContext('2d');let painted=false,lastP=null,pchk=0;
+function paintSize(){const r=pcv.getBoundingClientRect();if(!r.width)return;pcv.width=r.width*devicePixelRatio;pcv.height=r.height*devicePixelRatio;pg2.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+  if(painted)return;pg2.globalCompositeOperation='source-over';pg2.fillStyle='#fbf6ec';pg2.fillRect(0,0,r.width,r.height);
+  for(let i=0;i<1400;i++){pg2.fillStyle=`rgba(${200+Math.random()*30|0},${185+Math.random()*30|0},${160+Math.random()*30|0},.08)`;pg2.fillRect(Math.random()*r.width,Math.random()*r.height,2,2);}}
+const paintIO=new IntersectionObserver(es=>{if(es[0].isIntersecting){paintSize();paintIO.disconnect();}});paintIO.observe(easel);
+addEventListener('resize',()=>{if(!painted&&!easel.classList.contains('started'))paintSize();});
+function stroke(x,y){pg2.globalCompositeOperation='destination-out';const g=pg2.createRadialGradient(x,y,0,x,y,46);g.addColorStop(0,'rgba(0,0,0,.95)');g.addColorStop(.6,'rgba(0,0,0,.5)');g.addColorStop(1,'rgba(0,0,0,0)');pg2.fillStyle=g;pg2.beginPath();pg2.arc(x,y,46,0,7);pg2.fill();}
+function brush(e){if(painted)return;const r=pcv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;easel.classList.add('started');
+  if(lastP){const dx=x-lastP[0],dy=y-lastP[1],n=Math.max(1,Math.hypot(dx,dy)/12|0);for(let k=1;k<=n;k++)stroke(lastP[0]+dx*k/n,lastP[1]+dy*k/n);}else stroke(x,y);lastP=[x,y];
+  if(++pchk%12===0){const d=pg2.getImageData(0,0,pcv.width,pcv.height).data;let c=0,t=0;for(let i=3;i<d.length;i+=160){t++;if(d[i]<40)c++;}if(c/t>.55)finishPaint();}}
+function finishPaint(){if(painted)return;painted=true;easel.classList.add('done','started');const r=easel.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,30);}
+easel.addEventListener('pointermove',brush);easel.addEventListener('pointerleave',()=>lastP=null);
+easel.addEventListener('pointerdown',e=>{lastP=null;brush(e);});
+$('#paintall').addEventListener('click',finishPaint);
 
 frame();ember();
 })();
