@@ -233,6 +233,17 @@ nav{position:fixed;top:0;left:0;right:0;z-index:80;display:flex;align-items:cent
 .brushhint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:italic 400 22px Fraunces;color:var(--muted);pointer-events:none;transition:opacity .6s}
 .easel.started .brushhint{opacity:0}
 
+
+.smoke{position:absolute;left:58%;top:6%;width:70px;height:70px;pointer-events:none;opacity:0}
+.smoke i{position:absolute;left:50%;bottom:0;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:radial-gradient(circle,rgba(190,170,210,.7),rgba(190,170,210,0) 70%)}
+.smoke.go{animation:smk 1.8s ease-out}
+.smoke.go i{animation:puff 1.8s ease-out forwards}
+.smoke.go i:nth-child(2){animation-delay:.15s}.smoke.go i:nth-child(3){animation-delay:.3s}
+@keyframes smk{0%,100%{opacity:0}15%,70%{opacity:1}}
+@keyframes puff{0%{transform:translate(0,0) scale(.4)}100%{transform:translate(var(--dx,10px),-90px) scale(2.6);opacity:0}}
+.diya.rubbing svg{animation:wob .25s ease-in-out infinite alternate}
+@keyframes wob{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
+
 /* 2 projects */
 .projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
 .proj{padding:22px 22px 24px;position:relative;overflow:hidden}
@@ -333,19 +344,28 @@ footer{position:relative;z-index:2;display:flex;justify-content:space-between;fl
   <defs>
     <radialGradient id="gOuter" cx=".5" cy=".78" r=".75"><stop offset="0" stop-color="#fff2c4"/><stop offset=".45" stop-color="#ffbe4d"/><stop offset="1" stop-color="#e2661e"/></radialGradient>
     <radialGradient id="gCore" cx=".5" cy=".8" r=".7"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ffe9a8"/></radialGradient>
+    <linearGradient id="gBrass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6dc95"/><stop offset=".45" stop-color="#d9a441"/><stop offset="1" stop-color="#8a5a1c"/></linearGradient>
     <linearGradient id="gClay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cf8250"/><stop offset="1" stop-color="#8f4626"/></linearGradient>
     <linearGradient id="gOil" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5a2f17"/><stop offset=".6" stop-color="#8a5a24"/><stop offset="1" stop-color="#c9933e"/></linearGradient>
     <radialGradient id="gHalo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd98c" stop-opacity=".75"/><stop offset=".5" stop-color="#ffd98c" stop-opacity=".18"/><stop offset="1" stop-color="#ffd98c" stop-opacity="0"/></radialGradient>
     <radialGradient id="lanG" cx=".5" cy=".62" r=".6"><stop offset="0" stop-color="#fff4cc"/><stop offset=".55" stop-color="#f6b55a"/><stop offset="1" stop-color="#d9772b"/></radialGradient>
     <g id="flame"><path d="M0 0 C-11 -6 -12 -24 0 -46 C12 -24 11 -6 0 0Z" fill="url(#gOuter)"/><path class="core" d="M0 -2 C-5 -5 -5 -15 0 -26 C5 -15 5 -5 0 -2Z" fill="url(#gCore)"/><ellipse cx="0" cy="-3" rx="3.2" ry="2.2" fill="#7fb4ff" opacity=".55"/></g>
     <g id="diya">
-      <ellipse cx="100" cy="128" rx="78" ry="8" fill="rgba(74,53,39,.18)"/>
-      <path d="M22 70 C30 118 150 124 168 76 C176 68 188 60 196 52 C184 54 172 58 160 62 L44 62 C32 62 24 64 22 70Z" fill="url(#gClay)"/>
-      <ellipse cx="96" cy="64" rx="74" ry="9" fill="#e9c79b"/>
-      <ellipse cx="96" cy="65" rx="66" ry="6.5" fill="url(#gOil)"/>
-      <g fill="#f6e3c4"><circle cx="50" cy="88" r="2.2"/><circle cx="66" cy="96" r="2.2"/><circle cx="84" cy="100" r="2.2"/><circle cx="102" cy="101" r="2.2"/><circle cx="120" cy="98" r="2.2"/><circle cx="137" cy="92" r="2.2"/><circle cx="152" cy="84" r="2.2"/></g>
-      <path d="M58 80 C80 92 118 93 142 82" stroke="#f6e3c4" stroke-width="1.5" fill="none" stroke-dasharray="1 5" stroke-linecap="round"/>
-      <path class="tip" d="M178 60 C182 54 186 50 189 46" stroke="#f3e2c3" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <ellipse cx="94" cy="134" rx="70" ry="7" fill="rgba(74,53,39,.2)"/>
+      <path d="M76 110 L112 110 L122 126 Q94 133 66 126Z" fill="url(#gBrass)"/>
+      <ellipse cx="94" cy="126" rx="28" ry="5" fill="#8a5a1c" opacity=".55"/>
+      <path d="M36 82 C8 74 6 110 38 100" fill="none" stroke="url(#gBrass)" stroke-width="7" stroke-linecap="round"/>
+      <path d="M22 80 C14 72 20 64 28 70" fill="none" stroke="#b07a2a" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M146 70 C162 68 172 60 185 47 L191 52 C180 70 166 84 150 92Z" fill="url(#gBrass)"/>
+      <path d="M30 86 C30 62 152 58 160 82 C152 106 40 112 30 86Z" fill="url(#gBrass)"/>
+      <path d="M44 94 C70 106 128 104 150 90" fill="none" stroke="#8a5a1c" stroke-width="1.5" opacity=".5"/>
+      <g fill="#7a4d16" opacity=".55"><circle cx="64" cy="92" r="2"/><circle cx="80" cy="96" r="2"/><circle cx="96" cy="97" r="2"/><circle cx="112" cy="96" r="2"/><circle cx="128" cy="92" r="2"/></g>
+      <ellipse cx="95" cy="67" rx="30" ry="6" fill="#a8742a"/>
+      <path d="M70 67 C72 50 118 50 120 67Z" fill="url(#gBrass)"/>
+      <path d="M78 62 C82 54 96 52 104 54" fill="none" stroke="#fff3cf" stroke-width="2.5" opacity=".6" stroke-linecap="round"/>
+      <circle cx="95" cy="48" r="5" fill="url(#gBrass)"/><path d="M95 43 L95 37" stroke="#a8742a" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M44 74 C60 66 90 64 110 66" fill="none" stroke="#fff3cf" stroke-width="3" opacity=".45" stroke-linecap="round"/>
+      <path class="tip" d="M184 49 L188 45" stroke="#f3e2c3" stroke-width="3" stroke-linecap="round"/>
     </g>
   </defs>
 </svg>
@@ -382,13 +402,13 @@ footer{position:relative;z-index:2;display:flex;justify-content:space-between;fl
 <!-- LAMP 1 -->
 <section class="ch" id="l1" data-i="0">
   <div class="lampcol"><div class="lampbox">
-    <button class="diya" aria-label="Light lamp one"><svg viewBox="0 0 200 150"><circle class="glowc" cx="189" cy="30" r="70" fill="url(#gHalo)"/><use href="#diya"/><g transform="translate(189 47)"><use href="#flame" class="fl"/></g></svg><i class="wick"></i><i class="ignite"></i></button>
+    <button class="diya" aria-label="Light lamp one"><svg viewBox="0 0 200 150"><circle class="glowc" cx="189" cy="30" r="70" fill="url(#gHalo)"/><use href="#diya"/><g transform="translate(189 47)"><use href="#flame" class="fl"/></g></svg><i class="wick"></i><i class="ignite"></i><span class="smoke"><i></i><i style="--dx:-14px"></i><i style="--dx:20px"></i></span></button>
     <div class="lampno">LAMP 01 / 06</div>
     <h2 class="lamptitle">who <em>I am</em></h2>
     <div class="status">unlit</div>
   </div></div>
   <div class="body">
-    <div class="ask"><button data-light>✦ light this lamp <span>· bring the flame or tap</span></button></div>
+    <div class="ask"><button data-light>✦ rub this lamp <span>· or bring the flame, or tap</span></button></div>
     <div class="veil stag">
       <p class="big">An English Honours graduate who came to marketing through <em>words</em>, and stayed for the <em>numbers</em>.</p>
       <div class="who">
@@ -442,13 +462,13 @@ footer{position:relative;z-index:2;display:flex;justify-content:space-between;fl
 <!-- LAMP 2 -->
 <section class="ch" id="l2" data-i="1">
   <div class="lampcol"><div class="lampbox">
-    <button class="diya" aria-label="Light lamp two"><svg viewBox="0 0 200 150"><circle class="glowc" cx="189" cy="30" r="70" fill="url(#gHalo)"/><use href="#diya"/><g transform="translate(189 47)"><use href="#flame" class="fl"/></g></svg><i class="wick"></i><i class="ignite"></i></button>
+    <button class="diya" aria-label="Light lamp two"><svg viewBox="0 0 200 150"><circle class="glowc" cx="189" cy="30" r="70" fill="url(#gHalo)"/><use href="#diya"/><g transform="translate(189 47)"><use href="#flame" class="fl"/></g></svg><i class="wick"></i><i class="ignite"></i><span class="smoke"><i></i><i style="--dx:-14px"></i><i style="--dx:20px"></i></span></button>
     <div class="lampno">LAMP 02 / 06</div>
     <h2 class="lamptitle">what I've <em>built</em></h2>
     <div class="status">unlit</div>
   </div></div>
   <div class="body">
-    <div class="ask"><button data-light>✦ light this lamp <span>· bring the flame or tap</span></button></div>
+    <div class="ask"><button data-light>✦ rub this lamp <span>· or bring the flame, or tap</span></button></div>
     <div class="veil stag">
       <p class="big">Four MBA consulting projects. <em>Real organisations, real problems.</em></p>
       <div class="projects">
@@ -464,13 +484,13 @@ footer{position:relative;z-index:2;display:flex;justify-content:space-between;fl
 <!-- LAMP 3 -->
 <section class="ch" id="l3" data-i="2">
   <div class="lampcol"><div class="lampbox">
-    <button class="diya" aria-label="Light lamp three"><svg viewBox="0 0 200 150"><circle class="glowc" cx="189" cy="30" r="70" fill="url(#gHalo)"/><use href="#diya"/><g transform="translate(189 47)"><use href="#flame" class="fl"/></g></svg><i class="wick"></i><i class="ignite"></i></button>
+    <button class="diya" aria-label="Light lamp three"><svg viewBox="0 0 200 150"><circle class="glowc" cx="189" cy="30" r="70" fill="url(#gHalo)"/><use href="#diya"/><g transform="translate(189 47)"><use href="#flame" class="fl"/></g></svg><i class="wick"></i><i class="ignite"></i><span class="smoke"><i></i><i style="--dx:-14px"></i><i style="--dx:20px"></i></span></button>
     <div class="lampno">LAMP 03 / 06</div>
     <h2 class="lamptitle">where I've <em>worked</em></h2>
     <div class="status">unlit</div>
   </div></div>
   <div class="body">
-    <div class="ask"><button data-light>✦ light this lamp <span>· bring the flame or tap</span></button></div>
+    <div class="ask"><button data-light>✦ rub this lamp <span>· or bring the flame, or tap</span></button></div>
     <div class="veil stag">
       <p class="big">From airport floors to warehouse floors. <em>Every chapter added a new lens.</em></p>
       <div class="journey cast">
@@ -505,13 +525,13 @@ footer{position:relative;z-index:2;display:flex;justify-content:space-between;fl
 <!-- LAMP 4 -->
 <section class="ch" id="l4" data-i="3">
   <div class="lampcol"><div class="lampbox">
-    <button class="diya" aria-label="Light lamp four"><svg viewBox="0 0 200 150"><circle class="glowc" cx="189" cy="30" r="70" fill="url(#gHalo)"/><use href="#diya"/><g transform="translate(189 47)"><use href="#flame" class="fl"/></g></svg><i class="wick"></i><i class="ignite"></i></button>
+    <button class="diya" aria-label="Light lamp four"><svg viewBox="0 0 200 150"><circle class="glowc" cx="189" cy="30" r="70" fill="url(#gHalo)"/><use href="#diya"/><g transform="translate(189 47)"><use href="#flame" class="fl"/></g></svg><i class="wick"></i><i class="ignite"></i><span class="smoke"><i></i><i style="--dx:-14px"></i><i style="--dx:20px"></i></span></button>
     <div class="lampno">LAMP 04 / 06</div>
     <h2 class="lamptitle">what I <em>write</em></h2>
     <div class="status">unlit</div>
   </div></div>
   <div class="body">
-    <div class="ask"><button data-light>✦ light this lamp <span>· bring the flame or tap</span></button></div>
+    <div class="ask"><button data-light>✦ rub this lamp <span>· or bring the flame, or tap</span></button></div>
     <div class="veil stag">
       <p class="big">Poems, written under a lamp. <em>Pick a page to read.</em></p>
       <div class="poems">
@@ -527,13 +547,13 @@ footer{position:relative;z-index:2;display:flex;justify-content:space-between;fl
 <!-- LAMP 5 -->
 <section class="ch" id="l5" data-i="4">
   <div class="lampcol"><div class="lampbox">
-    <button class="diya" aria-label="Light lamp five"><svg viewBox="0 0 200 150"><circle class="glowc" cx="189" cy="30" r="70" fill="url(#gHalo)"/><use href="#diya"/><g transform="translate(189 47)"><use href="#flame" class="fl"/></g></svg><i class="wick"></i><i class="ignite"></i></button>
+    <button class="diya" aria-label="Light lamp five"><svg viewBox="0 0 200 150"><circle class="glowc" cx="189" cy="30" r="70" fill="url(#gHalo)"/><use href="#diya"/><g transform="translate(189 47)"><use href="#flame" class="fl"/></g></svg><i class="wick"></i><i class="ignite"></i><span class="smoke"><i></i><i style="--dx:-14px"></i><i style="--dx:20px"></i></span></button>
     <div class="lampno">LAMP 05 / 06</div>
     <h2 class="lamptitle">what keeps <em>me lit</em></h2>
     <div class="status">unlit</div>
   </div></div>
   <div class="body">
-    <div class="ask"><button data-light>✦ light this lamp <span>· bring the flame or tap</span></button></div>
+    <div class="ask"><button data-light>✦ rub this lamp <span>· or bring the flame, or tap</span></button></div>
     <div class="veil stag">
       <p class="big">Off the clock: <em>running, photographs, paint,</em> and a kitchen I'll show you one day.</p>
 
@@ -608,13 +628,13 @@ footer{position:relative;z-index:2;display:flex;justify-content:space-between;fl
 <!-- LAMP 6 -->
 <section class="ch" id="l6" data-i="5">
   <div class="lampcol"><div class="lampbox">
-    <button class="diya" aria-label="Light lamp six"><svg viewBox="0 0 200 150"><circle class="glowc" cx="189" cy="30" r="70" fill="url(#gHalo)"/><use href="#diya"/><g transform="translate(189 47)"><use href="#flame" class="fl"/></g></svg><i class="wick"></i><i class="ignite"></i></button>
+    <button class="diya" aria-label="Light lamp six"><svg viewBox="0 0 200 150"><circle class="glowc" cx="189" cy="30" r="70" fill="url(#gHalo)"/><use href="#diya"/><g transform="translate(189 47)"><use href="#flame" class="fl"/></g></svg><i class="wick"></i><i class="ignite"></i><span class="smoke"><i></i><i style="--dx:-14px"></i><i style="--dx:20px"></i></span></button>
     <div class="lampno">LAMP 06 / 06</div>
     <h2 class="lamptitle">let's <em>talk</em></h2>
     <div class="status">unlit</div>
   </div></div>
   <div class="body">
-    <div class="ask"><button data-light>✦ light this lamp <span>· bring the flame or tap</span></button></div>
+    <div class="ask"><button data-light>✦ rub this lamp <span>· or bring the flame, or tap</span></button></div>
     <div class="veil stag talk">
       <h2>let's <em>talk.</em></h2>
       <p class="p">Open to business analyst, marketing, brand and digital roles in Melbourne. Full working rights in Australia.</p>
@@ -846,6 +866,7 @@ function checkWicks(){
 function light(i,quiet){
   if(lit[i])return;lit[i]=true;const c=chs[i];c.classList.add('lit');c.classList.remove('near');
   c.querySelector('.status').textContent='lit ✦';
+  const sm=c.querySelector('.smoke');if(sm){sm.classList.remove('go');void sm.offsetWidth;sm.classList.add('go');}
   const ig=c.querySelector('.ignite');ig.classList.remove('go');void ig.offsetWidth;ig.classList.add('go');
   if(!quiet){const w=c.querySelector('.wick').getBoundingClientRect();burst(w.left,w.top-18,26);}
   if(i===0)setTimeout(()=>{vel+=7},400);
@@ -1022,6 +1043,12 @@ function finishPaint(){if(painted)return;painted=true;easel.classList.add('done'
 easel.addEventListener('pointermove',brush);easel.addEventListener('pointerleave',()=>lastP=null);
 easel.addEventListener('pointerdown',e=>{lastP=null;brush(e);});
 $('#paintall').addEventListener('click',finishPaint);
+
+/* ===== Aladdin's lamp: rub it to light it ===== */
+chs.forEach((c,i)=>{const d=c.querySelector('.diya');let lastX=null,dir=0,flips=0,t0=0,tm;
+  d.addEventListener('pointermove',e=>{if(lit[i])return;const x=e.clientX;if(lastX!==null){const nd=Math.sign(x-lastX);if(nd&&nd!==dir){if(dir){flips++;d.classList.add('rubbing');clearTimeout(tm);tm=setTimeout(()=>{d.classList.remove('rubbing');flips=0},700);}dir=nd;}
+    if(flips>=5){d.classList.remove('rubbing');light(i);}}lastX=x;});
+  d.addEventListener('pointerleave',()=>{lastX=null;});});
 
 frame();ember();
 })();
