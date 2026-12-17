@@ -313,6 +313,14 @@ canvas#embers{position:fixed;inset:0;pointer-events:none;z-index:120}
 .poem .ln{display:block;opacity:0;filter:blur(5px);transform:translateY(8px);animation:ln 1s forwards}
 @keyframes ln{to{opacity:1;filter:none;transform:none}}
 .talk .lantern-box{margin:34px auto 0;text-align:left}
+.proof{margin-top:70px;padding:clamp(24px,4vw,44px);border-radius:22px;background:var(--cocoa);color:var(--cream);box-shadow:0 30px 60px rgba(74,53,39,.25)}
+.proof-h span{display:block;font:800 11px Manrope;letter-spacing:.35em;text-transform:uppercase;color:var(--amber)}
+.proof-h b{display:block;font:400 clamp(28px,3.4vw,40px)/1.1 Fraunces;margin:8px 0 26px;color:#fff6e6}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:22px 26px}
+.stat{border-top:1px solid rgba(243,230,211,.2);padding-top:14px}
+.stat b{display:block;font:400 clamp(44px,5vw,60px)/1 Fraunces;color:var(--glow)}
+.stat span{display:block;font-size:13px;line-height:1.45;color:#e3d4bd;margin-top:6px}
+
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -439,7 +447,7 @@ canvas#embers{position:fixed;inset:0;pointer-events:none;z-index:120}
                 <dl>
                   <dt>education</dt><dd>MBA, RMIT University · Completed<br>BA (Hons) English, GGSIPU Delhi</dd>
                   <dt>experience</dt><dd>Woolworths · Linfox<br>Hyundai Motor India · HP</dd>
-                  <dt>strengths</dt><dd>Data storytelling · Tableau<br>Stakeholder mapping · Brand activations</dd>
+                  <dt>strengths</dt><dd>Data storytelling · Research<br>Stakeholder mapping · Brand activations</dd>
                   <dt>work rights</dt><dd>Full working rights in Australia</dd>
                   <dt>say hi</dt><dd>207chaudharychirag@gmail.com<br>+61 425 196 399</dd>
                 </dl>
@@ -454,9 +462,9 @@ canvas#embers{position:fixed;inset:0;pointer-events:none;z-index:120}
         <div class="hello">n a m a s t e !</div>
         <div class="intro">Pull up a chair. Here's the short version of me.</div>
         <h3>my story</h3>
-        <p>I'm an MBA graduate from RMIT University in Melbourne, with an English Honours degree from Delhi behind it. I came to marketing through words and stayed for the numbers.</p>
-        <p>I've worked on airport floors launching brands for Hyundai and HP, in warehouses keeping Melbourne's orders moving, and in MBA consulting teams solving problems for real organisations. Every chapter added a new lens.</p>
-        <p>I want to work where data and people meet: turning what the numbers say into a story a team can act on.</p>
+        <p>I'm an MBA graduate from RMIT University with a background in English literature, brand experience and operations. I work where data meets people: finding what the numbers are saying, then turning it into a clear story a team can act on.</p>
+        <p>In four MBA consulting projects I led a five-person team on a digital transformation roadmap for Life Saving Victoria, assessed AI-enabled supply chain options for Cargill, and benchmarked eight MBA programs with primary research from 30+ students. Before that I ran brand activations for HP and Hyundai in New Delhi, including at IGI Airport, which serves 70M+ passengers a year.</p>
+        <p>In Melbourne I've learned operations from the floor up at Linfox and Woolworths, where pace and accuracy aren't optional. I'm now looking for a business analyst, marketing or brand role where I can bring all three: analysis, storytelling and execution.</p>
         <h3>education</h3>
         <div class="tl">
           <div><b>MBA, RMIT University</b><span>Melbourne · 2024 – 2026 · Completed</span></div>
@@ -464,22 +472,35 @@ canvas#embers{position:fixed;inset:0;pointer-events:none;z-index:120}
         </div>
         <h3>experience</h3>
         <div class="tl">
-          <div><b>Woolworths Group · Online Team Member</b><span>Melbourne · 2024 – present · 200+ orders a day at 98%+ accuracy</span></div>
-          <div><b>Linfox · Warehouse Associate</b><span>Melbourne · 2024 – 2025</span></div>
-          <div><b>Hyundai Motor India &amp; HP Premium Laptops</b><span>Brand experience · New Delhi · 2019 – 2021 · on-ground activations at India's busiest airport</span></div>
+          <div><b>Woolworths Group · Online Team Member, Customer Fulfilment Centre</b><span>Melbourne · Sep 2024 – present · 200+ orders a day at 98%+ picking accuracy</span></div>
+          <div><b>Linfox · Warehouse Associate</b><span>Melbourne · 2024 – 2025 · end-to-end warehouse operations through peak season</span></div>
+          <div><b>Hyundai Motor India · Brand Experience Associate</b><span>New Delhi · Dec 2020 – Mar 2021 · engaged 50+ potential customers a day through on-ground activations</span></div>
+          <div><b>HP Premium Laptops (PMG India) · Event Marketing Representative</b><span>New Delhi · Dec 2019 – Mar 2020 · led promotions at IGI Airport; supported campaigns for Mahindra Formula E, Samsung India and Kiran Nadar Museum</span></div>
         </div>
       </div>
 
       <div class="side reveal">
         <h4>What I bring</h4>
         <div class="chips">
-          <span class="chip">Data storytelling</span><span class="chip">Tableau</span><span class="chip">Data modelling</span><span class="chip">Risk analysis</span><span class="chip">Stakeholder mapping</span><span class="chip">Digital strategy</span><span class="chip">Brand activations</span><span class="chip">Event marketing</span><span class="chip">Copywriting</span><span class="chip">Research</span>
+          <span class="chip">Data storytelling</span><span class="chip">Business analysis</span><span class="chip">Data modelling</span><span class="chip">Risk analysis</span><span class="chip">Stakeholder mapping</span><span class="chip">Digital strategy</span><span class="chip">Brand activations</span><span class="chip">Event marketing</span><span class="chip">Copywriting</span><span class="chip">Research</span>
         </div>
         <h4>Certifications</h4>
-        <div class="tile"><i>◐</i><div><b>Deloitte</b><span>Forage job simulation · 2025</span></div></div>
-        <div class="tile"><i>◆</i><div><b>Goldman Sachs</b><span>Forage job simulation · 2025</span></div></div>
+        <div class="tile"><i>◐</i><div><b>Deloitte Australia</b><span>Data analytics job simulation · Forage · 2025</span></div></div>
+        <div class="tile"><i>◆</i><div><b>Goldman Sachs</b><span>Risk analysis job simulation · Forage · 2025</span></div></div>
+        <div class="tile"><i>✦</i><div><b>Linkway Learning</b><span>Business analytics case study · 2026</span></div></div>
         <h4 style="margin-top:22px">Languages</h4>
         <div class="chips"><span class="chip">English</span><span class="chip">Hindi</span></div>
+      </div>
+    </div>
+    <div class="proof reveal" id="proof">
+      <div class="proof-h"><span>proof, not promises</span><b>What I've actually done</b></div>
+      <div class="stats">
+        <div class="stat"><b data-n="4">0</b><span>MBA consulting projects for real organisations</span></div>
+        <div class="stat"><b data-n="5">0</b><span>person team I led on the Life Saving Victoria roadmap</span></div>
+        <div class="stat"><b data-n="30" data-s="+">0</b><span>students in my primary research</span></div>
+        <div class="stat"><b data-n="8">0</b><span>competitor MBA programs benchmarked</span></div>
+        <div class="stat"><b data-n="200" data-s="+">0</b><span>customer orders fulfilled a day at Woolworths</span></div>
+        <div class="stat"><b data-n="98" data-s="%+">0</b><span>picking accuracy, under time pressure</span></div>
       </div>
     </div>
   </div>
@@ -925,12 +946,12 @@ const D={
   <div class="proj"><em>02</em><div><b>Cargill</b><small>AI-enabled supply chain consulting</small><p>Stakeholder mapping and governance assessment for a global agribusiness, with recommendations for AI in forecasting and waste reduction.</p></div></div>
   <div class="proj"><em>03</em><div><b>RMIT MBA: Product Innovation</b><small>Primary research · 30+ students</small><p>Reframed the MBA as a digital product, benchmarked 8 competitor programs and proposed an AI feature roadmap.</p></div></div>
   <div class="proj"><em>04</em><div><b>RMIT MBA: Ventures</b><small>Digital entrepreneurship</small><p>Developed two digital business concepts to pitch-ready stage, with lean models, market sizing and competitor analysis.</p></div></div>`},
- data:{n:2,chip:'data & simulations',k:'02 · DATA & ANALYTICS',t:'Deloitte & Goldman Sachs',s:'Forage job simulations · 2025',
-  body:`<p>Two job simulations that put my analytics to work on real-style briefs.</p><div class="proj"><em>◐</em><div><b>Deloitte &amp; Goldman Sachs</b><small>Forage job simulations · 2025</small><p>Data modelling, Tableau, risk analysis and critical thinking.</p></div></div><div class="proj"><em>✦</em><div><b>How I use it</b><small>Analytics + storytelling</small><p>I connect the analyst's numbers to the marketer's story, so the recommendation is right and easy to act on.</p></div></div>`},
+ data:{n:2,chip:'data & simulations',k:'02 · DATA & ANALYTICS',t:'Analytics, proven',s:'Deloitte · Goldman Sachs · Linkway',
+  body:`<p>Job simulations and a case study that put my analytics to work on real-style briefs.</p><div class="proj"><em>◐</em><div><b>Deloitte &amp; Goldman Sachs</b><small>Forage job simulations · 2025</small><p>Deloitte: data modelling and analysis. Goldman Sachs: quantitative risk analysis and critical thinking.</p></div></div><div class="proj"><em>◆</em><div><b>Linkway Learning</b><small>Business analytics case study · 2026</small><p>A completed end-to-end case study in business analytics.</p></div></div><div class="proj"><em>✦</em><div><b>How I use it</b><small>Analytics + storytelling</small><p>I connect the analyst's numbers to the marketer's story, so the recommendation is right and easy to act on.</p></div></div>`},
  brand:{n:3,chip:'brand & events',k:'03 · BRAND EXPERIENCE',t:'Hyundai & HP',s:'New Delhi · 2019 – 2021',
-  body:`<div class="proj"><em>03</em><div><b>Hyundai Motor India &amp; HP Premium Laptops</b><small>Brand experience · New Delhi · 2019 – 2021</small><p>On-ground activations and event marketing at India's busiest airport, putting brands in front of thousands of travellers a day.</p></div></div>`},
+  body:`<div class="proj"><em>01</em><div><b>Hyundai Motor India · Brand Experience Associate</b><small>New Delhi · Dec 2020 – Mar 2021</small><p>Brand experience and customer engagement for India's second-largest car maker, engaging 50+ potential customers a day through on-ground activations.</p></div></div><div class="proj"><em>02</em><div><b>HP Premium Laptops (PMG India) · Event Marketing Representative</b><small>New Delhi · Dec 2019 – Mar 2020</small><p>Led promotions for HP premium laptops at IGI Airport (70M+ passengers a year), and supported experiential campaigns for Mahindra Formula E, Samsung India and Kiran Nadar Museum.</p></div></div>`},
  ops:{n:4,chip:'operations',k:'04 · OPERATIONS',t:'Warehouse to doorstep',s:'Woolworths & Linfox · Melbourne',
-  body:`<div class="proj"><em>01</em><div><b>Woolworths Group</b><small>Online Team Member · 2024 – present</small><p>Picking and fulfilling 200+ orders a day at 98%+ accuracy.</p></div></div><div class="proj"><em>02</em><div><b>Linfox</b><small>Warehouse Associate · Melbourne · 2024 – 2025</small><p>Supply chain operations on the warehouse floor: the same problems I later studied in the Cargill project.</p></div></div>`},
+  body:`<div class="proj"><em>01</em><div><b>Woolworths Group</b><small>Online Team Member · Sep 2024 – present</small><p>Preparing and fulfilling 200+ customer orders a day at 98%+ picking accuracy, under time pressure.</p></div></div><div class="proj"><em>02</em><div><b>Linfox</b><small>Warehouse Associate · Melbourne · 2024 – 2025</small><p>Supply chain operations on the warehouse floor: the same problems I later studied in the Cargill project.</p></div></div>`},
  edu:{n:5,chip:'education',k:'05 · EDUCATION',t:'MBA, completed',s:'RMIT University · Melbourne',
   body:`<div class="proj"><em>01</em><div><b>MBA, RMIT University</b><small>Melbourne · 2024 – 2026 · Completed</small><p>Strategy, leadership and digital transformation.</p></div></div><div class="proj"><em>02</em><div><b>BA (Honours) English</b><small>GGSIPU · Delhi · 2018 – 2022</small><p>Critical analysis, communication and turning complex ideas into clear stories.</p></div></div>`},
  poems:{n:6,chip:'poems',k:'06 · POEMS',t:'Written under a lamp',s:'four poems · tap to read',go:'poems'},
@@ -977,6 +998,11 @@ $$('.pn').forEach(c=>{c.addEventListener('mouseenter',()=>label('read'));c.addEv
 /* contact polaroids parallax */
 const pols=$$('.pol');addEventListener('pointermove',e=>{const px=e.clientX/innerWidth-.5,py=e.clientY/innerHeight-.5;pols.forEach((p,i)=>{const d=(i%3+1)*8;p.style.transform=`translate(${px*d}px,${py*d}px)`;});});
 $$('.btn').forEach(b=>{b.addEventListener('mouseenter',()=>label(''));});
+
+/* proof numbers count up */
+const proofIO=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;proofIO.disconnect();
+  $$('.stat b').forEach(b=>{const n=+b.dataset.n,suf=b.dataset.s||'',t0=performance.now();(function up(t){const f=Math.min(1,(t-t0)/1400),v=Math.round(n*(1-Math.pow(1-f,3)));b.textContent=v+suf;if(f<1)requestAnimationFrame(up);})(t0);});}),{threshold:.3});
+proofIO.observe($('#proof'));
 
 /* sparks */
 const ecv=$('#embers'),ectx=ecv.getContext('2d');let P=[];
