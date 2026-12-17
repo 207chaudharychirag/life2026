@@ -313,6 +313,21 @@ canvas#embers{position:fixed;inset:0;pointer-events:none;z-index:120}
 .poem .ln{display:block;opacity:0;filter:blur(5px);transform:translateY(8px);animation:ln 1s forwards}
 @keyframes ln{to{opacity:1;filter:none;transform:none}}
 .talk .lantern-box{margin:34px auto 0;text-align:left}
+.cases{margin-top:70px;display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:20px}
+.cases-h{grid-column:1/-1}
+.cases-h span{display:block;font:800 11px Manrope;letter-spacing:.35em;text-transform:uppercase;color:var(--gold)}
+.cases-h b{display:block;font:400 clamp(28px,3.4vw,40px)/1.1 Fraunces;color:var(--cocoa);margin-top:6px}
+.case{padding:22px 22px 20px;display:flex;flex-direction:column}
+.case-top{display:flex;gap:14px;align-items:flex-start;margin-bottom:12px}
+.case-top em{font:300 40px/1 Fraunces;color:var(--sand);font-style:normal}
+.case-top h3{font:400 23px/1.15 Fraunces;color:var(--cocoa)}
+.case-top small{display:block;color:var(--gold);font-weight:700;font-size:12px;margin-top:3px}
+.case dl{margin:0 0 12px}
+.case dt{font:800 9.5px Manrope;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);margin-top:9px}
+.case dd{margin:2px 0 0;font-size:14px;color:#4f4236;line-height:1.5}
+.case-tags{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px}
+.case-tags span{font-size:11.5px;border:1px solid var(--sand);border-radius:20px;padding:3px 10px;background:var(--cream)}
+
 .herocta{position:relative;z-index:3;text-align:center;padding:0 18px 70px;margin-top:-10px}
 .herocta p{margin:0 0 14px;color:#5b4c3e;font-size:15px}
 .herocta p b{color:var(--cocoa)}
@@ -504,6 +519,7 @@ canvas#embers{position:fixed;inset:0;pointer-events:none;z-index:120}
         <div class="tl">
           <div><b>Woolworths Group · Online Team Member, Customer Fulfilment Centre</b><span>Melbourne · Sep 2024 – present · 200+ orders a day at 98%+ picking accuracy</span></div>
           <div><b>Linfox · Warehouse Associate</b><span>Melbourne · 2024 – 2025 · end-to-end warehouse operations through peak season</span></div>
+          <div><b>Agricultural venture &amp; MBA studies · India</b><span>2022 – 2024 · began an MBA in India, then paused it to develop a farming project. It didn't reach launch, but it taught me how much planning, money and execution a real business needs, and led me to complete my MBA at RMIT</span></div>
           <div><b>Hyundai Motor India · Brand Experience Associate</b><span>New Delhi · Dec 2020 – Mar 2021 · engaged 50+ potential customers a day through on-ground activations</span></div>
           <div><b>HP Premium Laptops (PMG India) · Event Marketing Representative</b><span>New Delhi · Dec 2019 – Mar 2020 · led promotions at IGI Airport; supported campaigns for Mahindra Formula E, Samsung India and Kiran Nadar Museum</span></div>
         </div>
@@ -643,7 +659,47 @@ canvas#embers{position:fixed;inset:0;pointer-events:none;z-index:120}
       <div class="peek" id="peek"><small></small><b></b><span></span></div>
     </div>
   </div>
-  <div class="inner"><div class="legend" id="legend"></div></div>
+  <div class="inner"><div class="legend" id="legend"></div>
+    <div class="cases reveal">
+      <div class="cases-h"><span>selected projects</span><b>How I work, project by project</b></div>
+      <article class="case cast">
+        <div class="case-top"><em>01</em><div><h3>Life Saving Victoria</h3><small>MBA consulting · digital transformation strategy</small></div></div>
+        <dl>
+          <dt>Challenge</dt><dd>An organisation needing to modernise how it works across customer experience, technology and operations.</dd>
+          <dt>Approach</dt><dd>As one of a five-person consulting team, analysed the organisation's challenges and pain points across all three areas.</dd>
+          <dt>Outcome</dt><dd>A multi-phase transformation roadmap, presented by the team to senior stakeholders.</dd>
+        </dl>
+        <div class="case-tags"><span>Problem analysis</span><span>Roadmapping</span><span>Stakeholder presentation</span><span>Teamwork</span></div>
+      </article>
+      <article class="case cast">
+        <div class="case-top"><em>02</em><div><h3>Cargill</h3><small>MBA consulting · AI-enabled supply chain</small></div></div>
+        <dl>
+          <dt>Challenge</dt><dd>How a global agribusiness could use AI to improve its supply chain and logistics.</dd>
+          <dt>Approach</dt><dd>Stakeholder mapping and a governance assessment of how the business operates, to find where AI could help.</dd>
+          <dt>Outcome</dt><dd>Strategic recommendations for AI-enabled supply chain and logistics improvement.</dd>
+        </dl>
+        <div class="case-tags"><span>Stakeholder mapping</span><span>Governance assessment</span><span>Supply chain</span></div>
+      </article>
+      <article class="case cast">
+        <div class="case-top"><em>03</em><div><h3>RMIT MBA: Product Innovation</h3><small>Primary research · competitor benchmarking</small></div></div>
+        <dl>
+          <dt>Challenge</dt><dd>What would make the MBA program more valuable if it were treated like a digital product?</dd>
+          <dt>Approach</dt><dd>Primary research with 30+ students, and benchmarking against 8 competitor MBA programs.</dd>
+          <dt>Outcome</dt><dd>Recommendations on AI integration and student outcomes, grounded in the research.</dd>
+        </dl>
+        <div class="case-tags"><span>Primary research</span><span>Benchmarking</span><span>Product thinking</span></div>
+      </article>
+      <article class="case cast">
+        <div class="case-top"><em>04</em><div><h3>RMIT MBA: Ventures</h3><small>Digital entrepreneurship</small></div></div>
+        <dl>
+          <dt>Challenge</dt><dd>Take two digital business ideas from a blank page to a credible pitch.</dd>
+          <dt>Approach</dt><dd>Lean business models, market sizing and competitor analysis for each concept.</dd>
+          <dt>Outcome</dt><dd>Two validated concepts, developed to pitch-ready stage.</dd>
+        </dl>
+        <div class="case-tags"><span>Market sizing</span><span>Competitor analysis</span><span>Business modelling</span></div>
+      </article>
+    </div>
+  </div>
 </section>
 
 <!-- POEMS -->
@@ -785,6 +841,7 @@ canvas#embers{position:fixed;inset:0;pointer-events:none;z-index:120}
     <li><b>Strategy and the floor.</b> Four MBA consulting projects (Life Saving Victoria, Cargill, two RMIT innovation projects), plus brand activations for HP and Hyundai and warehouse operations at Woolworths and Linfox.</li>
     <li><b>Learns fast, then performs better.</b> From not running a 5K at the start of 2026 to a 1:56:35 half marathon in October.</li>
     <li><b>Team player.</b> Part of the five-person team behind the Life Saving Victoria roadmap; keeps pace in high-volume teams.</li>
+    <li><b>Analyst habits already in use.</b> Stakeholder mapping, primary research, competitor benchmarking and market sizing, all applied in real MBA projects.</li>
   </ul>
   <h4>Proof</h4>
   <ul class="qvlist">
