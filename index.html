@@ -313,6 +313,42 @@ canvas#embers{position:fixed;inset:0;pointer-events:none;z-index:120}
 .poem .ln{display:block;opacity:0;filter:blur(5px);transform:translateY(8px);animation:ln 1s forwards}
 @keyframes ln{to{opacity:1;filter:none;transform:none}}
 .talk .lantern-box{margin:34px auto 0;text-align:left}
+.cases{margin-top:70px;display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:20px}
+.cases-h{grid-column:1/-1}
+.cases-h span{display:block;font:800 11px Manrope;letter-spacing:.35em;text-transform:uppercase;color:var(--gold)}
+.cases-h b{display:block;font:400 clamp(28px,3.4vw,40px)/1.1 Fraunces;color:var(--cocoa);margin-top:6px}
+.case{padding:22px 22px 20px;display:flex;flex-direction:column}
+.case-top{display:flex;gap:14px;align-items:flex-start;margin-bottom:12px}
+.case-top em{font:300 40px/1 Fraunces;color:var(--sand);font-style:normal}
+.case-top h3{font:400 23px/1.15 Fraunces;color:var(--cocoa)}
+.case-top small{display:block;color:var(--gold);font-weight:700;font-size:12px;margin-top:3px}
+.case dl{margin:0 0 12px}
+.case dt{font:800 9.5px Manrope;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);margin-top:9px}
+.case dd{margin:2px 0 0;font-size:14px;color:#4f4236;line-height:1.5}
+.case-tags{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px}
+.case-tags span{font-size:11.5px;border:1px solid var(--sand);border-radius:20px;padding:3px 10px;background:var(--cream)}
+
+.herocta{position:relative;z-index:3;text-align:center;padding:0 18px 70px;margin-top:-10px}
+.herocta p{margin:0 0 14px;color:#5b4c3e;font-size:15px}
+.herocta p b{color:var(--cocoa)}
+.hbtns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.hbtns .btn{padding:11px 20px;font-size:13.5px;cursor:pointer;background:transparent}
+.hbtns .btn.f{background:var(--cocoa)}
+.qvfab{position:fixed;right:18px;bottom:18px;z-index:130;border:0;border-radius:40px;padding:12px 18px;background:var(--cocoa);color:var(--paper);font:600 13px Manrope;box-shadow:0 14px 30px rgba(43,33,25,.3);cursor:pointer;transition:transform .25s}
+.qvfab b{color:var(--glow)}
+.qvfab:hover{transform:translateY(-3px)}
+.qvbox{width:min(720px,100%)}
+.qvrole{color:var(--gold);font-weight:700;margin:-8px 0 16px}
+.qvgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:8px}
+.qvgrid div{background:var(--cream);border-radius:12px;padding:10px 14px}
+.qvgrid small{display:block;font:800 9.5px Manrope;letter-spacing:.25em;text-transform:uppercase;color:var(--muted)}
+.qvgrid b{font-size:13.5px}
+.qvbox h4{font:700 15px Manrope;margin:18px 0 6px}
+.qvlist{margin:0;padding-left:18px;color:#54473a;font-size:14.5px}
+.qvlist li{margin-bottom:6px}
+.qvbtns{justify-content:flex-start;margin-top:20px}
+@media(max-width:640px){.qvfab{right:12px;bottom:12px;padding:10px 14px;font-size:12px}}
+
 .proof{margin-top:70px;padding:clamp(24px,4vw,44px);border-radius:22px;background:var(--cocoa);color:var(--cream);box-shadow:0 30px 60px rgba(74,53,39,.25)}
 .proof-h span{display:block;font:800 11px Manrope;letter-spacing:.35em;text-transform:uppercase;color:var(--amber)}
 .proof-h b{display:block;font:400 clamp(28px,3.4vw,40px)/1.1 Fraunces;margin:8px 0 26px;color:#fff6e6}
@@ -419,6 +455,14 @@ canvas#embers{position:fixed;inset:0;pointer-events:none;z-index:120}
       <div class="blk deco" style="left:300px;top:560px"><div class="spaced">by <b style="color:#2b2119;letter-spacing:.85em">chirag</b> singh</div></div>
     </div>
   </div>
+  <div class="herocta">
+    <p><b>MBA graduate in Melbourne</b> · business analysis, marketing &amp; brand · full working rights in Australia</p>
+    <div class="hbtns">
+      <button class="btn f" data-qv>30-second recruiter view</button>
+      <a class="btn" href="Chirag-Singh-Resume.pdf" target="_blank" rel="noopener">Download resume</a>
+      <a class="btn" href="https://www.linkedin.com/in/chirag-singh-292193186" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
   <div class="hint">move your cursor · click a block</div>
 </header>
 
@@ -462,9 +506,10 @@ canvas#embers{position:fixed;inset:0;pointer-events:none;z-index:120}
         <div class="hello">n a m a s t e !</div>
         <div class="intro">Pull up a chair. Here's the short version of me.</div>
         <h3>my story</h3>
-        <p>I'm an MBA graduate from RMIT University with a background in English literature, brand experience and operations. I work where data meets people: finding what the numbers are saying, then turning it into a clear story a team can act on.</p>
-        <p>In four MBA consulting projects I worked in a five-person team that built a digital transformation roadmap for Life Saving Victoria, assessed AI-enabled supply chain options for Cargill, and benchmarked eight MBA programs with primary research from 30+ students. Before that I ran brand activations for HP and Hyundai in New Delhi, including at IGI Airport, which serves 70M+ passengers a year.</p>
-        <p>In Melbourne I've learned operations from the floor up at Linfox and Woolworths, where pace and accuracy aren't optional. I'm now looking for a business analyst, marketing or brand role where I can bring all three: analysis, storytelling and execution.</p>
+        <p>Most people who analyse a business have only seen it in a spreadsheet. I've also seen it from the floor: promoting HP laptops at IGI Airport, fulfilling 200+ orders a day in a Melbourne warehouse, and being part of the team that presented a transformation roadmap to Life Saving Victoria.</p>
+        <p>I learn fast, then I get better. At the start of 2026 I couldn't run a 5K; in October I ran my first half marathon in 1:56:35. I moved from an English Honours degree into business and finished an MBA at RMIT. Give me something new and I'll learn it, then raise the bar.</p>
+        <p>I'm at my best in a team. Five of us built the Life Saving Victoria roadmap together, and I've kept pace on busy warehouse floors where everyone relies on each other. I find what the numbers are saying and turn it into a story the whole team can act on.</p>
+        <p><b>Chirag means lamp.</b> Put me on your team and I'll do what a lamp does: make it easier to see what's working, what isn't, and what to do next.</p>
         <h3>education</h3>
         <div class="tl">
           <div><b>MBA, RMIT University</b><span>Melbourne · 2024 – 2026 · Completed</span></div>
@@ -474,6 +519,7 @@ canvas#embers{position:fixed;inset:0;pointer-events:none;z-index:120}
         <div class="tl">
           <div><b>Woolworths Group · Online Team Member, Customer Fulfilment Centre</b><span>Melbourne · Sep 2024 – present · 200+ orders a day at 98%+ picking accuracy</span></div>
           <div><b>Linfox · Warehouse Associate</b><span>Melbourne · 2024 – 2025 · end-to-end warehouse operations through peak season</span></div>
+          <div><b>Agricultural venture &amp; MBA studies · India</b><span>2022 – 2024 · began an MBA in India, then paused it to develop a farming project. It didn't reach launch, but it taught me how much planning, money and execution a real business needs, and led me to complete my MBA at RMIT</span></div>
           <div><b>Hyundai Motor India · Brand Experience Associate</b><span>New Delhi · Dec 2020 – Mar 2021 · engaged 50+ potential customers a day through on-ground activations</span></div>
           <div><b>HP Premium Laptops (PMG India) · Event Marketing Representative</b><span>New Delhi · Dec 2019 – Mar 2020 · led promotions at IGI Airport; supported campaigns for Mahindra Formula E, Samsung India and Kiran Nadar Museum</span></div>
         </div>
@@ -613,7 +659,47 @@ canvas#embers{position:fixed;inset:0;pointer-events:none;z-index:120}
       <div class="peek" id="peek"><small></small><b></b><span></span></div>
     </div>
   </div>
-  <div class="inner"><div class="legend" id="legend"></div></div>
+  <div class="inner"><div class="legend" id="legend"></div>
+    <div class="cases reveal">
+      <div class="cases-h"><span>selected projects</span><b>How I work, project by project</b></div>
+      <article class="case cast">
+        <div class="case-top"><em>01</em><div><h3>Life Saving Victoria</h3><small>MBA consulting · digital transformation strategy</small></div></div>
+        <dl>
+          <dt>Challenge</dt><dd>An organisation needing to modernise how it works across customer experience, technology and operations.</dd>
+          <dt>Approach</dt><dd>As one of a five-person consulting team, analysed the organisation's challenges and pain points across all three areas.</dd>
+          <dt>Outcome</dt><dd>A multi-phase transformation roadmap, presented by the team to senior stakeholders.</dd>
+        </dl>
+        <div class="case-tags"><span>Problem analysis</span><span>Roadmapping</span><span>Stakeholder presentation</span><span>Teamwork</span></div>
+      </article>
+      <article class="case cast">
+        <div class="case-top"><em>02</em><div><h3>Cargill</h3><small>MBA consulting · AI-enabled supply chain</small></div></div>
+        <dl>
+          <dt>Challenge</dt><dd>How a global agribusiness could use AI to improve its supply chain and logistics.</dd>
+          <dt>Approach</dt><dd>Stakeholder mapping and a governance assessment of how the business operates, to find where AI could help.</dd>
+          <dt>Outcome</dt><dd>Strategic recommendations for AI-enabled supply chain and logistics improvement.</dd>
+        </dl>
+        <div class="case-tags"><span>Stakeholder mapping</span><span>Governance assessment</span><span>Supply chain</span></div>
+      </article>
+      <article class="case cast">
+        <div class="case-top"><em>03</em><div><h3>RMIT MBA: Product Innovation</h3><small>Primary research · competitor benchmarking</small></div></div>
+        <dl>
+          <dt>Challenge</dt><dd>What would make the MBA program more valuable if it were treated like a digital product?</dd>
+          <dt>Approach</dt><dd>Primary research with 30+ students, and benchmarking against 8 competitor MBA programs.</dd>
+          <dt>Outcome</dt><dd>Recommendations on AI integration and student outcomes, grounded in the research.</dd>
+        </dl>
+        <div class="case-tags"><span>Primary research</span><span>Benchmarking</span><span>Product thinking</span></div>
+      </article>
+      <article class="case cast">
+        <div class="case-top"><em>04</em><div><h3>RMIT MBA: Ventures</h3><small>Digital entrepreneurship</small></div></div>
+        <dl>
+          <dt>Challenge</dt><dd>Take two digital business ideas from a blank page to a credible pitch.</dd>
+          <dt>Approach</dt><dd>Lean business models, market sizing and competitor analysis for each concept.</dd>
+          <dt>Outcome</dt><dd>Two validated concepts, developed to pitch-ready stage.</dd>
+        </dl>
+        <div class="case-tags"><span>Market sizing</span><span>Competitor analysis</span><span>Business modelling</span></div>
+      </article>
+    </div>
+  </div>
 </section>
 
 <!-- POEMS -->
@@ -724,6 +810,7 @@ canvas#embers{position:fixed;inset:0;pointer-events:none;z-index:120}
       <a class="btn f" href="mailto:207chaudharychirag@gmail.com">207chaudharychirag@gmail.com</a>
       <a class="btn f" href="tel:+61425196399">+61 425 196 399</a>
       <a class="btn" href="https://www.linkedin.com/in/chirag-singh-292193186" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="Chirag-Singh-Resume.pdf" target="_blank" rel="noopener">Download resume</a>
     </div>
       <div class="lantern-box cast">
         <div class="lb-h">or send me a lantern</div>
@@ -736,6 +823,40 @@ canvas#embers{position:fixed;inset:0;pointer-events:none;z-index:120}
   </div>
   <footer><span>© 2026 Chirag Singh · Melbourne</span><span>made with a lamp on ✦</span></footer>
 </section>
+
+<!-- recruiter quick view -->
+<button class="qvfab" data-qv>Recruiter? <b>30-sec view</b></button>
+<div class="modal" id="qv"><div class="mbox qvbox"><button class="mx" data-close aria-label="Close">×</button>
+  <div class="k">THE 30-SECOND VIEW</div>
+  <h3>Chirag Singh</h3>
+  <p class="qvrole">MBA graduate · business analysis · marketing &amp; brand</p>
+  <div class="qvgrid">
+    <div><small>Looking for</small><b>Business analyst, marketing coordinator, brand or digital marketing roles</b></div>
+    <div><small>Location</small><b>Melbourne, VIC</b></div>
+    <div><small>Work rights</small><b>Full working rights in Australia</b></div>
+    <div><small>Education</small><b>MBA, RMIT University (Completed 2026) · BA (Hons) English, GGSIPU (2018 – 2022)</b></div>
+  </div>
+  <h4>Why hire me</h4>
+  <ul class="qvlist">
+    <li><b>Strategy and the floor.</b> Four MBA consulting projects (Life Saving Victoria, Cargill, two RMIT innovation projects), plus brand activations for HP and Hyundai and warehouse operations at Woolworths and Linfox.</li>
+    <li><b>Learns fast, then performs better.</b> From not running a 5K at the start of 2026 to a 1:56:35 half marathon in October.</li>
+    <li><b>Team player.</b> Part of the five-person team behind the Life Saving Victoria roadmap; keeps pace in high-volume teams.</li>
+    <li><b>Analyst habits already in use.</b> Stakeholder mapping, primary research, competitor benchmarking and market sizing, all applied in real MBA projects.</li>
+  </ul>
+  <h4>Proof</h4>
+  <ul class="qvlist">
+    <li>200+ customer orders a day at 98%+ picking accuracy (Woolworths)</li>
+    <li>Promotions at IGI Airport, 70M+ passengers a year (HP)</li>
+    <li>Primary research with 30+ students; 8 MBA programs benchmarked (RMIT)</li>
+    <li>Deloitte data analytics and Goldman Sachs job simulations (Forage, 2025)</li>
+  </ul>
+  <div class="btns qvbtns">
+    <a class="btn f" href="mailto:207chaudharychirag@gmail.com">Email me</a>
+    <a class="btn f" href="tel:+61425196399">+61 425 196 399</a>
+    <a class="btn" href="https://www.linkedin.com/in/chirag-singh-292193186" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn" href="Chirag-Singh-Resume.pdf" target="_blank" rel="noopener">Download resume</a>
+  </div>
+</div></div>
 
 <!-- modal -->
 <div class="modal" id="modal"><div class="mbox"><button class="mx" data-close>×</button><div id="mbody"></div></div></div>
@@ -1002,6 +1123,9 @@ $$('.btn').forEach(b=>{b.addEventListener('mouseenter',()=>label(''));});
 const proofIO=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;proofIO.disconnect();
   $$('.stat b').forEach(b=>{const n=+b.dataset.n,suf=b.dataset.s||'',t0=performance.now();(function up(t){const f=Math.min(1,(t-t0)/1400),v=Math.round(n*(1-Math.pow(1-f,3)));b.textContent=v+suf;if(f<1)requestAnimationFrame(up);})(t0);});}),{threshold:.3});
 proofIO.observe($('#proof'));
+
+/* recruiter quick view */
+$$('[data-qv]').forEach(b=>b.addEventListener('click',()=>{$('#qv').classList.add('on');$('#qv .mbox').scrollTop=0;}));
 
 /* sparks */
 const ecv=$('#embers'),ectx=ecv.getContext('2d');let P=[];
