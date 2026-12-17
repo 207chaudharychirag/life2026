@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chirag Singh — MBA Graduate | Marketing & Brand Strategy</title>
+    <meta name="description" content="Chirag Singh — MBA Graduate from RMIT University. Aspiring Marketing & Brand professional based in Melbourne, blending brand experience, digital strategy, and a people-first approach.">
+    <meta property="og:title" content="Chirag Singh — Portfolio">
+    <meta property="og:description" content="MBA Graduate from RMIT University | Marketing & Brand Strategy | Digital & Customer Experience | Based in Melbourne">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#3A2E1F">
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect rx='20' width='100' height='100' fill='%233A2E1F'/><text x='50' y='68' text-anchor='middle' fill='%23D4B896' font-family='Georgia' font-size='48' font-weight='bold'>CS</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Journey Intro Screen -->
+    <div class="journey-intro" id="journeyIntro">
+        <div class="night-sky">
+            <div class="stars" id="starsContainer"></div>
+            <div class="shooting-star"></div>
+            <div class="shooting-star s2"></div>
+        </div>
+        <div class="road-scene">
+            <div class="road">
+                <div class="road-center-line"></div>
+                <div class="road-center-line rl2"></div>
+                <div class="road-center-line rl3"></div>
+                <div class="road-center-line rl4"></div>
+            </div>
+            <div class="road-glow"></div>
+        </div>
+        <div class="rain-container" id="rainContainer"></div>
+        <div class="fog" id="fog"></div>
+        <div class="wiper wiper-left" id="wiperLeft"></div>
+        <div class="wiper wiper-right" id="wiperRight"></div>
+        <div class="dashboard">
+            <div class="dashboard-glow"></div>
+            <div class="speedometer">
+                <div class="speed-ring"></div>
+                <div class="speed-needle" id="speedNeedle"></div>
+                <div class="speed-value" id="speedValue">0</div>
+                <div class="speed-unit">km/h</div>
+            </div>
+            <div class="dashboard-lights">
+                <div class="dash-light dl1"></div>
+                <div class="dash-light dl2"></div>
+                <div class="dash-light dl3"></div>
+            </div>
+        </div>
+        <div class="journey-content" id="journeyContent">
+            <p class="journey-pre">Chirag Singh</p>
+            <h1 class="journey-title">Let's Start<br>The Journey</h1>
+            <p class="journey-sub">Every great career begins with a single step</p>
+            <button class="journey-btn" id="journeyBtn">
+                <svg class="journey-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                <span class="journey-btn-text">Tap to Begin</span>
+                <span class="journey-btn-pulse"></span>
+            </button>
+        </div>
+        <div class="car-window" id="carWindow">
+            <div class="window-glass" id="windowGlass">
+                <div class="glass-tint"></div>
+                <div class="glass-reflection"></div>
+                <div class="glass-reflection r2"></div>
+            </div>
+            <div class="window-frame-top"></div>
+            <div class="window-frame-left"></div>
+            <div class="window-frame-right"></div>
+            <div class="window-frame-bottom"></div>
+        </div>
+        <div class="side-mirror"><div class="mirror-glass"></div></div>
+    </div>
+
+    <div class="cursor-dot" id="cursorDot"></div>
+
+    <!-- Navigation -->
+    <nav class="nav" id="nav">
+        <div class="nav-inner">
+            <a href="#hero" class="nav-logo">CS<span class="nav-logo-dot">.</span></a>
+            <div class="nav-links">
+                <a href="#about" data-num="01">About</a>
+                <a href="#education" data-num="02">Education</a>
+                <a href="#experience" data-num="03">Experience</a>
+                <a href="#projects" data-num="04">Projects</a>
+                <a href="#skills" data-num="05">Skills</a>
+                <a href="#contact" data-num="06">Contact</a>
+            </div>
+            <div class="nav-right">
+                <a href="https://www.linkedin.com/in/chirag-singh-292193186" target="_blank" class="nav-social" aria-label="LinkedIn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="18" height="18"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                </a>
+                <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-inner">
+            <a href="#about"><span class="mobile-num">01</span>About</a>
+            <a href="#education"><span class="mobile-num">02</span>Education</a>
+            <a href="#experience"><span class="mobile-num">03</span>Experience</a>
+            <a href="#projects"><span class="mobile-num">04</span>Projects</a>
+            <a href="#skills"><span class="mobile-num">05</span>Skills</a>
+            <a href="#contact"><span class="mobile-num">06</span>Contact</a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-bg-pattern"></div>
+        <div class="hero-grain"></div>
+        <div class="hero-content">
+            <div class="hero-badge animate-in">
+                <span class="badge-dot"></span>
+                Open to Opportunities
+            </div>
+            <p class="hero-greeting animate-in delay-1">Hello, I'm</p>
+            <h1 class="hero-name animate-in delay-2">Chirag<br>Singh</h1>
+            <div class="hero-title-wrapper animate-in delay-3">
+                <div class="hero-title-line"></div>
+                <p class="hero-tagline">MBA Graduate &bull; Marketing &amp; Brand &bull; Digital Strategy</p>
+                <div class="hero-title-line"></div>
+            </div>
+            <p class="hero-sub animate-in delay-3">Bridging frontline execution with big-picture thinking.<br>Based in Melbourne, Australia.</p>
+            <div class="hero-cta animate-in delay-4">
+                <a href="#about" class="btn btn-primary">
+                    Discover My Journey
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+                </a>
+                <a href="#contact" class="btn btn-outline">Let's Connect</a>
+            </div>
+        </div>
+        <div class="hero-stats animate-in delay-4">
+            <div class="hero-stat">
+                <span class="stat-number" data-count="4">0</span>
+                <span class="stat-label">Consulting Projects</span>
+            </div>
+            <div class="hero-stat">
+                <span class="stat-number" data-count="2">0</span>
+                <span class="stat-label">Countries</span>
+            </div>
+            <div class="hero-stat">
+                <span class="stat-number" data-count="4">0</span>
+                <span class="stat-label">Industry Roles</span>
+            </div>
+        </div>
+        <div class="scroll-indicator animate-in delay-4">
+            <div class="scroll-line"></div>
+            <span>Scroll</span>
+        </div>
+    </section>
+
+    <!-- Marquee -->
+    <div class="marquee-section">
+        <div class="marquee-track">
+            <div class="marquee-content">
+                <span>Marketing Strategy</span><span class="marquee-dot">&diams;</span>
+                <span>Brand &amp; Experience</span><span class="marquee-dot">&diams;</span>
+                <span>Digital Marketing</span><span class="marquee-dot">&diams;</span>
+                <span>Customer Experience</span><span class="marquee-dot">&diams;</span>
+                <span>Storytelling</span><span class="marquee-dot">&diams;</span>
+                <span>Market Research</span><span class="marquee-dot">&diams;</span>
+                <span>Innovation</span><span class="marquee-dot">&diams;</span>
+                <span>Marketing Strategy</span><span class="marquee-dot">&diams;</span>
+                <span>Brand &amp; Experience</span><span class="marquee-dot">&diams;</span>
+                <span>Digital Marketing</span><span class="marquee-dot">&diams;</span>
+                <span>Customer Experience</span><span class="marquee-dot">&diams;</span>
+                <span>Storytelling</span><span class="marquee-dot">&diams;</span>
+                <span>Market Research</span><span class="marquee-dot">&diams;</span>
+                <span>Innovation</span><span class="marquee-dot">&diams;</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section class="section about" id="about">
+        <div class="container">
+            <div class="section-label">01 &mdash; About Me</div>
+            <div class="about-grid">
+                <div class="about-photo">
+                    <div class="photo-frame">
+                        <div class="photo-container">
+                            <img src="profile.jpg" alt="Chirag Singh" class="profile-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="photo-fallback" style="display:none;">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" width="40" height="40"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                                <span>Upload profile.jpg</span>
+                            </div>
+                            <div class="photo-overlay"></div>
+                        </div>
+                    </div>
+                    <div class="photo-accent-card">
+                        <span class="accent-card-icon">&ldquo;</span>
+                        <p>You can start at any time. The only real failure is never starting.</p>
+                    </div>
+                </div>
+                <div class="about-text">
+                    <h2 class="section-title">The Short Version</h2>
+                    <p class="about-lead">Two years ago, I left home, moved to a country where I knew no one, and bet on myself. Today I hold an MBA from RMIT University, Melbourne.</p>
+                    <p>Coming from an English Honours background in Delhi, this wasn't the most obvious path. But that's exactly why it felt right. I wanted to challenge myself, stretch beyond what was comfortable, and learn how business, technology, and people intersect.</p>
+                    <p>My path into marketing runs through real brand and customer-experience work &mdash; from on-ground activations for Hyundai and HP to customer-experience consulting during my MBA. I'm drawn to the space where brand, people, and business meet. What I'm known for on any team is simple: I show up, I'm easy to trust, and I help because I genuinely want to &mdash; not for anything in return.</p>
+                    <div class="about-details">
+                        <div class="detail">
+                            <span class="detail-label">Location</span>
+                            <span class="detail-value">Melbourne, VIC</span>
+                        </div>
+                        <div class="detail">
+                            <span class="detail-label">Availability</span>
+                            <span class="detail-value">Immediate</span>
+                        </div>
+                        <div class="detail">
+                            <span class="detail-label">Visa</span>
+                            <span class="detail-value">485 from August 2025</span>
+                        </div>
+                        <div class="detail">
+                            <span class="detail-label">Seeking</span>
+                            <span class="detail-value">Marketing, Brand, Digital &amp; Strategy</span>
+                        </div>
+                    </div>
+                    <div class="about-cta">
+                        <a href="https://www.linkedin.com/in/chirag-singh-292193186" target="_blank" class="btn btn-outline btn-sm">
+                            View LinkedIn
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+                        </a>
+                        <a href="Chirag_Singh_Resume.pdf" download class="btn btn-primary btn-sm">
+                            Download Resume
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section class="section education" id="education">
+        <div class="container">
+            <div class="section-label">02 &mdash; Education</div>
+            <h2 class="section-title">Where I Learned</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-card">
+                        <div class="timeline-header">
+                            <div>
+                                <div class="timeline-date">2024 &mdash; 2026</div>
+                                <h3>Master of Business Administration</h3>
+                                <p class="timeline-org">RMIT University, Melbourne, Australia</p>
+                            </div>
+                            <div class="timeline-badge">Completed</div>
+                        </div>
+                        <p>Completed MBA with a focus on digital transformation, strategy, and leadership. Delivered consulting projects for real organisations including Life Saving Victoria and Cargill. Results to be declared July 2026.</p>
+                        <div class="timeline-tags">
+                            <span class="tag">Strategy</span>
+                            <span class="tag">Digital Entrepreneurship</span>
+                            <span class="tag">Digital Transformation &amp; CX</span>
+                            <span class="tag">FinTech &amp; Innovation</span>
+                            <span class="tag">Business Analytics</span>
+                            <span class="tag">Technology &amp; Innovation</span>
+                            <span class="tag">Leadership</span>
+                            <span class="tag">Personal Branding</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-card">
+                        <div class="timeline-header">
+                            <div>
+                                <div class="timeline-date">2019 &mdash; 2022</div>
+                                <h3>Bachelor of Arts (Honours) &mdash; English</h3>
+                                <p class="timeline-org">FIMT, GGSIPU, Delhi, India</p>
+                            </div>
+                            <div class="timeline-badge">CGPA 7.71</div>
+                        </div>
+                        <p>Built a strong foundation in critical thinking, communication, analysis, and stakeholder engagement. Developed the ability to distil complex ideas into clear, compelling narratives &mdash; a skill that carries into every professional context.</p>
+                        <div class="timeline-tags">
+                            <span class="tag">Critical Analysis</span>
+                            <span class="tag">Communication</span>
+                            <span class="tag">Research</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section class="section experience" id="experience">
+        <div class="container">
+            <div class="section-label">03 &mdash; Experience</div>
+            <h2 class="section-title">Where I've Worked</h2>
+            <p class="section-subtitle">From frontline operations in Melbourne to brand activations in Delhi &mdash; every role taught me something I carry forward.</p>
+            <div class="exp-list">
+                <div class="exp-item">
+                    <div class="exp-left">
+                        <div class="exp-period">Sep 2024 &mdash; Present</div>
+                        <div class="exp-location">Melbourne, Australia</div>
+                    </div>
+                    <div class="exp-center"><div class="exp-dot"></div><div class="exp-line"></div></div>
+                    <div class="exp-right">
+                        <div class="exp-type-badge">Part-Time</div>
+                        <h3>Online Team Member, Customer Fulfilment Centre</h3>
+                        <p class="exp-company">Woolworths Group</p>
+                        <p class="exp-desc">Prepare and fulfil 200+ customer orders daily within a high-volume distribution environment, maintaining 98%+ picking accuracy under time-sensitive conditions. Collaborate with a team of 15+ to optimise daily operations and deliver exceptional customer satisfaction.</p>
+                    </div>
+                </div>
+                <div class="exp-item">
+                    <div class="exp-left">
+                        <div class="exp-period">2024 &mdash; 2025</div>
+                        <div class="exp-location">Melbourne, Australia</div>
+                    </div>
+                    <div class="exp-center"><div class="exp-dot"></div><div class="exp-line"></div></div>
+                    <div class="exp-right">
+                        <div class="exp-type-badge">Summer Role</div>
+                        <h3>Warehouse Associate</h3>
+                        <p class="exp-company">Linfox</p>
+                        <p class="exp-desc">Supported end-to-end warehouse operations including unloading, picking, packing, and inventory handling across peak season. Maintained safety compliance and contributed to efficient supply-chain throughput in one of Australia's largest logistics providers.</p>
+                    </div>
+                </div>
+                <div class="exp-item">
+                    <div class="exp-left">
+                        <div class="exp-period">Dec 2020 &mdash; Mar 2021</div>
+                        <div class="exp-location">New Delhi, India</div>
+                    </div>
+                    <div class="exp-center"><div class="exp-dot"></div><div class="exp-line"></div></div>
+                    <div class="exp-right">
+                        <div class="exp-type-badge">Contract</div>
+                        <h3>Brand Experience Associate</h3>
+                        <p class="exp-company">Hyundai Motor India Ltd.</p>
+                        <p class="exp-desc">Delivered brand experience and customer engagement activities for India's second-largest car manufacturer, engaging 50+ potential customers daily through on-ground activations and driving measurable foot traffic to showroom events.</p>
+                    </div>
+                </div>
+                <div class="exp-item">
+                    <div class="exp-left">
+                        <div class="exp-period">Dec 2019 &mdash; Mar 2020</div>
+                        <div class="exp-location">New Delhi, India</div>
+                    </div>
+                    <div class="exp-center"><div class="exp-dot"></div><div class="exp-line"></div></div>
+                    <div class="exp-right">
+                        <div class="exp-type-badge">Contract</div>
+                        <h3>Event Marketing Representative</h3>
+                        <p class="exp-company">HP Premium Laptops (PMG India) &bull; IGI Airport</p>
+                        <p class="exp-desc">Led promotional activity for HP premium laptops at India's busiest airport (70M+ annual passengers), driving customer engagement and brand awareness. Supported experiential marketing campaigns across Mahindra Formula E, Samsung India, and Kiran Nadar Museum initiatives.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section class="section certs" id="certifications">
+        <div class="container">
+            <div class="section-label">03.5 &mdash; Certifications</div>
+            <h2 class="section-title">Industry Simulations</h2>
+            <div class="cert-grid">
+                <div class="cert-card">
+                    <div class="cert-logo">D</div>
+                    <div class="cert-info">
+                        <h3>Data Analytics Job Simulation</h3>
+                        <p>Deloitte Australia &bull; Forage, 2025</p>
+                        <div class="cert-tags">
+                            <span class="tag">Data Modelling</span>
+                            <span class="tag">Tableau</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="cert-card">
+                    <div class="cert-logo">GS</div>
+                    <div class="cert-info">
+                        <h3>Job Simulation Program</h3>
+                        <p>Goldman Sachs &bull; Forage, 2025</p>
+                        <div class="cert-tags">
+                            <span class="tag">Quantitative Risk Analysis</span>
+                            <span class="tag">Critical Thinking</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="section projects" id="projects">
+        <div class="container">
+            <div class="section-label">04 &mdash; Projects</div>
+            <h2 class="section-title">What I've Built</h2>
+            <p class="section-subtitle">Consulting and innovation projects completed during my MBA &mdash; real organisations, real problems, actionable recommendations.</p>
+            <div class="project-grid">
+                <div class="project-card">
+                    <div class="project-top">
+                        <div class="project-number">01</div>
+                        <div class="project-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg></div>
+                    </div>
+                    <p class="project-client">Life Saving Victoria</p>
+                    <h3>Digital Transformation Strategy</h3>
+                    <p class="project-desc">Led a 5-person consulting team to analyse organisational pain points and propose a multi-phase digital transformation roadmap spanning customer experience redesign, technology adoption, and operational improvement. Presented recommendations to senior stakeholders.</p>
+                    <div class="project-impact">
+                        <span>5-person team</span>
+                        <span>Multi-phase roadmap</span>
+                        <span>Stakeholder presentation</span>
+                    </div>
+                    <div class="timeline-tags">
+                        <span class="tag">Digital Transformation</span>
+                        <span class="tag">Customer Experience</span>
+                        <span class="tag">Consulting</span>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-top">
+                        <div class="project-number">02</div>
+                        <div class="project-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg></div>
+                    </div>
+                    <p class="project-client">Cargill</p>
+                    <h3>AI-Enabled Supply Chain Consulting</h3>
+                    <p class="project-desc">Conducted comprehensive stakeholder mapping and governance assessment for a global agribusiness leader. Delivered strategic recommendations for integrating AI into supply chain and logistics operations to improve forecasting and reduce waste.</p>
+                    <div class="project-impact">
+                        <span>Global scope</span>
+                        <span>AI integration strategy</span>
+                        <span>Governance framework</span>
+                    </div>
+                    <div class="timeline-tags">
+                        <span class="tag">AI &amp; Supply Chain</span>
+                        <span class="tag">Stakeholder Analysis</span>
+                        <span class="tag">Strategy</span>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-top">
+                        <div class="project-number">03</div>
+                        <div class="project-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg></div>
+                    </div>
+                    <p class="project-client">RMIT MBA</p>
+                    <h3>Product Innovation &mdash; MBA Reimagined</h3>
+                    <p class="project-desc">Reframed the MBA program as a digital product. Ran primary research with 30+ current students and competitor benchmarking across 8 programs to recommend AI-integration features and measurable student-outcome improvements.</p>
+                    <div class="project-impact">
+                        <span>30+ interviews</span>
+                        <span>8 competitor programs</span>
+                        <span>AI feature roadmap</span>
+                    </div>
+                    <div class="timeline-tags">
+                        <span class="tag">Product Innovation</span>
+                        <span class="tag">Primary Research</span>
+                        <span class="tag">AI Integration</span>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-top">
+                        <div class="project-number">04</div>
+                        <div class="project-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg></div>
+                    </div>
+                    <p class="project-client">RMIT MBA</p>
+                    <h3>Digital Entrepreneurship Ventures</h3>
+                    <p class="project-desc">Developed and validated two digital business concepts from ideation to pitch-ready stage. Built lean business models, conducted market sizing and competitor analysis, and presented investment-ready business cases to faculty panel.</p>
+                    <div class="project-impact">
+                        <span>2 venture concepts</span>
+                        <span>Market sizing</span>
+                        <span>Pitch presentation</span>
+                    </div>
+                    <div class="timeline-tags">
+                        <span class="tag">Entrepreneurship</span>
+                        <span class="tag">Business Modelling</span>
+                        <span class="tag">Market Analysis</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="section skills" id="skills">
+        <div class="container">
+            <div class="section-label">05 &mdash; Skills &amp; Interests</div>
+            <h2 class="section-title">What I Bring</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <div class="skill-icon-wrap">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="24" height="24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+                    </div>
+                    <h3>Strategic</h3>
+                    <ul>
+                        <li>Marketing &amp; Brand Strategy</li>
+                        <li>Customer Experience</li>
+                        <li>Business Model Innovation</li>
+                        <li>Market &amp; Competitive Analysis</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <div class="skill-icon-wrap">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="24" height="24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+                    </div>
+                    <h3>Collaborative</h3>
+                    <ul>
+                        <li>Project Coordination</li>
+                        <li>Stakeholder Engagement</li>
+                        <li>Cross-functional Teamwork</li>
+                        <li>Client-facing Communication</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <div class="skill-icon-wrap">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="24" height="24"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+                    </div>
+                    <h3>Analytical</h3>
+                    <ul>
+                        <li>Business Analytics</li>
+                        <li>Data Modelling &amp; Interpretation</li>
+                        <li>Tableau</li>
+                        <li>Quantitative Analysis</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <div class="skill-icon-wrap">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="24" height="24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+                    </div>
+                    <h3>Communication</h3>
+                    <ul>
+                        <li>Business Writing &amp; Reporting</li>
+                        <li>Presentation &amp; Storytelling</li>
+                        <li>Design Thinking</li>
+                        <li>Personal Branding</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="interests-section">
+                <h3 class="interests-heading">What Drives Me</h3>
+                <div class="interests-grid">
+                    <div class="interest-item"><span class="interest-icon">&diams;</span><span>Marketing &amp; Brand</span></div>
+                    <div class="interest-item"><span class="interest-icon">&diams;</span><span>Consumer Behaviour</span></div>
+                    <div class="interest-item"><span class="interest-icon">&diams;</span><span>Digital Innovation</span></div>
+                    <div class="interest-item"><span class="interest-icon">&diams;</span><span>Storytelling</span></div>
+                    <div class="interest-item"><span class="interest-icon">&diams;</span><span>Entrepreneurship</span></div>
+                    <div class="interest-item"><span class="interest-icon">&diams;</span><span>AI in Marketing</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonial / Journey Section -->
+    <section class="section journey-story" id="story">
+        <div class="container">
+            <div class="story-content">
+                <div class="story-quote">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="40" height="40" opacity="0.15"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
+                    <blockquote>Delhi to Melbourne. English Honours to MBA. Woolworths warehouse floor to boardroom presentations at RMIT. Every chapter has added a new lens &mdash; resilience from operations, creativity from entrepreneurship, and clarity from strategy. But the part I value most isn't on any transcript: the people I've met and the trust I've built along the way. Moving to Melbourne was the best decision I've ever made &mdash; because I started before I felt ready. I believe you can start at any time, and that the only real failure is never starting.</blockquote>
+                    <div class="story-author">
+                        <div class="story-author-line"></div>
+                        <span>Chirag Singh</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact" id="contact">
+        <div class="container">
+            <div class="section-label">06 &mdash; Get in Touch</div>
+            <div class="contact-content">
+                <h2 class="contact-title">Let's Work<br>Together</h2>
+                <p class="contact-subtitle">I'm actively seeking graduate opportunities in marketing, brand and customer experience, digital strategy, and communications &mdash; roles where a people-first mindset meets business thinking.</p>
+                <div class="contact-grid">
+                    <a href="mailto:207chaudharychirag@gmail.com" class="contact-card">
+                        <div class="contact-card-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="24" height="24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                        </div>
+                        <div>
+                            <span class="contact-card-label">Email</span>
+                            <span class="contact-card-value">207chaudharychirag@gmail.com</span>
+                        </div>
+                    </a>
+                    <a href="tel:+61425196399" class="contact-card">
+                        <div class="contact-card-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="24" height="24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+                        </div>
+                        <div>
+                            <span class="contact-card-label">Phone</span>
+                            <span class="contact-card-value">+61 425 196 399</span>
+                        </div>
+                    </a>
+                    <a href="https://www.linkedin.com/in/chirag-singh-292193186" target="_blank" class="contact-card">
+                        <div class="contact-card-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="24" height="24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                        </div>
+                        <div>
+                            <span class="contact-card-label">LinkedIn</span>
+                            <span class="contact-card-value">chirag-singh-292193186</span>
+                        </div>
+                    </a>
+                    <div class="contact-card">
+                        <div class="contact-card-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="24" height="24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        </div>
+                        <div>
+                            <span class="contact-card-label">Location</span>
+                            <span class="contact-card-value">Melbourne, VIC, Australia</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-inner">
+            <p>&copy; 2025 Chirag Singh</p>
+            <p>Built with ambition from Melbourne</p>
+            <a href="#hero" class="back-to-top">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M18 15l-6-6-6 6"/></svg>
+            </a>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

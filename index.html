@@ -1,624 +1,1030 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chirag Singh — MBA Graduate | Marketing & Brand Strategy</title>
-    <meta name="description" content="Chirag Singh — MBA Graduate from RMIT University. Aspiring Marketing & Brand professional based in Melbourne, blending brand experience, digital strategy, and a people-first approach.">
-    <meta property="og:title" content="Chirag Singh — Portfolio">
-    <meta property="og:description" content="MBA Graduate from RMIT University | Marketing & Brand Strategy | Digital & Customer Experience | Based in Melbourne">
-    <meta property="og:type" content="website">
-    <meta name="theme-color" content="#3A2E1F">
-    <!-- Favicon -->
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect rx='20' width='100' height='100' fill='%233A2E1F'/><text x='50' y='68' text-anchor='middle' fill='%23D4B896' font-family='Georgia' font-size='48' font-weight='bold'>CS</text></svg>">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chirag Singh · Portfolio</title>
+<meta name="description" content="Chirag Singh: MBA graduate in Melbourne. Marketing, brand and business analysis. Chirag means lamp.">
+<meta name="theme-color" content="#fcfaf6">
+<meta property="og:title" content="Chirag Singh · Portfolio">
+<meta property="og:description" content="Chirag means lamp. MBA graduate in Melbourne: marketing, brand and business analysis.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 30'%3E%3Cpath d='M13 2c4 5 7 8 7 12a7 7 0 0 1-14 0c0-4 3-7 7-12z' fill='%23c6913f'/%3E%3Cpath d='M13 9c2 3 3.5 4.6 3.5 6.6a3.5 3.5 0 0 1-7 0c0-2 1.5-3.6 3.5-6.6z' fill='%23ffd78a'/%3E%3Crect x='4' y='24' width='18' height='3' rx='1.5' fill='%234a3527'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;1,9..144,400&family=Manrope:wght@400;500;600;700&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fcfaf6; --clay:#b8673c; --amber:#e8a33d; --cream:#f6efe3; --sand:#e8d9c0; --latte:#c9a77b; --caramel:#b0804c;
+  --cocoa:#4a3527; --ink:#2b2119; --muted:#8a7a68; --line:#ece3d3; --gold:#c6913f; --glow:#ffd78a;
+  --dot:#e4d8c4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Manrope,system-ui,sans-serif;line-height:1.6;overflow-x:hidden;
+  background-image:radial-gradient(circle at 1px 1px,var(--dot) 1.3px,transparent 1.6px),
+    linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:52px 52px,52px 52px,52px 52px;background-position:-1px -1px,-1px -1px,-1px -1px;}
+a{color:inherit}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:500;margin:0;line-height:1}
+button{font:inherit;color:inherit}
+.hi{font-family:"Tiro Devanagari Hindi",serif}
+
+/* cursor */
+.cur{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:1.5px solid var(--ink);border-radius:50%;pointer-events:none;z-index:200;
+  display:grid;place-items:center;transition:width .25s,height .25s,margin .25s,background .25s,border-color .25s;mix-blend-mode:normal}
+.cur::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--gold)}
+.cur span{position:absolute;font:600 11px Manrope;color:var(--paper);opacity:0;transition:opacity .2s;white-space:nowrap}
+.cur.big{width:74px;height:74px;margin:-37px 0 0 -37px;background:var(--cocoa);border-color:var(--cocoa)}
+.cur.big::after{display:none}.cur.big span{opacity:1}
+@media (hover:none){.cur{display:none}}
+.lampglow{position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(380px circle at var(--mx,50%) var(--my,40%),rgba(255,215,138,.28),transparent 65%)}
+
+/* nav */
+.bar{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--caramel));width:0;z-index:120}
+nav{position:fixed;inset:0 0 auto 0;z-index:110;display:flex;justify-content:space-between;align-items:center;padding:14px clamp(16px,4vw,56px);
+  background:rgba(252,250,246,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:500 15px Manrope;letter-spacing:.28em}
+.logo b{font-weight:800}
+.logo svg{width:26px;height:30px}
+.links a{text-decoration:none;margin-left:clamp(12px,2.4vw,32px);font-size:14px;color:var(--ink);padding-bottom:4px;border-bottom:2px solid transparent;transition:border-color .3s}
+.links a small{color:var(--gold);font-size:11px;margin-right:4px}
+.links a.on{border-bottom-color:var(--gold)}
+@media(max-width:640px){.logo span{display:none}.links a{font-size:12px;margin-left:12px}.links a small{display:none}}
+
+/* stage scaler */
+.stagewrap{position:relative;width:100%;margin:0 auto}
+.stage{position:absolute;left:50%;top:0;transform-origin:top center}
+
+/* HERO */
+#home{position:relative;min-height:100vh;padding-top:70px;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+#home .stagewrap{flex:none}
+#home .stagewrap{max-width:1100px}
+.hero-stage{width:1100px;height:620px}
+.blk{position:absolute;transition:transform 1.3s cubic-bezier(.2,.8,.2,1),opacity 1.1s,filter 1.1s;will-change:transform;cursor:pointer}
+.blk.deco{cursor:default}
+.scatter .blk{opacity:.55;filter:blur(1.5px)}
+.box{position:absolute;inset:0;border-radius:3px;box-shadow:0 12px 26px rgba(74,53,39,.16);overflow:hidden}
+.box::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.18) 0 48%,rgba(255,255,255,0) 48%)}
+.blk:not(.deco):hover .box{box-shadow:0 18px 40px rgba(74,53,39,.28)}
+.orb{border-radius:50%;background:radial-gradient(circle,rgba(255,215,138,.95),rgba(255,215,138,.35) 45%,transparent 70%);filter:blur(2px);animation:breathe 4s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.12)}}
+.fig{position:absolute;bottom:100%;width:50px;height:62px}
+.fig svg{width:100%;height:100%;overflow:visible}
+.spaced{font:500 15px Manrope;letter-spacing:.85em;color:var(--muted);white-space:nowrap;text-transform:lowercase}
+.yr{position:absolute;left:22px;top:10px;font:300 36px/1.12 Fraunces;color:var(--paper);letter-spacing:.18em}
+.bigname{position:absolute;font:500 150px/0.9 Fraunces;color:var(--cocoa);letter-spacing:-.03em;white-space:nowrap}
+.bigname i{color:var(--gold);font-style:italic;font-weight:400}
+.meaning{position:absolute;white-space:nowrap;font:400 italic 30px Fraunces;color:var(--caramel)}
+.hint{position:absolute;left:0;right:0;bottom:18px;text-align:center;font:500 12px Manrope;letter-spacing:.5em;color:#b9ab97}
+
+/* sections */
+section.s{position:relative;padding:120px clamp(18px,5vw,64px) 90px;z-index:2}
+.num{display:flex;align-items:flex-start;gap:14px;margin-bottom:34px}
+.num b{font:500 clamp(84px,12vw,140px)/.85 Fraunces;color:var(--cocoa);letter-spacing:-.04em}
+.num span{color:var(--gold);font-size:14px;margin-top:8px}
+.reveal{opacity:0;filter:blur(8px);transform:translateY(24px);transition:opacity 1s,filter 1s,transform 1s}
+.reveal.in{opacity:1;filter:none;transform:none}
+.inner{max-width:1180px;margin:0 auto}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:300px 1fr 280px;gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:1000px){.about-grid{grid-template-columns:1fr}}
+.about-grid>*{min-width:0}
+@media(max-width:640px){.hello{letter-spacing:.45em}.lanyard{height:560px}}
+.lanyard{position:relative;height:600px;display:flex;justify-content:center;touch-action:none}
+.swing{position:absolute;top:-10px;transform-origin:50% 0;width:260px;display:flex;flex-direction:column;align-items:center;cursor:grab}
+.strap{width:70px;height:170px}
+.clip{width:22px;height:26px;margin-top:-6px;border-radius:4px;background:linear-gradient(#d9d2c6,#a59b8c);box-shadow:inset 0 2px 3px rgba(255,255,255,.6)}
+.card3d{width:250px;height:370px;perspective:1000px;margin-top:-4px}
+.cardin{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,.8,.3,1)}
+.flip .cardin{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;background:#fffdf9;border-radius:14px;box-shadow:0 22px 50px rgba(74,53,39,.25);overflow:hidden;display:flex;flex-direction:column}
+.face.back{transform:rotateY(180deg);background:var(--cocoa);color:var(--cream);padding:30px 24px;justify-content:center;text-align:center}
+.idtop{display:flex;justify-content:space-between;align-items:center;padding:14px 16px 8px}
+.idtop small{font:600 10px Manrope;letter-spacing:.3em;color:var(--muted)}
+.idphoto{margin:0 16px;height:150px;border-radius:8px;background:#ddd center 30%/cover;filter:sepia(.1) saturate(1);background-position:center 40%!important}
+.idname{text-align:center;font:800 15px Manrope;letter-spacing:.2em;margin:14px 0 2px}
+.idrole{text-align:center;font-size:12px;color:var(--muted);margin:0 14px 8px}
+.idrow{display:grid;grid-template-columns:66px 1fr;font-size:10.5px;padding:0 16px;line-height:1.5;margin-bottom:3px}
+.idrow span{color:var(--muted)}.idrow b{font-weight:700}
+.idfoot{margin-top:auto;background:var(--gold);color:#fff;font:600 11px Manrope;padding:10px 16px;display:flex;justify-content:space-between;align-items:center}
+.barcode{display:inline-block;width:52px;height:16px;background:repeating-linear-gradient(90deg,#fff 0 2px,transparent 2px 3px,#fff 3px 4px,transparent 4px 6px);vertical-align:middle;margin-right:8px}
+.back .hi{font-size:44px;color:var(--glow)}
+.back p{font-size:14px;color:#e9dcc8}
+.swinghint{position:absolute;bottom:0;left:0;right:0;text-align:center;font-size:11px;letter-spacing:.35em;color:#b9ab97}
+.hello{font:500 clamp(22px,3vw,30px) Manrope;letter-spacing:.9em;margin:6px 0 4px;white-space:nowrap;overflow:hidden}
+.intro{font:400 italic 22px Fraunces;color:var(--caramel);margin-bottom:26px}
+.about-mid h3{font:700 18px Manrope;margin:28px 0 10px}
+.about-mid p{color:#54473a;text-align:justify;margin:0 0 14px}
+.tl{border-left:2px solid var(--sand);padding-left:18px}
+.tl div{position:relative;margin-bottom:14px}
+.tl div::before{content:"";position:absolute;left:-25px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--paper);border:2px solid var(--gold)}
+.tl b{display:block;font-weight:700}.tl span{font-size:13px;color:var(--muted)}
+.side h4{font:700 14px Manrope;margin:0 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.chip{border:1px solid var(--sand);background:#fffdf9;border-radius:30px;padding:7px 13px;font-size:12.5px;transition:background .3s,color .3s,transform .3s}
+.chip:hover{background:var(--cocoa);color:var(--cream);transform:translateY(-2px)}
+.tile{display:flex;gap:12px;align-items:center;background:#fffdf9;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+.tile i{flex:none;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:var(--cream);font-style:normal;font-size:18px}
+.tile b{display:block;font-size:13.5px}.tile span{font-size:12px;color:var(--muted)}
+
+/* WORK desk */
+.lead2{font:600 clamp(22px,3vw,30px) Manrope;letter-spacing:.35em;margin:0 0 10px}
+.peekline{font-size:15px;margin-bottom:10px}.peekline span{color:var(--muted)}
+#work .stagewrap{max-width:1200px}
+.desk-stage{width:1200px;height:720px}
+.desk-stage svg.scene{position:absolute;inset:0;width:1200px;height:720px}
+.obj{cursor:pointer;transition:transform .35s cubic-bezier(.3,1.6,.5,1);transform-box:fill-box;transform-origin:50% 100%}
+.obj:hover{transform:translateY(-6px) scale(1.03)}
+.light{transition:opacity .6s}
+.off .light{opacity:0}
+.off .bulb{fill:#d8cfc1}
+.cord{cursor:pointer}
+.pin{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:var(--cocoa);color:var(--paper);display:grid;place-items:center;font:700 13px Manrope;cursor:pointer;z-index:5;border:3px solid var(--paper);box-shadow:0 0 0 2px var(--latte)}
+.pin::before{content:"";position:absolute;inset:-9px;border-radius:50%;border:2px solid var(--latte);opacity:.7;animation:ping 2.2s ease-out infinite}
+@keyframes ping{0%{transform:scale(.7);opacity:.8}100%{transform:scale(1.4);opacity:0}}
+.cal{position:absolute;left:100px;top:70px;width:180px;background:#fffdf9;border:1px solid var(--sand);border-radius:6px;box-shadow:0 10px 24px rgba(74,53,39,.12);font-size:11px;text-align:center;overflow:visible}
+.cal header{background:var(--cocoa);color:var(--cream);font:700 12px Manrope;letter-spacing:.18em;padding:7px 0;border-radius:6px 6px 0 0;position:relative}
+.cal header::before,.cal header::after{content:"";position:absolute;top:-6px;width:9px;height:12px;border-radius:3px;background:#a59b8c}
+.cal header::before{left:34px}.cal header::after{right:34px}
+.cal .g{display:grid;grid-template-columns:repeat(7,1fr);gap:3px 0;padding:8px 8px 10px}
+.cal .g span{line-height:20px}.cal .g .d{color:var(--muted);font-weight:700;font-size:10px}
+.cal .g .t{background:var(--gold);color:#fff;border-radius:50%;font-weight:700}
+.note{position:absolute;left:300px;top:150px;width:96px;padding:10px 10px 12px;background:#f7e6b5;box-shadow:0 8px 16px rgba(74,53,39,.14);transform:rotate(-5deg);font:600 11px/1.5 Manrope}
+.note b{display:block;font-size:12px}
+.clock{position:absolute;left:880px;top:66px;width:96px;text-align:center}
+.clock svg{width:96px;height:96px}
+.clock div{font:600 12px Manrope;color:var(--muted);letter-spacing:.15em}
+.cert{position:absolute;left:1000px;top:60px;width:170px;height:128px;border:8px solid var(--cocoa);background:#fffaf0;box-shadow:0 10px 22px rgba(74,53,39,.18);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6px;cursor:pointer;transition:transform .3s}
+.cert:hover{transform:translateY(-4px) rotate(-1deg)}
+.cert small{font-size:7px;letter-spacing:.25em;color:var(--muted)}
+.cert b{font:600 13px Fraunces;color:var(--cocoa);margin:3px 0}
+.cert em{font:italic 10px Fraunces;color:var(--caramel)}
+.cert i{width:16px;height:16px;border-radius:50%;background:var(--gold);margin-top:5px;box-shadow:0 0 0 3px #f4dcaa}
+.screen{position:absolute;left:338px;top:208px;width:304px;height:182px;border-radius:4px;overflow:hidden;background:var(--cocoa);color:var(--cream);cursor:pointer}
+.slide{position:absolute;inset:0;padding:22px 24px;opacity:0;transition:opacity .8s;display:flex;flex-direction:column;justify-content:flex-end;
+  background:linear-gradient(160deg,rgba(43,33,25,.2),rgba(43,33,25,.88)),var(--im) center/cover}
+.slide.on{opacity:1}
+.slide small{font:700 10px Manrope;letter-spacing:.3em;color:var(--glow)}
+.slide b{font:500 24px/1.1 Fraunces;margin-top:4px}
+.slide span{font-size:11px;color:#e3d4bd}
+.lap{position:absolute;left:792px;top:352px;width:178px;height:112px;border-radius:3px;background:#fffdf9;overflow:hidden;cursor:pointer;padding:10px 12px}
+.lap small{font:700 8px Manrope;letter-spacing:.2em;color:var(--muted)}
+.bars{display:flex;align-items:flex-end;gap:6px;height:62px;margin-top:6px}
+.bars i{flex:1;background:var(--latte);border-radius:2px 2px 0 0;animation:grow 3.2s ease-in-out infinite alternate}
+.bars i:nth-child(2n){background:var(--gold)}
+@keyframes grow{from{transform:scaleY(.45)}to{transform:scaleY(1)}}
+.bars i{transform-origin:bottom;height:100%}
+.peek{position:absolute;z-index:8;width:250px;background:rgba(255,253,249,.96);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:14px;padding:16px 18px 16px;box-shadow:0 24px 50px rgba(74,53,39,.2);pointer-events:none;opacity:0;transform:translateY(8px) scale(.97);transition:opacity .25s,transform .25s}
+.peek.on{opacity:1;transform:none}
+.peek small{font:700 10px Manrope;letter-spacing:.25em;color:var(--gold)}
+.peek b{display:block;font:600 22px/1.15 Fraunces;margin:4px 0}
+.peek span{font-size:12px;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:10px}
+.legend button{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fffdf9;border-radius:30px;padding:8px 16px 8px 8px;font-weight:700;font-size:13.5px;cursor:pointer;box-shadow:0 4px 12px rgba(74,53,39,.06);transition:transform .25s,box-shadow .25s}
+.legend button:hover{transform:translateY(-3px);box-shadow:0 10px 20px rgba(74,53,39,.12)}
+.legend button i{width:24px;height:24px;border-radius:50%;background:var(--cocoa);color:var(--paper);display:grid;place-items:center;font:700 11px Manrope;font-style:normal}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:150;display:grid;place-items:center;padding:20px;background:rgba(43,33,25,.35);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .35s}
+.modal.on{opacity:1;pointer-events:auto}
+.mbox{position:relative;width:min(760px,100%);max-height:86vh;overflow:auto;background:var(--paper);border-radius:18px;padding:clamp(24px,4vw,44px);box-shadow:0 40px 80px rgba(43,33,25,.35);transform:translateY(20px) scale(.97);transition:transform .45s cubic-bezier(.2,.9,.3,1)}
+.modal.on .mbox{transform:none}
+.mx{position:absolute;right:18px;top:16px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:18px}
+.mbox .k{font:700 11px Manrope;letter-spacing:.3em;color:var(--gold)}
+.mbox h3{font:500 clamp(30px,4vw,42px)/1.05 Fraunces;margin:8px 0 18px}
+.proj{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:16px 0;border-top:1px solid var(--line)}
+.proj em{font:500 28px Fraunces;color:var(--latte);font-style:normal}
+.proj b{font-size:16px}.proj small{display:block;color:var(--gold);font-weight:700;font-size:12px;margin:2px 0 6px}
+.proj p{margin:0;color:#54473a;font-size:14.5px}
+
+/* POEMS */
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:34px 28px;margin-top:20px}
+.pn{position:relative;background:#fffdf7;padding:14px 14px 20px;box-shadow:0 14px 30px rgba(74,53,39,.14);cursor:pointer;border:0;text-align:left;transition:transform .5s cubic-bezier(.3,1.4,.5,1),box-shadow .4s}
+.pn:nth-child(1){transform:rotate(-3deg)}.pn:nth-child(2){transform:rotate(2deg) translateY(16px)}.pn:nth-child(3){transform:rotate(-1.5deg)}.pn:nth-child(4){transform:rotate(3deg) translateY(12px)}
+.pn:hover{transform:rotate(0) translateY(-8px) scale(1.03);box-shadow:0 26px 50px rgba(74,53,39,.22)}
+.pn::before{content:"";position:absolute;top:-12px;left:50%;width:84px;height:24px;margin-left:-42px;background:rgba(232,217,192,.75);transform:rotate(-3deg)}
+.pn .ph{display:block;height:200px;background:center/cover;filter:sepia(.2)}
+.pn b{display:block;font:500 23px/1.15 Fraunces;margin:14px 4px 4px}
+.pn small{display:block;color:var(--muted);font-size:13px;margin:0 4px}
+.pn .open{display:inline-block;margin:12px 4px 0;font:700 11px Manrope;letter-spacing:.25em;color:var(--gold)}
+.reader .mbox{background:#fffcf4;width:min(680px,100%)}
+.ptitle{font:500 clamp(30px,4vw,42px)/1.1 Fraunces;margin:0 0 22px;padding-right:40px}
+.poem{white-space:pre-line;font:400 20px/1.8 Fraunces;color:#3d3128;border-left:2px solid var(--gold);padding-left:22px}
+.poem .en{display:block;margin-top:16px;color:var(--muted);font-style:italic;font-size:17px}
+
+/* CONTACT */
+#contact{min-height:92vh;overflow:hidden}
+.talk{text-align:center;position:relative;z-index:3;padding-top:40px}
+.talk h2{font:700 clamp(84px,15vw,210px)/.9 Fraunces;letter-spacing:-.04em;color:var(--cocoa)}
+.talk h2 span{color:var(--gold);font-style:italic;font-weight:500}
+.talk p{max-width:560px;margin:26px auto 30px;color:#6b5c4c;font-size:17px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.btn{border-radius:40px;padding:13px 24px;font-weight:700;font-size:14px;text-decoration:none;border:1.5px solid var(--cocoa);transition:transform .25s,background .25s,color .25s}
+.btn.f{background:var(--cocoa);color:var(--paper)}
+.btn:hover{transform:translateY(-3px)}.btn:not(.f):hover{background:var(--cocoa);color:var(--paper)}
+.pol{position:absolute;z-index:2;width:110px;padding:7px 7px 20px;background:#fff;box-shadow:0 12px 26px rgba(74,53,39,.18);animation:bob 6s ease-in-out infinite}
+.pol i{display:block;height:96px;background:center/cover}
+@keyframes bob{50%{translate:0 -12px}}
+@media(max-width:800px){.pol{width:74px;padding:5px 5px 14px}.pol i{height:62px}}
+@media(max-width:640px){.pol{display:none}}
+footer{position:relative;z-index:3;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:13px;color:var(--muted);padding:60px clamp(18px,5vw,64px) 30px}
+
+/* carried over from the lamp version */
+.cast{background:#fffdf9;border-radius:16px;box-shadow:0 14px 30px rgba(74,53,39,.12)}
+.big{font:300 clamp(24px,2.8vw,34px)/1.3 Fraunces;color:var(--cocoa);margin:0 0 24px}
+.big em{color:var(--clay)}
+.p{color:#55473a;font-size:16px;margin:0 0 14px;max-width:700px}
+canvas#embers{position:fixed;inset:0;pointer-events:none;z-index:120}
+.back.info{justify-content:flex-start!important;text-align:left!important;padding:18px 18px 12px!important}
+.fl{transform-box:fill-box;transform-origin:50% 100%;animation:flick 2.3s ease-in-out infinite;transition:opacity .4s}
+.fl .core{animation:core 1.1s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes flick{0%,100%{transform:scale(1,1) skewX(0)}20%{transform:scale(.95,1.06) skewX(2deg)}45%{transform:scale(1.04,.96) skewX(-2deg)}70%{transform:scale(.97,1.08) skewX(1deg)}}
+@keyframes core{to{transform:scale(.88,1.1)}}
+.bk-h{display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid rgba(243,230,211,.2);padding-bottom:8px;margin-bottom:6px}
+.bk-h .hi{font-size:28px;color:var(--glow)}
+.bk-h small{font:italic 13px Fraunces;color:#d8c4a6}
+.back dl{margin:0;font-size:11px;line-height:1.45}
+.back dt{font:800 8.5px Manrope;letter-spacing:.28em;text-transform:uppercase;color:var(--amber);margin-top:8px}
+.back dd{margin:2px 0 0;color:#f3e6d3}
+.bk-f{margin-top:auto;text-align:center;font:700 9.5px Manrope;letter-spacing:.3em;color:#c9a77b}
+/* hobbies */
+.hob{padding:22px 24px 24px;margin-bottom:22px}
+.hob-h{margin-bottom:10px}
+.hob-k{font:800 10.5px Manrope;letter-spacing:.3em;color:var(--gold)}
+.hob h3{font:400 clamp(24px,2.6vw,32px)/1.15 Fraunces;color:var(--cocoa);margin-top:6px}
+.race{margin-top:10px}
+.road{width:100%;height:auto;display:block;overflow:visible}
+#rslide{width:100%;margin:6px 0 10px;accent-color:#b8673c;cursor:grab}
+.rread{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.rread div{background:var(--cream);border-radius:12px;padding:10px 12px}
+.rread small{display:block;font:800 9.5px Manrope;letter-spacing:.25em;color:var(--muted)}
+.rread b{font:400 clamp(20px,2.2vw,26px) Fraunces;color:var(--cocoa)}
+.rhint{margin-top:8px;font-size:12.5px;color:var(--muted)}
+.rhint.fin{color:var(--clay);font-weight:800}
+.devall{border:1px solid var(--sand);background:transparent;border-radius:20px;padding:3px 10px;font:700 11px Manrope;color:var(--cocoa);margin-left:6px}
+.devall:hover{background:var(--cocoa);color:var(--paper)}
+.devc{display:inline-block;margin-left:6px;font:700 12px Manrope;color:var(--clay)}
+.films{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 16px;margin-top:14px}
+.film{position:relative;border:0;padding:8px 8px 30px;border-radius:4px;background:#fffdf7}
+.film:nth-child(3n+1){transform:rotate(-2.5deg)}.film:nth-child(3n+2){transform:rotate(2deg)}.film:nth-child(3n){transform:rotate(-1deg)}
+.film .img,.film .chem{display:block;aspect-ratio:1;border-radius:2px}
+.film .img{background:center/cover;filter:sepia(1) blur(3px) brightness(1.15);transition:filter 2.8s ease}
+.film .chem{position:absolute;left:8px;right:8px;top:8px;background:linear-gradient(160deg,#5b4a3b,#3a2e24);transition:opacity 2.4s ease}
+.film .cap{position:absolute;left:4px;right:4px;bottom:7px;text-align:center;font:italic 400 13.5px Fraunces;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--cocoa);opacity:.35;transition:opacity 2s}
+.film.dev .img{filter:none}.film.dev .chem{opacity:0}.film.dev .cap{opacity:1}
+.cook{display:grid;grid-template-columns:260px 1fr;gap:24px;align-items:center}
+@media(max-width:700px){.cook{grid-template-columns:1fr}.films{grid-template-columns:repeat(2,1fr)}}
+.cloche{border:0;background:none;padding:0;position:relative}
+.cloche svg{width:100%;height:auto;overflow:visible}
+.cloche .dome{transition:transform .9s cubic-bezier(.3,1.5,.5,1);transform-box:view-box;transform-origin:222px 144px}
+.cloche.open .dome{transform:translate(18px,-56px) rotate(16deg)}
+.steam path{fill:none;stroke:#d9c6a5;stroke-width:3;stroke-linecap:round;opacity:0}
+.cloche.open .steam path{animation:steam 2.6s ease-in-out infinite}
+.cloche.open .steam path:nth-child(2){animation-delay:.5s}.cloche.open .steam path:nth-child(3){animation-delay:1s}
+@keyframes steam{0%{opacity:0;transform:translateY(10px)}40%{opacity:.9}100%{opacity:0;transform:translateY(-16px)}}
+.lift{display:block;text-align:center;font:700 11px Manrope;letter-spacing:.25em;color:var(--muted);text-transform:uppercase;margin-top:4px}
+.cloche.open .lift{opacity:0}
+.cooknote{font-size:15.5px;color:#55473a;opacity:.25;filter:blur(3px);transition:opacity .9s .3s,filter .9s .3s}
+.cooknote b{display:block;font:400 26px Fraunces;color:var(--clay);margin-bottom:4px}
+.cloche.open+.cooknote{opacity:1;filter:none}
+.easel{position:relative;margin-top:14px;padding:14px;background:#fffdf7;border-radius:6px;box-shadow:inset 0 0 0 1px var(--sand),0 18px 40px rgba(74,53,39,.14);touch-action:none;cursor:crosshair}
+.easel img{display:block;width:100%;height:auto;border-radius:2px}
+.easel canvas{position:absolute;left:14px;top:14px;width:calc(100% - 28px);height:calc(100% - 28px);border-radius:2px;transition:opacity 1.2s}
+.easel.done canvas{opacity:0;pointer-events:none}
+.brushhint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:italic 400 22px Fraunces;color:var(--muted);pointer-events:none;transition:opacity .6s}
+.easel.started .brushhint{opacity:0}
+.devall{border:1px solid var(--sand);background:transparent;border-radius:20px;padding:3px 10px;font:700 11px Manrope;color:var(--cocoa);margin-left:6px}
+.devall:hover{background:var(--cocoa);color:var(--paper)}
+/* lantern */
+.lantern-box{margin-top:30px;padding:22px 22px 18px;max-width:560px;display:grid;gap:10px}
+.lb-h{font:400 italic 26px Fraunces;color:var(--cocoa)}
+.lantern-box input,.lantern-box textarea{font:inherit;font-size:15px;border:1px solid var(--sand);background:#fffdf8;border-radius:12px;padding:11px 14px;color:var(--ink);resize:vertical;width:100%}
+.lantern-box input:focus,.lantern-box textarea:focus{outline:2px solid var(--amber);outline-offset:1px}
+.lantern-box small{color:var(--muted);font-size:12px}
+.lantern-box .btn{justify-self:start;border:0}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.lan{position:fixed;z-index:95;width:96px;height:128px;margin:-64px 0 0 -48px;pointer-events:none;animation:rise 3.6s cubic-bezier(.45,0,.55,1) forwards}
+.lan svg{width:100%;height:100%;overflow:visible}
+@keyframes rise{0%{transform:translate(0,0) scale(.5);opacity:0}12%{opacity:1;transform:translate(0,-40px) scale(1)}40%{transform:translate(-22px,-32vh) rotate(-5deg)}70%{transform:translate(18px,-62vh) rotate(4deg)}100%{transform:translate(0,-115vh) rotate(0) scale(.75);opacity:.9}}
+.sent{font:400 italic 18px Fraunces;color:var(--clay);min-height:24px}
+.poem .ln{display:block;opacity:0;filter:blur(5px);transform:translateY(8px);animation:ln 1s forwards}
+@keyframes ln{to{opacity:1;filter:none;transform:none}}
+.talk .lantern-box{margin:34px auto 0;text-align:left}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="gOuter" cx=".5" cy=".78" r=".75"><stop offset="0" stop-color="#fff2c4"/><stop offset=".45" stop-color="#ffbe4d"/><stop offset="1" stop-color="#e2661e"/></radialGradient>
+    <radialGradient id="gCore" cx=".5" cy=".8" r=".7"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ffe9a8"/></radialGradient>
+    <linearGradient id="gBrass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6dc95"/><stop offset=".45" stop-color="#d9a441"/><stop offset="1" stop-color="#8a5a1c"/></linearGradient>
+    <linearGradient id="gClay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cf8250"/><stop offset="1" stop-color="#8f4626"/></linearGradient>
+    <linearGradient id="gOil" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5a2f17"/><stop offset=".6" stop-color="#8a5a24"/><stop offset="1" stop-color="#c9933e"/></linearGradient>
+    <radialGradient id="gHalo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd98c" stop-opacity=".75"/><stop offset=".5" stop-color="#ffd98c" stop-opacity=".18"/><stop offset="1" stop-color="#ffd98c" stop-opacity="0"/></radialGradient>
+    <radialGradient id="lanG" cx=".5" cy=".62" r=".6"><stop offset="0" stop-color="#fff4cc"/><stop offset=".55" stop-color="#f6b55a"/><stop offset="1" stop-color="#d9772b"/></radialGradient>
+    <g id="flame"><path d="M0 0 C-11 -6 -12 -24 0 -46 C12 -24 11 -6 0 0Z" fill="url(#gOuter)"/><path class="core" d="M0 -2 C-5 -5 -5 -15 0 -26 C5 -15 5 -5 0 -2Z" fill="url(#gCore)"/><ellipse cx="0" cy="-3" rx="3.2" ry="2.2" fill="#7fb4ff" opacity=".55"/></g>
+    <g id="diya">
+      <ellipse cx="94" cy="134" rx="70" ry="7" fill="rgba(74,53,39,.2)"/>
+      <path d="M76 110 L112 110 L122 126 Q94 133 66 126Z" fill="url(#gBrass)"/>
+      <ellipse cx="94" cy="126" rx="28" ry="5" fill="#8a5a1c" opacity=".55"/>
+      <path d="M36 82 C8 74 6 110 38 100" fill="none" stroke="url(#gBrass)" stroke-width="7" stroke-linecap="round"/>
+      <path d="M22 80 C14 72 20 64 28 70" fill="none" stroke="#b07a2a" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M146 70 C162 68 172 60 185 47 L191 52 C180 70 166 84 150 92Z" fill="url(#gBrass)"/>
+      <path d="M30 86 C30 62 152 58 160 82 C152 106 40 112 30 86Z" fill="url(#gBrass)"/>
+      <path d="M44 94 C70 106 128 104 150 90" fill="none" stroke="#8a5a1c" stroke-width="1.5" opacity=".5"/>
+      <g fill="#7a4d16" opacity=".55"><circle cx="64" cy="92" r="2"/><circle cx="80" cy="96" r="2"/><circle cx="96" cy="97" r="2"/><circle cx="112" cy="96" r="2"/><circle cx="128" cy="92" r="2"/></g>
+      <ellipse cx="95" cy="67" rx="30" ry="6" fill="#a8742a"/>
+      <path d="M70 67 C72 50 118 50 120 67Z" fill="url(#gBrass)"/>
+      <path d="M78 62 C82 54 96 52 104 54" fill="none" stroke="#fff3cf" stroke-width="2.5" opacity=".6" stroke-linecap="round"/>
+      <circle cx="95" cy="48" r="5" fill="url(#gBrass)"/><path d="M95 43 L95 37" stroke="#a8742a" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M44 74 C60 66 90 64 110 66" fill="none" stroke="#fff3cf" stroke-width="3" opacity=".45" stroke-linecap="round"/>
+      <path class="tip" d="M184 49 L188 45" stroke="#f3e2c3" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </defs>
+</svg>
+<canvas id="embers"></canvas>
+<div class="bar" id="bar"></div>
+<div class="lampglow" id="glow"></div>
+<div class="cur" id="cur"><span></span></div>
 
-    <!-- Journey Intro Screen -->
-    <div class="journey-intro" id="journeyIntro">
-        <div class="night-sky">
-            <div class="stars" id="starsContainer"></div>
-            <div class="shooting-star"></div>
-            <div class="shooting-star s2"></div>
-        </div>
-        <div class="road-scene">
-            <div class="road">
-                <div class="road-center-line"></div>
-                <div class="road-center-line rl2"></div>
-                <div class="road-center-line rl3"></div>
-                <div class="road-center-line rl4"></div>
-            </div>
-            <div class="road-glow"></div>
-        </div>
-        <div class="rain-container" id="rainContainer"></div>
-        <div class="fog" id="fog"></div>
-        <div class="wiper wiper-left" id="wiperLeft"></div>
-        <div class="wiper wiper-right" id="wiperRight"></div>
-        <div class="dashboard">
-            <div class="dashboard-glow"></div>
-            <div class="speedometer">
-                <div class="speed-ring"></div>
-                <div class="speed-needle" id="speedNeedle"></div>
-                <div class="speed-value" id="speedValue">0</div>
-                <div class="speed-unit">km/h</div>
-            </div>
-            <div class="dashboard-lights">
-                <div class="dash-light dl1"></div>
-                <div class="dash-light dl2"></div>
-                <div class="dash-light dl3"></div>
-            </div>
-        </div>
-        <div class="journey-content" id="journeyContent">
-            <p class="journey-pre">Chirag Singh</p>
-            <h1 class="journey-title">Let's Start<br>The Journey</h1>
-            <p class="journey-sub">Every great career begins with a single step</p>
-            <button class="journey-btn" id="journeyBtn">
-                <svg class="journey-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-                <span class="journey-btn-text">Tap to Begin</span>
-                <span class="journey-btn-pulse"></span>
-            </button>
-        </div>
-        <div class="car-window" id="carWindow">
-            <div class="window-glass" id="windowGlass">
-                <div class="glass-tint"></div>
-                <div class="glass-reflection"></div>
-                <div class="glass-reflection r2"></div>
-            </div>
-            <div class="window-frame-top"></div>
-            <div class="window-frame-left"></div>
-            <div class="window-frame-right"></div>
-            <div class="window-frame-bottom"></div>
-        </div>
-        <div class="side-mirror"><div class="mirror-glass"></div></div>
+<nav>
+  <a class="logo" href="#home">
+    <svg viewBox="0 0 26 30" aria-hidden="true"><path d="M13 2c4 5 7 8 7 12a7 7 0 0 1-14 0c0-4 3-7 7-12z" fill="#c6913f"/><path d="M13 9c2 3 3.5 4.6 3.5 6.6a3.5 3.5 0 0 1-7 0c0-2 1.5-3.6 3.5-6.6z" fill="#ffd78a"/><rect x="4" y="24" width="18" height="3" rx="1.5" fill="#4a3527"/></svg>
+    <span>chirag<b>singh</b></span>
+  </a>
+  <div class="links">
+    <a href="#about" data-sec="about"><small>01</small>about</a>
+    <a href="#work" data-sec="work"><small>02</small>work</a>
+    <a href="#poems" data-sec="poems"><small>03</small>poems</a>
+    <a href="#hobbies" data-sec="hobbies"><small>04</small>hobbies</a>
+    <a href="#contact" data-sec="contact"><small>05</small>contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header id="home">
+  <div class="stagewrap" data-w="1100" data-h="620">
+    <div class="stage hero-stage scatter" id="hero">
+      <div class="blk deco" style="left:150px;top:14px;width:84px;height:84px"><div class="box" style="background:#5b4332"></div></div>
+      <div class="blk deco orb" style="left:330px;top:10px;width:120px;height:120px"></div>
+      <div class="blk deco" style="left:250px;top:114px"><div class="spaced">marketing · brand · business analysis</div></div>
+
+      <div class="blk" data-go="about" data-label="about me" style="left:250px;top:200px;width:330px;height:100px">
+        <div class="box" style="background:#a77a4c"><div class="yr">2024–<br>2026</div></div>
+        <div class="fig" style="right:30px"><svg viewBox="0 0 50 62"><g fill="none" stroke="#2b2119" stroke-width="2" stroke-linecap="round"><path d="M25 18v20M25 38l-6 22M25 38l6 22M25 24l-9 8M25 24l11-11"/></g><circle cx="25" cy="11" r="6" fill="#2b2119"/><rect x="34" y="2" width="8" height="10" rx="2" fill="#c6913f"/><circle cx="38" cy="7" r="9" fill="#ffd78a" opacity=".45"/></svg></div>
+      </div>
+
+      <div class="blk" data-go="poems" data-label="poems" style="left:250px;top:330px;width:86px;height:86px">
+        <div class="box" style="background:#4a3527"></div>
+        <div class="fig" style="left:18px"><svg viewBox="0 0 50 62"><g fill="none" stroke="#2b2119" stroke-width="2" stroke-linecap="round"><path d="M22 18v20M22 38l-6 22M22 38l6 22M22 25l12 5M22 25l10 10"/></g><circle cx="22" cy="11" r="6" fill="#2b2119"/><path d="M31 26l12-4v12l-12 4z" fill="#fffdf9" stroke="#2b2119" stroke-width="1.5"/></svg></div>
+      </div>
+
+      <div class="blk" data-go="work" data-label="my work" style="left:420px;top:350px;width:80px;height:180px">
+        <div class="box" style="background:#2f241b"></div>
+        <div class="fig" style="left:14px"><svg viewBox="0 0 50 62"><g fill="none" stroke="#2b2119" stroke-width="2" stroke-linecap="round"><path d="M18 18v20M18 38l-6 22M18 38l6 22M18 25l14-8M18 25l-7 9"/></g><circle cx="18" cy="11" r="6" fill="#2b2119"/></svg></div>
+      </div>
+
+      <div class="blk deco" style="left:530px;top:300px"><div class="bigname">chi<i>rag</i></div></div>
+      <div class="blk deco" style="left:545px;top:448px"><div class="meaning">means lamp. <span class="hi" style="font-style:normal">चिराग</span></div></div>
+
+      <div class="blk" data-go="work" data-label="my work" style="left:760px;top:190px;width:88px;height:88px">
+        <div class="box" style="background:#c6913f"></div>
+        <div class="fig" style="left:4px;width:80px"><svg viewBox="0 0 80 62"><g fill="none" stroke="#2b2119" stroke-width="2" stroke-linecap="round"><path d="M50 18v20M50 38l-6 22M50 38l6 22M50 25l-14-6M50 25l4 10"/><path d="M8 54L16 8M32 54L24 8"/></g><circle cx="50" cy="11" r="6" fill="#2b2119"/><rect x="4" y="6" width="34" height="24" fill="#fffdf9" stroke="#2b2119" stroke-width="1.5"/><path d="M10 25v-6M17 25v-10M24 25v-4M31 25v-13" stroke="#c6913f" stroke-width="3"/></svg></div>
+      </div>
+
+      <div class="blk deco" style="left:862px;top:150px;width:160px;height:120px">
+        <svg viewBox="0 0 200 150" style="width:100%;height:100%;overflow:visible"><circle cx="189" cy="30" r="60" fill="url(#gHalo)"/><use href="#diya"/><g transform="translate(189 47)"><use href="#flame" class="fl"/></g></svg>
+      </div>
+
+      <div class="blk" data-go="contact" data-label="say hi" style="left:900px;top:340px;width:96px;height:96px">
+        <div class="box" style="background:#8a6443"></div>
+        <div class="fig" style="left:20px;width:70px"><svg viewBox="0 0 70 62"><g fill="none" stroke="#2b2119" stroke-width="2" stroke-linecap="round"><path d="M20 18v20M20 38l-6 22M20 38l6 22M20 25l-8 10M20 25l10-12"/></g><circle cx="20" cy="11" r="6" fill="#2b2119"/><rect x="36" y="0" width="30" height="20" rx="5" fill="#fffdf9" stroke="#2b2119" stroke-width="1.5"/><text x="51" y="14" font-family="Manrope" font-weight="800" font-size="10" text-anchor="middle" fill="#2b2119">hi!</text></svg></div>
+      </div>
+
+      <div class="blk deco" style="left:800px;top:470px;width:60px;height:60px"><div class="box" style="background:#e8d9c0"></div></div>
+      <div class="blk deco" style="left:120px;top:470px;width:120px;height:60px"><div class="box" style="background:#e8d9c0;opacity:.7"></div></div>
+      <div class="blk deco orb" style="left:980px;top:440px;width:110px;height:110px;animation-delay:-2s"></div>
+      <div class="blk deco" style="left:300px;top:560px"><div class="spaced">by <b style="color:#2b2119;letter-spacing:.85em">chirag</b> singh</div></div>
     </div>
+  </div>
+  <div class="hint">move your cursor · click a block</div>
+</header>
 
-    <div class="cursor-dot" id="cursorDot"></div>
-
-    <!-- Navigation -->
-    <nav class="nav" id="nav">
-        <div class="nav-inner">
-            <a href="#hero" class="nav-logo">CS<span class="nav-logo-dot">.</span></a>
-            <div class="nav-links">
-                <a href="#about" data-num="01">About</a>
-                <a href="#education" data-num="02">Education</a>
-                <a href="#experience" data-num="03">Experience</a>
-                <a href="#projects" data-num="04">Projects</a>
-                <a href="#skills" data-num="05">Skills</a>
-                <a href="#contact" data-num="06">Contact</a>
+<!-- ABOUT -->
+<section class="s" id="about">
+  <div class="inner">
+    <div class="num reveal"><b>01</b><span>who's holding the lamp</span></div>
+    <div class="about-grid">
+      <div class="lanyard reveal" id="lanyard">
+        <div class="swing" id="swing">
+          <svg class="strap" viewBox="0 0 70 250" preserveAspectRatio="none"><path d="M8 0 L30 245 M62 0 L40 245" stroke="#b0804c" stroke-width="13" stroke-linecap="round"/><path d="M8 0 L30 245 M62 0 L40 245" stroke="#c9a77b" stroke-width="3" stroke-dasharray="2 9"/></svg>
+          <div class="clip"></div>
+          <div class="card3d"><div class="cardin">
+            <div class="face">
+              <div class="idtop"><svg viewBox="0 0 26 30" width="20" height="24"><path d="M13 2c4 5 7 8 7 12a7 7 0 0 1-14 0c0-4 3-7 7-12z" fill="#c6913f"/><rect x="4" y="24" width="18" height="3" rx="1.5" fill="#4a3527"/></svg><small>CHIRAG · SINGH</small></div>
+              <div class="idphoto" style="background-image:url('photos/me-badge.jpg')"></div>
+              <div class="idname">CHIRAG SINGH</div>
+              <div class="idrole">MBA graduate · marketing · brand · analysis</div>
+              <div class="idrow"><span>based in</span><b>Melbourne, VIC</b></div>
+              <div class="idrow"><span>open to</span><b>BA · marketing · brand · digital</b></div>
+              <div class="idrow"><span>work rights</span><b>Full working rights in Australia</b></div>
+              <div class="idfoot"><span><i class="barcode"></i>ID · 2026</span><span>tap to flip ↻</span></div>
             </div>
-            <div class="nav-right">
-                <a href="https://www.linkedin.com/in/chirag-singh-292193186" target="_blank" class="nav-social" aria-label="LinkedIn">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="18" height="18"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-                </a>
-                <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
-                    <span></span><span></span><span></span>
-                </button>
-            </div>
+            <div class="face back info">
+                <div class="bk-h"><span class="hi">चिराग</span><small>chirag (n.) a lamp</small></div>
+                <dl>
+                  <dt>education</dt><dd>MBA, RMIT University · Completed<br>BA (Hons) English, GGSIPU Delhi</dd>
+                  <dt>experience</dt><dd>Woolworths · Linfox<br>Hyundai Motor India · HP</dd>
+                  <dt>strengths</dt><dd>Data storytelling · Tableau<br>Stakeholder mapping · Brand activations</dd>
+                  <dt>work rights</dt><dd>Full working rights in Australia</dd>
+                  <dt>say hi</dt><dd>207chaudharychirag@gmail.com<br>+61 425 196 399</dd>
+                </dl>
+                <div class="bk-f">tap to flip back ↻</div>
+              </div>
+          </div></div>
         </div>
-    </nav>
+        <div class="swinghint">drag to swing · tap to flip</div>
+      </div>
 
-    <!-- Mobile Menu -->
-    <div class="mobile-menu" id="mobileMenu">
-        <div class="mobile-menu-inner">
-            <a href="#about"><span class="mobile-num">01</span>About</a>
-            <a href="#education"><span class="mobile-num">02</span>Education</a>
-            <a href="#experience"><span class="mobile-num">03</span>Experience</a>
-            <a href="#projects"><span class="mobile-num">04</span>Projects</a>
-            <a href="#skills"><span class="mobile-num">05</span>Skills</a>
-            <a href="#contact"><span class="mobile-num">06</span>Contact</a>
+      <div class="about-mid reveal">
+        <div class="hello">n a m a s t e !</div>
+        <div class="intro">Pull up a chair. Here's the short version of me.</div>
+        <h3>my story</h3>
+        <p>I'm an MBA graduate from RMIT University in Melbourne, with an English Honours degree from Delhi behind it. I came to marketing through words and stayed for the numbers.</p>
+        <p>I've worked on airport floors launching brands for Hyundai and HP, in warehouses keeping Melbourne's orders moving, and in MBA consulting teams solving problems for real organisations. Every chapter added a new lens.</p>
+        <p>I want to work where data and people meet: turning what the numbers say into a story a team can act on.</p>
+        <h3>education</h3>
+        <div class="tl">
+          <div><b>MBA, RMIT University</b><span>Melbourne · 2024 – 2026 · Completed</span></div>
+          <div><b>BA (Honours) English</b><span>GGSIPU · Delhi · 2018 – 2022</span></div>
         </div>
+        <h3>experience</h3>
+        <div class="tl">
+          <div><b>Woolworths Group · Online Team Member</b><span>Melbourne · 2024 – present · 200+ orders a day at 98%+ accuracy</span></div>
+          <div><b>Linfox · Warehouse Associate</b><span>Melbourne · 2024 – 2025</span></div>
+          <div><b>Hyundai Motor India &amp; HP Premium Laptops</b><span>Brand experience · New Delhi · 2019 – 2021 · on-ground activations at India's busiest airport</span></div>
+        </div>
+      </div>
+
+      <div class="side reveal">
+        <h4>What I bring</h4>
+        <div class="chips">
+          <span class="chip">Data storytelling</span><span class="chip">Tableau</span><span class="chip">Data modelling</span><span class="chip">Risk analysis</span><span class="chip">Stakeholder mapping</span><span class="chip">Digital strategy</span><span class="chip">Brand activations</span><span class="chip">Event marketing</span><span class="chip">Copywriting</span><span class="chip">Research</span>
+        </div>
+        <h4>Certifications</h4>
+        <div class="tile"><i>◐</i><div><b>Deloitte</b><span>Forage job simulation · 2025</span></div></div>
+        <div class="tile"><i>◆</i><div><b>Goldman Sachs</b><span>Forage job simulation · 2025</span></div></div>
+        <h4 style="margin-top:22px">Languages</h4>
+        <div class="chips"><span class="chip">English</span><span class="chip">Hindi</span></div>
+      </div>
     </div>
+  </div>
+</section>
 
-    <!-- Hero Section -->
-    <section class="hero" id="hero">
-        <div class="hero-bg-pattern"></div>
-        <div class="hero-grain"></div>
-        <div class="hero-content">
-            <div class="hero-badge animate-in">
-                <span class="badge-dot"></span>
-                Open to Opportunities
-            </div>
-            <p class="hero-greeting animate-in delay-1">Hello, I'm</p>
-            <h1 class="hero-name animate-in delay-2">Chirag<br>Singh</h1>
-            <div class="hero-title-wrapper animate-in delay-3">
-                <div class="hero-title-line"></div>
-                <p class="hero-tagline">MBA Graduate &bull; Marketing &amp; Brand &bull; Digital Strategy</p>
-                <div class="hero-title-line"></div>
-            </div>
-            <p class="hero-sub animate-in delay-3">Bridging frontline execution with big-picture thinking.<br>Based in Melbourne, Australia.</p>
-            <div class="hero-cta animate-in delay-4">
-                <a href="#about" class="btn btn-primary">
-                    Discover My Journey
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
-                </a>
-                <a href="#contact" class="btn btn-outline">Let's Connect</a>
-            </div>
-        </div>
-        <div class="hero-stats animate-in delay-4">
-            <div class="hero-stat">
-                <span class="stat-number" data-count="4">0</span>
-                <span class="stat-label">Consulting Projects</span>
-            </div>
-            <div class="hero-stat">
-                <span class="stat-number" data-count="2">0</span>
-                <span class="stat-label">Countries</span>
-            </div>
-            <div class="hero-stat">
-                <span class="stat-number" data-count="4">0</span>
-                <span class="stat-label">Industry Roles</span>
-            </div>
-        </div>
-        <div class="scroll-indicator animate-in delay-4">
-            <div class="scroll-line"></div>
-            <span>Scroll</span>
-        </div>
-    </section>
+<!-- WORK -->
+<section class="s" id="work">
+  <div class="inner">
+    <div class="num reveal"><b>02</b><span>my work</span></div>
+    <p class="lead2 reveal">I make the numbers make sense.</p>
+    <p class="peekline reveal">✦ <b>point at the things on my desk to take a peek</b> <span>(7 things to find · pull the lamp cord too)</span></p>
+  </div>
+  <div class="stagewrap" data-w="1200" data-h="720">
+    <div class="stage desk-stage" id="desk">
+      <svg class="scene" viewBox="0 0 1200 720" aria-hidden="true">
+        <defs>
+          <linearGradient id="cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd78a" stop-opacity=".75"/><stop offset="1" stop-color="#ffd78a" stop-opacity="0"/></linearGradient>
+          <radialGradient id="pool" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd78a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd78a" stop-opacity="0"/></radialGradient>
+        </defs>
+        <!-- floor -->
+        <ellipse cx="600" cy="694" rx="460" ry="18" fill="#efe4d1"/>
+        <line x1="80" y1="694" x2="1120" y2="694" stroke="#e3d6c2" stroke-width="2"/>
+        <!-- lamp light -->
+        <g class="light"><polygon points="690,170 780,170 900,488 570,488" fill="url(#cone)"/><ellipse cx="735" cy="490" rx="190" ry="20" fill="url(#pool)"/></g>
+        <!-- desk legs -->
+        <g fill="#4a3527"><rect x="150" y="500" width="12" height="194" rx="3"/><rect x="1038" y="500" width="12" height="194" rx="3"/><rect x="150" y="640" width="120" height="8" rx="3"/><rect x="930" y="640" width="120" height="8" rx="3"/><rect x="258" y="500" width="12" height="194" rx="3"/><rect x="930" y="500" width="12" height="194" rx="3"/></g>
+        <!-- desk top -->
+        <rect x="100" y="482" width="1000" height="20" rx="4" fill="#d6b78a"/><rect x="100" y="497" width="1000" height="5" fill="#bf9c6c"/>
+        <!-- drawer -->
+        <g><rect x="740" y="502" width="170" height="120" rx="6" fill="#e8d9c0"/><rect x="752" y="514" width="146" height="44" rx="4" fill="#efe3cf"/><rect x="752" y="566" width="146" height="44" rx="4" fill="#efe3cf"/><rect x="805" y="533" width="40" height="6" rx="3" fill="#b0804c"/><rect x="805" y="585" width="40" height="6" rx="3" fill="#b0804c"/></g>
+        <!-- crate & boxes (operations) -->
+        <g class="obj" data-k="ops">
+          <rect x="330" y="598" width="130" height="96" rx="6" fill="#c9a77b"/>
+          <g stroke="#a7845a" stroke-width="3"><line x1="340" y1="624" x2="450" y2="624"/><line x1="340" y1="650" x2="450" y2="650"/><line x1="340" y1="676" x2="450" y2="676"/></g>
+          <rect x="470" y="618" width="92" height="76" rx="3" fill="#e2c9a0"/><rect x="470" y="618" width="92" height="14" fill="#d3b688"/><rect x="508" y="618" width="16" height="76" fill="#cdae80" opacity=".6"/>
+          <rect x="484" y="560" width="66" height="58" rx="3" fill="#ecd6b0"/><rect x="510" y="560" width="14" height="58" fill="#d9bd92" opacity=".7"/>
+          <text x="395" y="616" font-family="Manrope" font-weight="800" font-size="11" fill="#6b4c30" text-anchor="middle" letter-spacing="2">2024 → NOW</text>
+        </g>
+        <!-- runners under desk -->
+        <g><path d="M640 690c0-12 8-18 20-18h16c6 0 10 6 22 8 10 2 14 6 14 10z" fill="#4a3527"/><path d="M700 690c0-12 8-18 20-18h16c6 0 10 6 22 8 10 2 14 6 14 10z" fill="#c6913f"/></g>
+        <!-- plant -->
+        <g><path d="M150 420 C130 380 120 350 150 330 C160 370 165 395 160 420z" fill="#8c9a72"/><path d="M168 420 C175 370 200 345 220 340 C205 380 190 400 176 420z" fill="#a5b38a"/><path d="M160 420 C150 380 150 350 170 320 C178 360 175 395 168 420z" fill="#7d8c64"/><path d="M140 420h52l-8 62h-36z" fill="#b0804c"/></g>
+        <!-- books (education) -->
+        <g class="obj" data-k="edu">
+          <rect x="210" y="450" width="160" height="32" rx="2" fill="#4a3527"/><text x="290" y="471" font-family="Manrope" font-weight="800" font-size="12" fill="#fcfaf6" text-anchor="middle" letter-spacing="3">MBA · RMIT</text>
+          <rect x="220" y="424" width="140" height="26" rx="2" fill="#e8d9c0"/><text x="290" y="441" font-family="Manrope" font-weight="800" font-size="10" fill="#4a3527" text-anchor="middle" letter-spacing="2">ENGLISH (HONS)</text>
+          <rect x="214" y="402" width="150" height="22" rx="2" fill="#b0804c"/><text x="289" y="417" font-family="Manrope" font-weight="800" font-size="9" fill="#fcfaf6" text-anchor="middle" letter-spacing="3">STRATEGY</text>
+          <!-- grad cap -->
+          <path d="M252 384 L290 370 L328 384 L290 398z" fill="#2b2119"/><path d="M268 390v10c0 4 44 4 44 0v-10" fill="#2b2119"/><path d="M322 386v18" stroke="#c6913f" stroke-width="2"/><circle cx="322" cy="406" r="3" fill="#c6913f"/>
+        </g>
+        <!-- monitor (projects) -->
+        <g class="obj" data-k="projects">
+          <rect x="460" y="404" width="64" height="62" fill="#6b5442"/><rect x="420" y="466" width="144" height="16" rx="8" fill="#4a3527"/>
+          <rect x="324" y="194" width="332" height="210" rx="10" fill="#2b2119"/>
+        </g>
+        <!-- notebook (poems) -->
+        <g class="obj" data-k="poems">
+          <path d="M572 482 L588 446 L650 446 L640 482z" fill="#fffdf6" stroke="#c9a77b"/>
+          <path d="M640 482 L650 446 L712 446 L704 482z" fill="#fbf4e6" stroke="#c9a77b"/>
+          <g stroke="#d9c6a5" stroke-width="1.2"><line x1="590" y1="458" x2="642" y2="458"/><line x1="586" y1="466" x2="640" y2="466"/><line x1="582" y1="474" x2="637" y2="474"/><line x1="652" y1="458" x2="704" y2="458"/><line x1="650" y1="466" x2="702" y2="466"/></g>
+          <path d="M660 470 L716 430" stroke="#c6913f" stroke-width="4" stroke-linecap="round"/>
+        </g>
+        <!-- mug -->
+        <g><rect x="726" y="436" width="40" height="46" rx="6" fill="#fffdf9" stroke="#e3d6c2" stroke-width="2"/><path d="M766 448c14 0 14 22 0 22" fill="none" stroke="#e3d6c2" stroke-width="5"/><path d="M746 446c3 4 5 6 5 9a5 5 0 0 1-10 0c0-3 2-5 5-9z" fill="#c6913f"/>
+          <path d="M738 428c-6-8 6-12 0-20M752 428c-6-8 6-12 0-20" stroke="#d8cbb8" stroke-width="2" fill="none" opacity=".8"><animate attributeName="opacity" values=".2;.8;.2" dur="3s" repeatCount="indefinite"/></path></g>
+        <!-- laptop (data) -->
+        <g class="obj" data-k="data">
+          <rect x="784" y="344" width="194" height="128" rx="8" fill="#2b2119"/>
+          <path d="M760 472h242l-14 10H774z" fill="#6b5442"/>
+        </g>
+        <!-- toy car (brand) -->
+        <g class="obj" data-k="brand">
+          <path d="M1000 470c0-10 6-16 16-18l14-14h34l16 14c10 2 14 8 14 18z" fill="#b0804c"/>
+          <path d="M1034 442h26l10 10h-46z" fill="#e8f0f2" opacity=".9"/>
+          <circle cx="1022" cy="474" r="9" fill="#2b2119"/><circle cx="1076" cy="474" r="9" fill="#2b2119"/><circle cx="1022" cy="474" r="3" fill="#e8d9c0"/><circle cx="1076" cy="474" r="3" fill="#e8d9c0"/>
+          <rect x="1086" y="456" width="8" height="5" rx="2" fill="#ffd78a"/>
+        </g>
+        <!-- phone (contact) -->
+        <g class="obj" data-k="contact">
+          <path d="M1118 482l-12-16h-8l14-16" fill="none" stroke="#6b5442" stroke-width="5" stroke-linecap="round"/>
+          <rect x="1100" y="360" width="56" height="104" rx="10" fill="#2b2119" transform="rotate(10 1128 412)"/>
+          <rect x="1106" y="370" width="44" height="80" rx="6" fill="#4a3527" transform="rotate(10 1128 412)"/>
+          <circle cx="1130" cy="406" r="9" fill="#c6913f" transform="rotate(10 1128 412)"/>
+        </g>
+        <!-- hanging lamp -->
+        <g>
+          <line x1="735" y1="0" x2="735" y2="120" stroke="#2b2119" stroke-width="2"/>
+          <path d="M700 168 L770 168 L752 120 L718 120z" fill="#4a3527"/>
+          <rect x="712" y="114" width="46" height="8" rx="3" fill="#2b2119"/>
+          <ellipse class="bulb" cx="735" cy="170" rx="16" ry="7" fill="#ffe7b0"/>
+          <g class="cord" id="cord"><line x1="760" y1="168" x2="760" y2="236" stroke="#8a7a68" stroke-width="1.5"/><circle cx="760" cy="240" r="6" fill="#c6913f"/><rect x="740" y="160" width="40" height="92" fill="transparent"/></g>
+        </g>
+      </svg>
 
-    <!-- Marquee -->
-    <div class="marquee-section">
-        <div class="marquee-track">
-            <div class="marquee-content">
-                <span>Marketing Strategy</span><span class="marquee-dot">&diams;</span>
-                <span>Brand &amp; Experience</span><span class="marquee-dot">&diams;</span>
-                <span>Digital Marketing</span><span class="marquee-dot">&diams;</span>
-                <span>Customer Experience</span><span class="marquee-dot">&diams;</span>
-                <span>Storytelling</span><span class="marquee-dot">&diams;</span>
-                <span>Market Research</span><span class="marquee-dot">&diams;</span>
-                <span>Innovation</span><span class="marquee-dot">&diams;</span>
-                <span>Marketing Strategy</span><span class="marquee-dot">&diams;</span>
-                <span>Brand &amp; Experience</span><span class="marquee-dot">&diams;</span>
-                <span>Digital Marketing</span><span class="marquee-dot">&diams;</span>
-                <span>Customer Experience</span><span class="marquee-dot">&diams;</span>
-                <span>Storytelling</span><span class="marquee-dot">&diams;</span>
-                <span>Market Research</span><span class="marquee-dot">&diams;</span>
-                <span>Innovation</span><span class="marquee-dot">&diams;</span>
-            </div>
-        </div>
+      <div class="cal" id="cal"></div>
+      <div class="note"><b>to do:</b>analyse ✦<br>write ✦<br>keep the lamp on ✦</div>
+      <div class="clock"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#fffdf9" stroke="#2b2119" stroke-width="5"/><g stroke="#2b2119" stroke-width="2.5" id="ticks"></g><line id="hh" x1="50" y1="50" x2="50" y2="28" stroke="#2b2119" stroke-width="4" stroke-linecap="round"/><line id="mh" x1="50" y1="50" x2="50" y2="16" stroke="#2b2119" stroke-width="3" stroke-linecap="round"/><line id="sh" x1="50" y1="56" x2="50" y2="12" stroke="#c6913f" stroke-width="1.5"/><circle cx="50" cy="50" r="3" fill="#c6913f"/></svg><div id="clk"></div></div>
+      <div class="cert" data-k="edu"><small>THIS IS TO CERTIFY THAT</small><em>Chirag Singh</em><b>Master of Business Administration</b><small>RMIT UNIVERSITY · COMPLETED 2026</small><i></i></div>
+
+      <div class="screen" data-k="projects" id="screen"></div>
+      <div class="lap" data-k="data"><small>FORAGE · DATA SIMULATIONS</small><div class="bars"><i style="animation-delay:-.2s"></i><i style="animation-delay:-1.1s"></i><i style="animation-delay:-.6s"></i><i style="animation-delay:-2s"></i><i style="animation-delay:-1.5s"></i><i style="animation-delay:-.9s"></i><i style="animation-delay:-2.6s"></i></div></div>
+
+      <div class="pin" data-k="projects" style="left:640px;top:200px">1</div>
+      <div class="pin" data-k="data" style="left:972px;top:346px">2</div>
+      <div class="pin" data-k="brand" style="left:1050px;top:420px">3</div>
+      <div class="pin" data-k="ops" style="left:452px;top:572px">4</div>
+      <div class="pin" data-k="edu" style="left:1166px;top:62px">5</div>
+      <div class="pin" data-k="poems" style="left:690px;top:440px">6</div>
+      <div class="pin" data-k="contact" style="left:1150px;top:362px">7</div>
+
+      <div class="peek" id="peek"><small></small><b></b><span></span></div>
     </div>
+  </div>
+  <div class="inner"><div class="legend" id="legend"></div></div>
+</section>
 
-    <!-- About Section -->
-    <section class="section about" id="about">
-        <div class="container">
-            <div class="section-label">01 &mdash; About Me</div>
-            <div class="about-grid">
-                <div class="about-photo">
-                    <div class="photo-frame">
-                        <div class="photo-container">
-                            <img src="profile.jpg" alt="Chirag Singh" class="profile-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                            <div class="photo-fallback" style="display:none;">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" width="40" height="40"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                                <span>Upload profile.jpg</span>
-                            </div>
-                            <div class="photo-overlay"></div>
-                        </div>
-                    </div>
-                    <div class="photo-accent-card">
-                        <span class="accent-card-icon">&ldquo;</span>
-                        <p>You can start at any time. The only real failure is never starting.</p>
-                    </div>
-                </div>
-                <div class="about-text">
-                    <h2 class="section-title">The Short Version</h2>
-                    <p class="about-lead">Two years ago, I left home, moved to a country where I knew no one, and bet on myself. Today I hold an MBA from RMIT University, Melbourne.</p>
-                    <p>Coming from an English Honours background in Delhi, this wasn't the most obvious path. But that's exactly why it felt right. I wanted to challenge myself, stretch beyond what was comfortable, and learn how business, technology, and people intersect.</p>
-                    <p>My path into marketing runs through real brand and customer-experience work &mdash; from on-ground activations for Hyundai and HP to customer-experience consulting during my MBA. I'm drawn to the space where brand, people, and business meet. What I'm known for on any team is simple: I show up, I'm easy to trust, and I help because I genuinely want to &mdash; not for anything in return.</p>
-                    <div class="about-details">
-                        <div class="detail">
-                            <span class="detail-label">Location</span>
-                            <span class="detail-value">Melbourne, VIC</span>
-                        </div>
-                        <div class="detail">
-                            <span class="detail-label">Availability</span>
-                            <span class="detail-value">Immediate</span>
-                        </div>
-                        <div class="detail">
-                            <span class="detail-label">Visa</span>
-                            <span class="detail-value">485 from August 2025</span>
-                        </div>
-                        <div class="detail">
-                            <span class="detail-label">Seeking</span>
-                            <span class="detail-value">Marketing, Brand, Digital &amp; Strategy</span>
-                        </div>
-                    </div>
-                    <div class="about-cta">
-                        <a href="https://www.linkedin.com/in/chirag-singh-292193186" target="_blank" class="btn btn-outline btn-sm">
-                            View LinkedIn
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
-                        </a>
-                        <a href="Chirag_Singh_Resume.pdf" download class="btn btn-primary btn-sm">
-                            Download Resume
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                        </a>
-                    </div>
-                </div>
-            </div>
+<!-- POEMS -->
+<section class="s" id="poems">
+  <div class="inner">
+    <div class="num reveal"><b>03</b><span>poems</span></div>
+    <p class="lead2 reveal">written under a lamp.</p>
+    <p class="peekline reveal">✦ <b>pick a page to read</b> <span>(four poems, in my own words)</span></p>
+    <div class="notes reveal">
+      <button class="pn" data-poem="chirag"><span class="ph" style="background-image:url('photos/thumb1.jpg')"></span><b class="hi">मैं चिराग हूँ</b><small>Chirag, the lamp</small><span class="open">READ ↗</span></button>
+      <button class="pn" data-poem="warmth"><span class="ph" style="background-image:url('photos/thumb2.jpg')"></span><b>The Warmth That Finds You Unasked</b><small>happiness, returned</small><span class="open">READ ↗</span></button>
+      <button class="pn" data-poem="five"><span class="ph" style="background-image:url('photos/thumb3.jpg')"></span><b>Five Again</b><small>hope, and a heart beating again</small><span class="open">READ ↗</span></button>
+      <button class="pn" data-poem="happy"><span class="ph" style="background-image:url('photos/thumb4.jpg')"></span><b>Finding Happiness Again</b><small>the keeper, not just its guest</small><span class="open">READ ↗</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- HOBBIES -->
+<section class="s" id="hobbies">
+  <div class="inner">
+    <div class="num reveal"><b>04</b><span>what keeps me lit</span></div>
+    <div class="reveal">
+      <p class="big">Off the clock: <em>running, photographs, paint,</em> and a kitchen I'll show you one day.</p>
+
+      <div class="hob cast">
+        <div class="hob-h"><span class="hob-k">01 · RUNNING</span><h3>From no 5K to a half marathon.</h3></div>
+        <p class="p">At the start of 2026 I couldn't properly run a 5K. On 11 October 2026 I ran my first half marathon, the Nike Melbourne Half, in <b>1:56:35</b>. Now I train by feel, not by the watch, and I'm already chasing a faster one.</p>
+        <div class="race">
+          <svg viewBox="0 0 640 150" class="road" aria-hidden="true">
+            <path id="rroad" d="M24 104 C 110 20, 190 140, 290 78 S 470 10, 616 92" fill="none" stroke="#e8d9c0" stroke-width="14" stroke-linecap="round"/>
+            <path d="M24 104 C 110 20, 190 140, 290 78 S 470 10, 616 92" fill="none" stroke="#fffaf1" stroke-width="1.5" stroke-dasharray="6 8"/>
+            <path id="rdone" d="M24 104 C 110 20, 190 140, 290 78 S 470 10, 616 92" fill="none" stroke="#e8a33d" stroke-width="5" stroke-linecap="round"/>
+            <g id="rkm"></g>
+            <g id="rdot"><circle r="22" fill="url(#gHalo)"/><circle r="8" fill="#b8673c" stroke="#fffaf1" stroke-width="3"/></g>
+          </svg>
+          <input type="range" id="rslide" min="0" max="1000" value="0" aria-label="Drag to run the half marathon">
+          <div class="rread"><div><small>DISTANCE</small><b id="rkmv">0.0 km</b></div><div><small>RACE CLOCK</small><b id="rtime">0:00:00</b></div><div><small>AVG PACE</small><b>5:32 /km</b></div></div>
+          <div class="rhint" id="rhint">drag the runner to replay my first half ↔</div>
         </div>
-    </section>
+      </div>
 
-    <!-- Education Section -->
-    <section class="section education" id="education">
-        <div class="container">
-            <div class="section-label">02 &mdash; Education</div>
-            <h2 class="section-title">Where I Learned</h2>
-            <div class="timeline">
-                <div class="timeline-item">
-                    <div class="timeline-marker"></div>
-                    <div class="timeline-card">
-                        <div class="timeline-header">
-                            <div>
-                                <div class="timeline-date">2024 &mdash; 2026</div>
-                                <h3>Master of Business Administration</h3>
-                                <p class="timeline-org">RMIT University, Melbourne, Australia</p>
-                            </div>
-                            <div class="timeline-badge">Completed</div>
-                        </div>
-                        <p>Completed MBA with a focus on digital transformation, strategy, and leadership. Delivered consulting projects for real organisations including Life Saving Victoria and Cargill. Results to be declared July 2026.</p>
-                        <div class="timeline-tags">
-                            <span class="tag">Strategy</span>
-                            <span class="tag">Digital Entrepreneurship</span>
-                            <span class="tag">Digital Transformation &amp; CX</span>
-                            <span class="tag">FinTech &amp; Innovation</span>
-                            <span class="tag">Business Analytics</span>
-                            <span class="tag">Technology &amp; Innovation</span>
-                            <span class="tag">Leadership</span>
-                            <span class="tag">Personal Branding</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-marker"></div>
-                    <div class="timeline-card">
-                        <div class="timeline-header">
-                            <div>
-                                <div class="timeline-date">2019 &mdash; 2022</div>
-                                <h3>Bachelor of Arts (Honours) &mdash; English</h3>
-                                <p class="timeline-org">FIMT, GGSIPU, Delhi, India</p>
-                            </div>
-                            <div class="timeline-badge">CGPA 7.71</div>
-                        </div>
-                        <p>Built a strong foundation in critical thinking, communication, analysis, and stakeholder engagement. Developed the ability to distil complex ideas into clear, compelling narratives &mdash; a skill that carries into every professional context.</p>
-                        <div class="timeline-tags">
-                            <span class="tag">Critical Analysis</span>
-                            <span class="tag">Communication</span>
-                            <span class="tag">Research</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
+      <div class="hob cast">
+        <div class="hob-h"><span class="hob-k">02 · PHOTOGRAPHY</span><h3>Capturing moments: the light I catch, from Delhi to Melbourne.</h3></div>
+        <p class="p">Sixteen frames, instant-film style: point at one (or tap it) to develop it. <span class="devc" id="devc">0 of 16 developed</span> <button class="devall" id="devall">develop all ✦</button></p>
+        <div class="films">
+          <button class="film cast" aria-label="Develop photo: paper lanterns"><span class="img" style="background-image:url('photos/h01.jpg')"></span><span class="chem"></span><span class="cap">paper lanterns</span></button>
+          <button class="film cast" aria-label="Develop photo: the Star, lamps on"><span class="img" style="background-image:url('photos/h02.jpg')"></span><span class="chem"></span><span class="cap">the Star, lamps on</span></button>
+          <button class="film cast" aria-label="Develop photo: under the dome"><span class="img" style="background-image:url('photos/h03.jpg')"></span><span class="chem"></span><span class="cap">under the dome</span></button>
+          <button class="film cast" aria-label="Develop photo: wingtip sunset"><span class="img" style="background-image:url('photos/h04.jpg')"></span><span class="chem"></span><span class="cap">wingtip sunset</span></button>
+          <button class="film cast" aria-label="Develop photo: the Yarra at night"><span class="img" style="background-image:url('photos/h05.jpg')"></span><span class="chem"></span><span class="cap">the Yarra at night</span></button>
+          <button class="film cast" aria-label="Develop photo: moon in blossom"><span class="img" style="background-image:url('photos/h06.jpg')"></span><span class="chem"></span><span class="cap">moon in blossom</span></button>
+          <button class="film cast" aria-label="Develop photo: one cloud"><span class="img" style="background-image:url('photos/h07.jpg')"></span><span class="chem"></span><span class="cap">one cloud</span></button>
+          <button class="film cast" aria-label="Develop photo: waves at night"><span class="img" style="background-image:url('photos/h08.jpg')"></span><span class="chem"></span><span class="cap">waves at night</span></button>
+          <button class="film cast" aria-label="Develop photo: the reading room"><span class="img" style="background-image:url('photos/h09.jpg')"></span><span class="chem"></span><span class="cap">the reading room</span></button>
+          <button class="film cast" aria-label="Develop photo: fire sky"><span class="img" style="background-image:url('photos/h10.jpg')"></span><span class="chem"></span><span class="cap">fire sky</span></button>
+          <button class="film cast" aria-label="Develop photo: the stairwell"><span class="img" style="background-image:url('photos/h11.jpg')"></span><span class="chem"></span><span class="cap">the stairwell</span></button>
+          <button class="film cast" aria-label="Develop photo: window seat"><span class="img" style="background-image:url('photos/h12.jpg')"></span><span class="chem"></span><span class="cap">window seat</span></button>
+          <button class="film cast" aria-label="Develop photo: monsoon over Delhi"><span class="img" style="background-image:url('photos/h13.jpg')"></span><span class="chem"></span><span class="cap">monsoon over Delhi</span></button>
+          <button class="film cast" aria-label="Develop photo: blossom at dusk"><span class="img" style="background-image:url('photos/h14.jpg')"></span><span class="chem"></span><span class="cap">blossom at dusk</span></button>
+          <button class="film cast" aria-label="Develop photo: city from above"><span class="img" style="background-image:url('photos/h15.jpg')"></span><span class="chem"></span><span class="cap">city from above</span></button>
+          <button class="film cast" aria-label="Develop photo: flight path"><span class="img" style="background-image:url('photos/h16.jpg')"></span><span class="chem"></span><span class="cap">flight path</span></button>
         </div>
-    </section>
+      </div>
 
-    <!-- Experience Section -->
-    <section class="section experience" id="experience">
-        <div class="container">
-            <div class="section-label">03 &mdash; Experience</div>
-            <h2 class="section-title">Where I've Worked</h2>
-            <p class="section-subtitle">From frontline operations in Melbourne to brand activations in Delhi &mdash; every role taught me something I carry forward.</p>
-            <div class="exp-list">
-                <div class="exp-item">
-                    <div class="exp-left">
-                        <div class="exp-period">Sep 2024 &mdash; Present</div>
-                        <div class="exp-location">Melbourne, Australia</div>
-                    </div>
-                    <div class="exp-center"><div class="exp-dot"></div><div class="exp-line"></div></div>
-                    <div class="exp-right">
-                        <div class="exp-type-badge">Part-Time</div>
-                        <h3>Online Team Member, Customer Fulfilment Centre</h3>
-                        <p class="exp-company">Woolworths Group</p>
-                        <p class="exp-desc">Prepare and fulfil 200+ customer orders daily within a high-volume distribution environment, maintaining 98%+ picking accuracy under time-sensitive conditions. Collaborate with a team of 15+ to optimise daily operations and deliver exceptional customer satisfaction.</p>
-                    </div>
-                </div>
-                <div class="exp-item">
-                    <div class="exp-left">
-                        <div class="exp-period">2024 &mdash; 2025</div>
-                        <div class="exp-location">Melbourne, Australia</div>
-                    </div>
-                    <div class="exp-center"><div class="exp-dot"></div><div class="exp-line"></div></div>
-                    <div class="exp-right">
-                        <div class="exp-type-badge">Summer Role</div>
-                        <h3>Warehouse Associate</h3>
-                        <p class="exp-company">Linfox</p>
-                        <p class="exp-desc">Supported end-to-end warehouse operations including unloading, picking, packing, and inventory handling across peak season. Maintained safety compliance and contributed to efficient supply-chain throughput in one of Australia's largest logistics providers.</p>
-                    </div>
-                </div>
-                <div class="exp-item">
-                    <div class="exp-left">
-                        <div class="exp-period">Dec 2020 &mdash; Mar 2021</div>
-                        <div class="exp-location">New Delhi, India</div>
-                    </div>
-                    <div class="exp-center"><div class="exp-dot"></div><div class="exp-line"></div></div>
-                    <div class="exp-right">
-                        <div class="exp-type-badge">Contract</div>
-                        <h3>Brand Experience Associate</h3>
-                        <p class="exp-company">Hyundai Motor India Ltd.</p>
-                        <p class="exp-desc">Delivered brand experience and customer engagement activities for India's second-largest car manufacturer, engaging 50+ potential customers daily through on-ground activations and driving measurable foot traffic to showroom events.</p>
-                    </div>
-                </div>
-                <div class="exp-item">
-                    <div class="exp-left">
-                        <div class="exp-period">Dec 2019 &mdash; Mar 2020</div>
-                        <div class="exp-location">New Delhi, India</div>
-                    </div>
-                    <div class="exp-center"><div class="exp-dot"></div><div class="exp-line"></div></div>
-                    <div class="exp-right">
-                        <div class="exp-type-badge">Contract</div>
-                        <h3>Event Marketing Representative</h3>
-                        <p class="exp-company">HP Premium Laptops (PMG India) &bull; IGI Airport</p>
-                        <p class="exp-desc">Led promotional activity for HP premium laptops at India's busiest airport (70M+ annual passengers), driving customer engagement and brand awareness. Supported experiential marketing campaigns across Mahindra Formula E, Samsung India, and Kiran Nadar Museum initiatives.</p>
-                    </div>
-                </div>
-            </div>
+      <div class="hob cast">
+        <div class="hob-h"><span class="hob-k">03 · PAINTING</span><h3>Sometimes I paint.</h3></div>
+        <p class="p">Boats, red flags and still water, painted by me. The canvas is blank for now: brush over it to paint it back in. <button class="devall" id="paintall">reveal it ✦</button></p>
+        <div class="easel" id="easel">
+          <img src="photos/painting.jpg" alt="Chirag's painting of boats with red flags on still water, hills behind">
+          <canvas id="pcv" aria-hidden="true"></canvas>
+          <span class="brushhint" id="brushhint">brush here ✎</span>
         </div>
-    </section>
+      </div>
 
-    <!-- Certifications Section -->
-    <section class="section certs" id="certifications">
-        <div class="container">
-            <div class="section-label">03.5 &mdash; Certifications</div>
-            <h2 class="section-title">Industry Simulations</h2>
-            <div class="cert-grid">
-                <div class="cert-card">
-                    <div class="cert-logo">D</div>
-                    <div class="cert-info">
-                        <h3>Data Analytics Job Simulation</h3>
-                        <p>Deloitte Australia &bull; Forage, 2025</p>
-                        <div class="cert-tags">
-                            <span class="tag">Data Modelling</span>
-                            <span class="tag">Tableau</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="cert-card">
-                    <div class="cert-logo">GS</div>
-                    <div class="cert-info">
-                        <h3>Job Simulation Program</h3>
-                        <p>Goldman Sachs &bull; Forage, 2025</p>
-                        <div class="cert-tags">
-                            <span class="tag">Quantitative Risk Analysis</span>
-                            <span class="tag">Critical Thinking</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
+      <div class="hob cast">
+        <div class="hob-h"><span class="hob-k">04 · COOKING</span><h3>I love to cook.</h3></div>
+        <div class="cook">
+          <button class="cloche" id="cloche" aria-label="Lift the lid">
+            <svg viewBox="0 0 260 170" aria-hidden="true">
+              <g class="steam"><path d="M110 70c-8-12 8-18 0-30"/><path d="M130 66c-8-12 8-18 0-30"/><path d="M150 70c-8-12 8-18 0-30"/></g>
+              <ellipse cx="130" cy="150" rx="118" ry="14" fill="#e8d9c0"/><ellipse cx="130" cy="146" rx="100" ry="10" fill="#fffaf1"/>
+              <g class="dome"><path d="M38 144 C 40 70, 220 70, 222 144Z" fill="#d6c3a6"/><path d="M60 132 C 66 92, 110 80, 130 80" stroke="#fffaf1" stroke-width="6" stroke-linecap="round" fill="none" opacity=".6"/><rect x="30" y="140" width="200" height="8" rx="4" fill="#b8a283"/><circle cx="130" cy="74" r="9" fill="#b8a283"/></g>
+            </svg>
+            <span class="lift">tap to lift the lid</span>
+          </button>
+          <div class="cooknote"><b>No proof yet.</b> I don't have photos of my cooking, but I promise it's real. One day I'll show you, or better, cook for you.</div>
         </div>
-    </section>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <!-- Projects Section -->
-    <section class="section projects" id="projects">
-        <div class="container">
-            <div class="section-label">04 &mdash; Projects</div>
-            <h2 class="section-title">What I've Built</h2>
-            <p class="section-subtitle">Consulting and innovation projects completed during my MBA &mdash; real organisations, real problems, actionable recommendations.</p>
-            <div class="project-grid">
-                <div class="project-card">
-                    <div class="project-top">
-                        <div class="project-number">01</div>
-                        <div class="project-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg></div>
-                    </div>
-                    <p class="project-client">Life Saving Victoria</p>
-                    <h3>Digital Transformation Strategy</h3>
-                    <p class="project-desc">Led a 5-person consulting team to analyse organisational pain points and propose a multi-phase digital transformation roadmap spanning customer experience redesign, technology adoption, and operational improvement. Presented recommendations to senior stakeholders.</p>
-                    <div class="project-impact">
-                        <span>5-person team</span>
-                        <span>Multi-phase roadmap</span>
-                        <span>Stakeholder presentation</span>
-                    </div>
-                    <div class="timeline-tags">
-                        <span class="tag">Digital Transformation</span>
-                        <span class="tag">Customer Experience</span>
-                        <span class="tag">Consulting</span>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-top">
-                        <div class="project-number">02</div>
-                        <div class="project-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg></div>
-                    </div>
-                    <p class="project-client">Cargill</p>
-                    <h3>AI-Enabled Supply Chain Consulting</h3>
-                    <p class="project-desc">Conducted comprehensive stakeholder mapping and governance assessment for a global agribusiness leader. Delivered strategic recommendations for integrating AI into supply chain and logistics operations to improve forecasting and reduce waste.</p>
-                    <div class="project-impact">
-                        <span>Global scope</span>
-                        <span>AI integration strategy</span>
-                        <span>Governance framework</span>
-                    </div>
-                    <div class="timeline-tags">
-                        <span class="tag">AI &amp; Supply Chain</span>
-                        <span class="tag">Stakeholder Analysis</span>
-                        <span class="tag">Strategy</span>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-top">
-                        <div class="project-number">03</div>
-                        <div class="project-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg></div>
-                    </div>
-                    <p class="project-client">RMIT MBA</p>
-                    <h3>Product Innovation &mdash; MBA Reimagined</h3>
-                    <p class="project-desc">Reframed the MBA program as a digital product. Ran primary research with 30+ current students and competitor benchmarking across 8 programs to recommend AI-integration features and measurable student-outcome improvements.</p>
-                    <div class="project-impact">
-                        <span>30+ interviews</span>
-                        <span>8 competitor programs</span>
-                        <span>AI feature roadmap</span>
-                    </div>
-                    <div class="timeline-tags">
-                        <span class="tag">Product Innovation</span>
-                        <span class="tag">Primary Research</span>
-                        <span class="tag">AI Integration</span>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-top">
-                        <div class="project-number">04</div>
-                        <div class="project-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg></div>
-                    </div>
-                    <p class="project-client">RMIT MBA</p>
-                    <h3>Digital Entrepreneurship Ventures</h3>
-                    <p class="project-desc">Developed and validated two digital business concepts from ideation to pitch-ready stage. Built lean business models, conducted market sizing and competitor analysis, and presented investment-ready business cases to faculty panel.</p>
-                    <div class="project-impact">
-                        <span>2 venture concepts</span>
-                        <span>Market sizing</span>
-                        <span>Pitch presentation</span>
-                    </div>
-                    <div class="timeline-tags">
-                        <span class="tag">Entrepreneurship</span>
-                        <span class="tag">Business Modelling</span>
-                        <span class="tag">Market Analysis</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+<!-- CONTACT -->
+<section class="s" id="contact">
+  <div class="inner">
+    <div class="num reveal"><b>05</b><span>contact</span></div>
+  </div>
+  <div class="pol" style="left:4%;top:34%;rotate:-8deg"><i style="background-image:url('photos/p-about.jpg')"></i></div>
+  <div class="pol" style="left:13%;top:60%;rotate:6deg;animation-delay:-2s"><i style="background-image:url('photos/p-bg-lake.jpg')"></i></div>
+  <div class="pol" style="left:4%;top:74%;rotate:-4deg;animation-delay:-4s"><i style="background-image:url('photos/p-contact.jpg')"></i></div>
+  <div class="pol" style="right:6%;top:20%;rotate:7deg;animation-delay:-1s"><i style="background-image:url('photos/p-bg-moon.jpg')"></i></div>
+  <div class="pol" style="right:14%;top:56%;rotate:-6deg;animation-delay:-3s"><i style="background-image:url('photos/p-bg-street.jpg')"></i></div>
+  <div class="pol" style="right:4%;top:74%;rotate:4deg;animation-delay:-5s"><i style="background-image:url('photos/p-sky.jpg')"></i></div>
+  <div class="talk reveal">
+    <h2>let's <span>talk</span></h2>
+    <p>Open to business analyst, marketing, brand and digital roles in Melbourne. Full working rights in Australia.</p>
+    <div class="btns">
+      <a class="btn f" href="mailto:207chaudharychirag@gmail.com">207chaudharychirag@gmail.com</a>
+      <a class="btn f" href="tel:+61425196399">+61 425 196 399</a>
+      <a class="btn" href="https://www.linkedin.com/in/chirag-singh-292193186" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+      <div class="lantern-box cast">
+        <div class="lb-h">or send me a lantern</div>
+        <input id="lname" maxlength="40" placeholder="your name" autocomplete="name">
+        <textarea id="lmsg" maxlength="400" rows="3" placeholder="write a line: a role, an idea, or just hello"></textarea>
+        <button class="btn f" id="lsend">release the lantern ✦</button>
+        <div class="sent" id="sent"></div>
+        <small>It floats away, then your email app opens with your message addressed to me.</small>
+      </div>
+  </div>
+  <footer><span>© 2026 Chirag Singh · Melbourne</span><span>made with a lamp on ✦</span></footer>
+</section>
 
-    <!-- Skills Section -->
-    <section class="section skills" id="skills">
-        <div class="container">
-            <div class="section-label">05 &mdash; Skills &amp; Interests</div>
-            <h2 class="section-title">What I Bring</h2>
-            <div class="skills-grid">
-                <div class="skill-category">
-                    <div class="skill-icon-wrap">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="24" height="24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
-                    </div>
-                    <h3>Strategic</h3>
-                    <ul>
-                        <li>Marketing &amp; Brand Strategy</li>
-                        <li>Customer Experience</li>
-                        <li>Business Model Innovation</li>
-                        <li>Market &amp; Competitive Analysis</li>
-                    </ul>
-                </div>
-                <div class="skill-category">
-                    <div class="skill-icon-wrap">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="24" height="24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
-                    </div>
-                    <h3>Collaborative</h3>
-                    <ul>
-                        <li>Project Coordination</li>
-                        <li>Stakeholder Engagement</li>
-                        <li>Cross-functional Teamwork</li>
-                        <li>Client-facing Communication</li>
-                    </ul>
-                </div>
-                <div class="skill-category">
-                    <div class="skill-icon-wrap">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="24" height="24"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
-                    </div>
-                    <h3>Analytical</h3>
-                    <ul>
-                        <li>Business Analytics</li>
-                        <li>Data Modelling &amp; Interpretation</li>
-                        <li>Tableau</li>
-                        <li>Quantitative Analysis</li>
-                    </ul>
-                </div>
-                <div class="skill-category">
-                    <div class="skill-icon-wrap">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="24" height="24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
-                    </div>
-                    <h3>Communication</h3>
-                    <ul>
-                        <li>Business Writing &amp; Reporting</li>
-                        <li>Presentation &amp; Storytelling</li>
-                        <li>Design Thinking</li>
-                        <li>Personal Branding</li>
-                    </ul>
-                </div>
-            </div>
-            <div class="interests-section">
-                <h3 class="interests-heading">What Drives Me</h3>
-                <div class="interests-grid">
-                    <div class="interest-item"><span class="interest-icon">&diams;</span><span>Marketing &amp; Brand</span></div>
-                    <div class="interest-item"><span class="interest-icon">&diams;</span><span>Consumer Behaviour</span></div>
-                    <div class="interest-item"><span class="interest-icon">&diams;</span><span>Digital Innovation</span></div>
-                    <div class="interest-item"><span class="interest-icon">&diams;</span><span>Storytelling</span></div>
-                    <div class="interest-item"><span class="interest-icon">&diams;</span><span>Entrepreneurship</span></div>
-                    <div class="interest-item"><span class="interest-icon">&diams;</span><span>AI in Marketing</span></div>
-                </div>
-            </div>
-        </div>
-    </section>
+<!-- modal -->
+<div class="modal" id="modal"><div class="mbox"><button class="mx" data-close>×</button><div id="mbody"></div></div></div>
+<div class="modal reader" id="reader"><div class="mbox"><button class="mx" data-close>×</button><div id="rbody"></div></div></div>
 
-    <!-- Testimonial / Journey Section -->
-    <section class="section journey-story" id="story">
-        <div class="container">
-            <div class="story-content">
-                <div class="story-quote">
-                    <svg viewBox="0 0 24 24" fill="currentColor" width="40" height="40" opacity="0.15"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
-                    <blockquote>Delhi to Melbourne. English Honours to MBA. Woolworths warehouse floor to boardroom presentations at RMIT. Every chapter has added a new lens &mdash; resilience from operations, creativity from entrepreneurship, and clarity from strategy. But the part I value most isn't on any transcript: the people I've met and the trust I've built along the way. Moving to Melbourne was the best decision I've ever made &mdash; because I started before I felt ready. I believe you can start at any time, and that the only real failure is never starting.</blockquote>
-                    <div class="story-author">
-                        <div class="story-author-line"></div>
-                        <span>Chirag Singh</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+<template id="t-chirag">
+    <h3 class="ptitle">मैं चिराग हूँ</h3>
+    <div class="poem">मैं कौन हूँ!
+चिराग।
+क्या सच में अलादीन का चिराग?
+या जो हर अंधेरे को रोशन कर दे, वो चिराग।
 
-    <!-- Contact Section -->
-    <section class="section contact" id="contact">
-        <div class="container">
-            <div class="section-label">06 &mdash; Get in Touch</div>
-            <div class="contact-content">
-                <h2 class="contact-title">Let's Work<br>Together</h2>
-                <p class="contact-subtitle">I'm actively seeking graduate opportunities in marketing, brand and customer experience, digital strategy, and communications &mdash; roles where a people-first mindset meets business thinking.</p>
-                <div class="contact-grid">
-                    <a href="mailto:207chaudharychirag@gmail.com" class="contact-card">
-                        <div class="contact-card-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="24" height="24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                        </div>
-                        <div>
-                            <span class="contact-card-label">Email</span>
-                            <span class="contact-card-value">207chaudharychirag@gmail.com</span>
-                        </div>
-                    </a>
-                    <a href="tel:+61425196399" class="contact-card">
-                        <div class="contact-card-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="24" height="24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-                        </div>
-                        <div>
-                            <span class="contact-card-label">Phone</span>
-                            <span class="contact-card-value">+61 425 196 399</span>
-                        </div>
-                    </a>
-                    <a href="https://www.linkedin.com/in/chirag-singh-292193186" target="_blank" class="contact-card">
-                        <div class="contact-card-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="24" height="24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-                        </div>
-                        <div>
-                            <span class="contact-card-label">LinkedIn</span>
-                            <span class="contact-card-value">chirag-singh-292193186</span>
-                        </div>
-                    </a>
-                    <div class="contact-card">
-                        <div class="contact-card-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="24" height="24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                        </div>
-                        <div>
-                            <span class="contact-card-label">Location</span>
-                            <span class="contact-card-value">Melbourne, VIC, Australia</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+न वो उदास था, न वो परेशान था,
+बस एक खुश-सा बच्चा,
+जो कभी ना नहीं कह सका।
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container footer-inner">
-            <p>&copy; 2025 Chirag Singh</p>
-            <p>Built with ambition from Melbourne</p>
-            <a href="#hero" class="back-to-top">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M18 15l-6-6-6 6"/></svg>
-            </a>
-        </div>
-    </footer>
+पर मेरी रोशनी का क्या,
+मुझे मेरा चिराग कब मिलेगा।
 
-    <script src="script.js"></script>
+कहाँ गई मेरी खुशी, कहाँ गया मेरा बचपन,
+कहाँ खो गया वो चिराग जिसे मैं वापस पाना चाहता हूँ।
+
+वो चिराग जो खुद के लिए सबसे बड़ा सहारा था,
+रोशनी का ज़रिया था।
+
+पर अंत में मैं खुश हूँ, जैसा हूँ वैसा हूँ।
+मैं चिराग हूँ।
+लोगों के लिए अलादीन का चिराग,
+और खुद के लिए सिर्फ़ चिराग।
+<span class="en">Who am I? Chirag.
+Is it really Aladdin's lamp?
+Or the one that lights up every darkness?
+He wasn't sad, wasn't troubled,
+just a happy child who could never say no.
+But what about my light? When will I find my lamp?
+Where did my happiness go, where did my childhood go,
+where is the lamp I want back?
+The lamp that was my greatest support,
+the source of light for myself.
+But in the end I am happy, as I am.
+I am a lamp.
+For others, Aladdin's lamp,
+and for myself, simply a lamp.</span></div>
+  </template>
+
+  <template id="t-warmth">
+    <h3 class="ptitle">The Warmth That Finds You Unasked</h3>
+    <div class="poem">The warmth that finds you unasked
+is the only kind that stays.
+You can request a hundred kindnesses —
+they arrive polite, and leave on time.
+But the one that comes on its own,
+chosen freely, out of nowhere —
+that one melts something
+you didn't know had frozen.
+Happiness, I've learned,
+rarely knocks where you're waiting.
+It walks in through a door
+you didn't know you'd left open —
+and suddenly, no distance.
+
+Somewhere along the way, it fell silent.
+Not lost in a single day —
+it waned slowly, courteously,
+and I was too consumed with becoming someone
+to notice what had ceased to follow.
+I still laughed at jokes.
+That is how artfully the hollowness hid.
+Then warmth found me — unsummoned.
+Not requested, not earned, not performed for.
+Bestowed, freely, out of nowhere.
+And it thawed something
+I never knew had frozen.
+That was when I understood:
+it was never gone, only entombed —
+awaiting one uninvited kindness
+to beckon it back to the surface.
+Happiness, reclaimed,
+is less like fireworks
+and more like earth beneath my feet.
+The feeling of no distance —
+returned, after an eternity of it.</div>
+  </template>
+
+  <template id="t-five">
+    <h3 class="ptitle">Five Again</h3>
+    <div class="poem">The one we missed yesterday
+will return tomorrow,
+and last forever.
+That day would feel like
+you are five again —
+just happy to be alive.
+Your heart will beat,
+but in ways it never has,
+in ways you didn't think it could.
+Growing up, I realised
+I had lost something.
+And it's been long now.
+Something never meant to fade —
+but it did.</div>
+  </template>
+
+  <template id="t-happy">
+    <h3 class="ptitle">Finding Happiness Again</h3>
+    <div class="poem">I was always the first to reach.
+The one who read the quiet in a room and walked toward it,
+who asked a second time, who stayed past the ending,
+who carried what was never his to carry, because he could.
+To be needed is a species of joy.
+It is simply not the kind that fills.
+So I did not notice mine leaving.
+Nothing came for it. It withdrew
+the way daylight withdraws from a room —
+by degrees, and then entirely —
+and I was so occupied with becoming someone
+that I never once looked up at the dimming.
+I still laughed at the jokes.
+That is the artistry of hollowness.
+I believed it was stationed somewhere ahead of me:
+in the position, the body, the city, the beloved.
+Each arrival lent me a week of brightness
+and returned me, unaltered, to myself.
+It was never a location.
+It inhabits you the way breath does —
+unremarked, because it is everywhere.
+Then someone reached for me.
+Unbidden. Unpurchased.
+Owed to nothing I had ever given.
+Only warmth, freely, out of nowhere —
+and a thing I never knew had frozen
+began to move.
+My heart slowed, and steadied.
+No distance between me and the room.
+No distance between me and my own name.
+No distance between me and the ones I love.
+Five years old again,
+and astonished, plainly, to be alive.
+I had stood like a tree through weather I did not choose
+and called it strength.
+It was not strength. It was waiting.
+And the rain came regardless — unasked,
+as rain comes, indiscriminate,
+never pausing to decide who has deserved it.
+So if you are reading this
+and your own house has gone quiet:
+you are not behind.
+It cannot be earned, and therefore
+it cannot be forfeited.
+It arrives at any ordinary hour,
+through a door you had forgotten to leave open,
+dressed in clothes you will not recognise at first.
+Your one task is to be here when it comes.
+And it does not flare and vanish.
+It stays a while. Or it stays for good.
+This is the secret no one tells you —
+happiness recovered is worth more
+than happiness never lost,
+because only the one who has lived in its absence
+knows the true cost of the silence,
+and guards it now with everything he has.
+I am its keeper.
+No longer its guest.</div>
+  </template>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+
+/* scale stages to width */
+function fit(){ $$('.stagewrap').forEach(w=>{const W=+w.dataset.w,H=+w.dataset.h,st=w.querySelector('.stage');const k=Math.min(1,w.clientWidth/W);st.style.transform=`translateX(-50%) scale(${k})`;w.style.height=(H*k)+'px';}); }
+addEventListener('resize',fit); fit();
+
+/* cursor + glow */
+const cur=$('#cur'),glow=$('#glow');let mx=innerWidth/2,my=innerHeight/2,cx=mx,cy=my;
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;glow.style.setProperty('--mx',mx+'px');glow.style.setProperty('--my',my+'px');});
+(function loop(){cx+=(mx-cx)*.2;cy+=(my-cy)*.2;cur.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(loop)})();
+function label(t){cur.querySelector('span').textContent=t||'';cur.classList.toggle('big',!!t);}
+
+/* progress + nav */
+addEventListener('scroll',()=>{const h=document.documentElement;$('#bar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';},{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){$$('.links a').forEach(a=>a.classList.toggle('on',a.dataset.sec===e.target.id));}}),{rootMargin:'-45% 0px -50% 0px'});
+$$('section.s').forEach(s=>io.observe(s));
+const rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rv.unobserve(e.target);}}),{threshold:.12});
+$$('.reveal').forEach(r=>rv.observe(r));
+
+/* hero: scatter then assemble */
+const hero=$('#hero'),blks=$$('#hero .blk');
+blks.forEach((b,i)=>{const dx=(Math.random()-.5)*900,dy=(Math.random()-.5)*520,r=(Math.random()-.5)*70;b.dataset.s=`translate(${dx}px,${dy}px) rotate(${r}deg)`;b.style.transform=b.dataset.s;b.style.transitionDelay=(i*45)+'ms';});
+let built=false;function build(){if(built)return;built=true;hero.classList.remove('scatter');blks.forEach(b=>b.style.transform='none');setTimeout(()=>blks.forEach(b=>b.style.transitionDelay='0ms'),1400);}
+hero.parentElement.parentElement.addEventListener('pointermove',build,{once:true});setTimeout(build,1600);
+hero.parentElement.parentElement.addEventListener('pointermove',e=>{if(!built)return;const r=hero.getBoundingClientRect();const px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;blks.forEach((b,i)=>{const d=((i%4)+1)*5;b.style.transform=`translate(${-px*d}px,${-py*d}px)`;});});
+$$('#hero .blk[data-go]').forEach(b=>{b.addEventListener('mouseenter',()=>label(b.dataset.label));b.addEventListener('mouseleave',()=>label(''));b.addEventListener('click',()=>{label('');document.getElementById(b.dataset.go).scrollIntoView({behavior:'smooth'});});});
+
+/* lanyard: swing + flip */
+const sw=$('#swing');let ang=0,vel=0,drag=false,sx=0,moved=0,base=0;
+sw.addEventListener('pointerdown',e=>{drag=true;sx=e.clientX;base=ang;moved=0;sw.setPointerCapture(e.pointerId);sw.style.cursor='grabbing';});
+sw.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-sx;moved=Math.max(moved,Math.abs(dx));ang=Math.max(-40,Math.min(40,base+dx/5));vel=0;});
+sw.addEventListener('pointerup',()=>{drag=false;sw.style.cursor='grab';if(moved<5){sw.classList.toggle('flip');vel+=6;}});
+sw.addEventListener('mouseenter',()=>label('swing me'));sw.addEventListener('mouseleave',()=>label(''));
+(function phys(){if(!drag){vel+=-ang*.02;vel*=.97;ang+=vel;}sw.style.transform=`rotate(${ang}deg)`;requestAnimationFrame(phys)})();
+setTimeout(()=>{vel=4},900);
+
+/* desk data */
+const D={
+ projects:{n:1,chip:'MBA consulting',k:'01 · CONSULTING PROJECTS',t:'4 projects',s:'real organisations, real problems',
+  body:`<div class="proj"><em>01</em><div><b>Life Saving Victoria</b><small>Digital transformation strategy</small><p>Led a 5-person team to analyse pain points and propose a multi-phase roadmap across customer experience, technology and operations. Presented to senior stakeholders.</p></div></div>
+  <div class="proj"><em>02</em><div><b>Cargill</b><small>AI-enabled supply chain consulting</small><p>Stakeholder mapping and governance assessment for a global agribusiness, with recommendations for AI in forecasting and waste reduction.</p></div></div>
+  <div class="proj"><em>03</em><div><b>RMIT MBA: Product Innovation</b><small>Primary research · 30+ students</small><p>Reframed the MBA as a digital product, benchmarked 8 competitor programs and proposed an AI feature roadmap.</p></div></div>
+  <div class="proj"><em>04</em><div><b>RMIT MBA: Ventures</b><small>Digital entrepreneurship</small><p>Developed two digital business concepts to pitch-ready stage, with lean models, market sizing and competitor analysis.</p></div></div>`},
+ data:{n:2,chip:'data & simulations',k:'02 · DATA & ANALYTICS',t:'Deloitte & Goldman Sachs',s:'Forage job simulations · 2025',
+  body:`<p>Two job simulations that put my analytics to work on real-style briefs.</p><div class="proj"><em>◐</em><div><b>Deloitte &amp; Goldman Sachs</b><small>Forage job simulations · 2025</small><p>Data modelling, Tableau, risk analysis and critical thinking.</p></div></div><div class="proj"><em>✦</em><div><b>How I use it</b><small>Analytics + storytelling</small><p>I connect the analyst's numbers to the marketer's story, so the recommendation is right and easy to act on.</p></div></div>`},
+ brand:{n:3,chip:'brand & events',k:'03 · BRAND EXPERIENCE',t:'Hyundai & HP',s:'New Delhi · 2019 – 2021',
+  body:`<div class="proj"><em>03</em><div><b>Hyundai Motor India &amp; HP Premium Laptops</b><small>Brand experience · New Delhi · 2019 – 2021</small><p>On-ground activations and event marketing at India's busiest airport, putting brands in front of thousands of travellers a day.</p></div></div>`},
+ ops:{n:4,chip:'operations',k:'04 · OPERATIONS',t:'Warehouse to doorstep',s:'Woolworths & Linfox · Melbourne',
+  body:`<div class="proj"><em>01</em><div><b>Woolworths Group</b><small>Online Team Member · 2024 – present</small><p>Picking and fulfilling 200+ orders a day at 98%+ accuracy.</p></div></div><div class="proj"><em>02</em><div><b>Linfox</b><small>Warehouse Associate · Melbourne · 2024 – 2025</small><p>Supply chain operations on the warehouse floor: the same problems I later studied in the Cargill project.</p></div></div>`},
+ edu:{n:5,chip:'education',k:'05 · EDUCATION',t:'MBA, completed',s:'RMIT University · Melbourne',
+  body:`<div class="proj"><em>01</em><div><b>MBA, RMIT University</b><small>Melbourne · 2024 – 2026 · Completed</small><p>Strategy, leadership and digital transformation.</p></div></div><div class="proj"><em>02</em><div><b>BA (Honours) English</b><small>GGSIPU · Delhi · 2018 – 2022</small><p>Critical analysis, communication and turning complex ideas into clear stories.</p></div></div>`},
+ poems:{n:6,chip:'poems',k:'06 · POEMS',t:'Written under a lamp',s:'four poems · tap to read',go:'poems'},
+ contact:{n:7,chip:'say hi',k:'07 · CONTACT',t:"Let's talk",s:'email · phone · LinkedIn',go:'contact'}
+};
+const peek=$('#peek'),desk=$('#desk');
+function openK(k){const d=D[k];if(d.go){document.getElementById(d.go).scrollIntoView({behavior:'smooth'});return;}
+  $('#mbody').innerHTML=`<div class="k">${d.k}</div><h3>${d.t}</h3>${d.body}`;$('#modal').classList.add('on');}
+function showPeek(k,el){const d=D[k];peek.querySelector('small').textContent=d.k;peek.querySelector('b').textContent=d.t;peek.querySelector('span').textContent=d.s+' · click to open';
+  const dr=desk.getBoundingClientRect(),r=el.getBoundingClientRect(),sc=dr.width/1200;let x=(r.left+r.width/2-dr.left)/sc-125,y=(r.top-dr.top)/sc-140;
+  x=Math.max(10,Math.min(940,x));if(y<10)y=(r.bottom-dr.top)/sc+12;peek.style.left=x+'px';peek.style.top=y+'px';peek.classList.add('on');}
+$$('#desk [data-k]').forEach(el=>{const k=el.dataset.k;el.addEventListener('mouseenter',()=>{showPeek(k,el);label('peek');});el.addEventListener('mouseleave',()=>{peek.classList.remove('on');label('');});el.addEventListener('click',()=>{peek.classList.remove('on');label('');openK(k);});});
+$('#legend').innerHTML=Object.entries(D).map(([k,d])=>`<button data-open="${k}"><i>${d.n}</i>${d.chip}</button>`).join('');
+$$('#legend button').forEach(b=>b.addEventListener('click',()=>openK(b.dataset.open)));
+$$('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m||e.target.hasAttribute('data-close'))m.classList.remove('on');}));
+addEventListener('keydown',e=>{if(e.key==='Escape')$$('.modal').forEach(m=>m.classList.remove('on'));});
+$('#cord').addEventListener('click',()=>desk.classList.toggle('off'));
+$('#cord').addEventListener('mouseenter',()=>label('pull'));$('#cord').addEventListener('mouseleave',()=>label(''));
+
+/* monitor slides */
+const slides=[['01 · CONSULTING','Life Saving Victoria','digital transformation strategy','photos/p-bg-lake.jpg'],['02 · CONSULTING','Cargill','AI-enabled supply chain','photos/p-sky.jpg'],['03 · INNOVATION','RMIT MBA: Product','AI feature roadmap','photos/p-about-hero.jpg'],['04 · VENTURES','RMIT MBA: Ventures','two pitch-ready concepts','photos/p-bg-street.jpg']];
+$('#screen').innerHTML=slides.map((s,i)=>`<div class="slide${i?'':' on'}" style="--im:url('${s[3]}')"><small>${s[0]}</small><b>${s[1]}</b><span>${s[2]}</span></div>`).join('');
+let si=0;setInterval(()=>{const ss=$$('#screen .slide');ss[si].classList.remove('on');si=(si+1)%ss.length;ss[si].classList.add('on');},2600);
+
+/* live calendar + clock */
+const now=new Date(),Y=now.getFullYear(),M=now.getMonth();
+const mn=now.toLocaleString('en-AU',{month:'long'}).toUpperCase();
+let g='<header>'+mn+' '+Y+'</header><div class="g">'+['S','M','T','W','T','F','S'].map(d=>`<span class="d">${d}</span>`).join('');
+const first=new Date(Y,M,1).getDay(),days=new Date(Y,M+1,0).getDate();for(let i=0;i<first;i++)g+='<span></span>';
+for(let d=1;d<=days;d++)g+=`<span class="${d===now.getDate()?'t':''}">${d}</span>`;$('#cal').innerHTML=g+'</div>';
+$('#ticks').innerHTML=Array.from({length:12},(_,i)=>`<line x1="50" y1="8" x2="50" y2="${i%3?13:16}" transform="rotate(${i*30} 50 50)"/>`).join('');
+function tick(){const t=new Date(),s=t.getSeconds(),m=t.getMinutes()+s/60,h=(t.getHours()%12)+m/60;
+  $('#sh').setAttribute('transform',`rotate(${s*6} 50 50)`);$('#mh').setAttribute('transform',`rotate(${m*6} 50 50)`);$('#hh').setAttribute('transform',`rotate(${h*30} 50 50)`);
+  $('#clk').textContent=t.toLocaleTimeString('en-AU',{hour:'2-digit',minute:'2-digit',hour12:false});}
+tick();setInterval(tick,1000);
+
+/* poems */
+$$('.pn').forEach(c=>{c.addEventListener('mouseenter',()=>label('read'));c.addEventListener('mouseleave',()=>label(''));c.addEventListener('click',()=>{label('');const t=document.getElementById('t-'+c.dataset.poem);$('#rbody').innerHTML='';$('#rbody').appendChild(t.content.cloneNode(true));
+  const po=$('#rbody .poem');if(po){const Ls=[];po.childNodes.forEach(n=>{if(n.nodeType===3){n.textContent.split('\n').forEach(x=>Ls.push({t:x}))}else Ls.push({el:n})});
+    while(Ls.length&&Ls[0].t!==undefined&&!Ls[0].t.trim())Ls.shift();while(Ls.length&&Ls[Ls.length-1].t!==undefined&&!Ls[Ls.length-1].t.trim())Ls.pop();
+    po.innerHTML='';po.style.whiteSpace='normal';Ls.forEach((l,q)=>{const sp=l.el||document.createElement('span');if(!l.el)sp.textContent=l.t.trim()?l.t:'\u00a0';sp.classList.add('ln');sp.style.animationDelay=(0.25+q*0.11)+'s';po.appendChild(sp);});}
+  $('#reader').classList.add('on');$('#reader .mbox').scrollTop=0;});});
+
+/* contact polaroids parallax */
+const pols=$$('.pol');addEventListener('pointermove',e=>{const px=e.clientX/innerWidth-.5,py=e.clientY/innerHeight-.5;pols.forEach((p,i)=>{const d=(i%3+1)*8;p.style.transform=`translate(${px*d}px,${py*d}px)`;});});
+$$('.btn').forEach(b=>{b.addEventListener('mouseenter',()=>label(''));});
+
+/* sparks */
+const ecv=$('#embers'),ectx=ecv.getContext('2d');let P=[];
+function size(){ecv.width=innerWidth*devicePixelRatio;ecv.height=innerHeight*devicePixelRatio;ectx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);}addEventListener('resize',size);size();
+function burst(x,y,n){for(let q=0;q<n;q++)P.push({x,y,vx:(Math.random()-.5)*3,vy:-Math.random()*3-1,l:1,s:Math.random()*2.2+.8});}
+(function ember(){ectx.clearRect(0,0,innerWidth,innerHeight);P=P.filter(p=>p.l>0);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy*=.99;p.l-=.015;ectx.beginPath();ectx.arc(p.x,p.y,p.s,0,7);ectx.fillStyle=`rgba(255,${170+Math.floor(60*p.l)},90,${p.l*.85})`;ectx.fill();});requestAnimationFrame(ember);})();
+
+/* ===== hobbies: race replay ===== */
+const rroad=$('#rdone'),RL=rroad.getTotalLength(),rdot=$('#rdot'),rs=$('#rslide');rroad.style.strokeDasharray=RL;
+const TOT=6995,KM=21.0975;
+$('#rkm').innerHTML=[0,5,10,15,21.1].map(k=>{const pt=rroad.getPointAtLength(RL*Math.min(1,k/KM));return `<g transform="translate(${pt.x} ${pt.y})"><circle r="4" fill="#4a3527"/><text y="-14" text-anchor="middle" font-family="Manrope" font-weight="800" font-size="11" fill="#8a7a68">${k===21.1?'FINISH':k+' km'}</text></g>`}).join('');
+function race(v){const f=v/1000,pt=rroad.getPointAtLength(RL*f);rdot.setAttribute('transform',`translate(${pt.x} ${pt.y})`);rroad.style.strokeDashoffset=RL*(1-f);
+  $('#rkmv').textContent=(KM*f).toFixed(1)+' km';const t=Math.round(TOT*f),h=Math.floor(t/3600),m=Math.floor(t%3600/60),sc=t%60;
+  $('#rtime').textContent=`${h}:${String(m).padStart(2,'0')}:${String(sc).padStart(2,'0')}`;
+  const hn=$('#rhint');if(v>=1000){hn.textContent='✦ finished · 1:56:35 · my first half marathon';hn.classList.add('fin');}else{hn.textContent='drag the runner to replay my first half ↔';hn.classList.remove('fin');}}
+rs.addEventListener('input',()=>race(+rs.value));race(0);
+let raced=false;new IntersectionObserver(es=>{if(es[0].isIntersecting&&!raced){raced=true;let v=0;const st=performance.now();(function go(t){v=Math.min(1000,(t-st)/4.5);rs.value=v;race(v);if(v<1000)requestAnimationFrame(go);else{const w=rdot.getBoundingClientRect();burst(w.left+w.width/2,w.top+w.height/2,26);}})(st);}},{threshold:.6}).observe($('.race'));
+/* ===== hobbies: develop the photos ===== */
+const films=$$('.film');function dev(f){if(f.classList.contains('dev'))return;f.classList.add('dev');const n=films.filter(x=>x.classList.contains('dev')).length;
+  $('#devc').textContent=n===films.length?'all '+n+' developed ✦':`${n} of ${films.length} developed`;}
+films.forEach(f=>{f.addEventListener('pointerenter',()=>dev(f));f.addEventListener('click',()=>dev(f));});
+$('#devall').addEventListener('click',()=>films.forEach((f,k)=>setTimeout(()=>dev(f),k*120)));
+/* ===== hobbies: lift the lid ===== */
+$('#cloche').addEventListener('click',()=>{const c=$('#cloche');c.classList.toggle('open');if(c.classList.contains('open')){const r=c.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height*.5,14);}});
+/* ===== hobbies: paint the canvas back in ===== */
+const easel=$('#easel'),pcv=$('#pcv'),pg2=pcv.getContext('2d');let painted=false,lastP=null,pchk=0;
+function paintSize(){const r=pcv.getBoundingClientRect();if(!r.width)return;pcv.width=r.width*devicePixelRatio;pcv.height=r.height*devicePixelRatio;pg2.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+  if(painted)return;pg2.globalCompositeOperation='source-over';pg2.fillStyle='#fbf6ec';pg2.fillRect(0,0,r.width,r.height);
+  for(let i=0;i<1400;i++){pg2.fillStyle=`rgba(${200+Math.random()*30|0},${185+Math.random()*30|0},${160+Math.random()*30|0},.08)`;pg2.fillRect(Math.random()*r.width,Math.random()*r.height,2,2);}}
+const paintIO=new IntersectionObserver(es=>{if(es[0].isIntersecting){paintSize();paintIO.disconnect();}});paintIO.observe(easel);
+addEventListener('resize',()=>{if(!painted&&!easel.classList.contains('started'))paintSize();});
+function stroke(x,y){pg2.globalCompositeOperation='destination-out';const g=pg2.createRadialGradient(x,y,0,x,y,46);g.addColorStop(0,'rgba(0,0,0,.95)');g.addColorStop(.6,'rgba(0,0,0,.5)');g.addColorStop(1,'rgba(0,0,0,0)');pg2.fillStyle=g;pg2.beginPath();pg2.arc(x,y,46,0,7);pg2.fill();}
+function brush(e){if(painted)return;const r=pcv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;easel.classList.add('started');
+  if(lastP){const dx=x-lastP[0],dy=y-lastP[1],n=Math.max(1,Math.hypot(dx,dy)/12|0);for(let k=1;k<=n;k++)stroke(lastP[0]+dx*k/n,lastP[1]+dy*k/n);}else stroke(x,y);lastP=[x,y];
+  if(++pchk%12===0){const d=pg2.getImageData(0,0,pcv.width,pcv.height).data;let c=0,t=0;for(let i=3;i<d.length;i+=160){t++;if(d[i]<40)c++;}if(c/t>.55)finishPaint();}}
+function finishPaint(){if(painted)return;painted=true;easel.classList.add('done','started');const r=easel.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,30);}
+easel.addEventListener('pointermove',brush);easel.addEventListener('pointerleave',()=>lastP=null);
+easel.addEventListener('pointerdown',e=>{lastP=null;brush(e);});
+$('#paintall').addEventListener('click',finishPaint);
+/* ===== lantern ===== */
+$('#lsend').addEventListener('click',()=>{const ta=$('#lmsg'),msg=ta.value.trim(),nm=$('#lname').value.trim();
+  if(!msg){ta.classList.remove('shake');void ta.offsetWidth;ta.classList.add('shake');ta.focus();return;}
+  const b=$('#lsend').getBoundingClientRect(),L=document.createElement('div');L.className='lan';L.style.left=(b.left+b.width/2)+'px';L.style.top=(b.top-40)+'px';
+  L.innerHTML='<svg viewBox="0 0 96 128"><circle cx="48" cy="64" r="64" fill="url(#gHalo)"/><path d="M26 22 Q48 10 70 22 L78 98 Q48 112 18 98Z" fill="url(#lanG)"/><g stroke="#c9772b" stroke-opacity=".45" fill="none"><path d="M37 17 L33 104"/><path d="M48 14 L48 108"/><path d="M59 17 L63 104"/></g><rect x="30" y="14" width="36" height="7" rx="3" fill="#8a4a22"/><rect x="24" y="100" width="48" height="6" rx="3" fill="#8a4a22"/><g transform="translate(48 96) scale(.32)"><use href="#flame"/></g></svg>';
+  document.body.appendChild(L);burst(b.left+b.width/2,b.top,24);$('#sent').textContent='Your lantern is on its way…';
+  const href='mailto:207chaudharychirag@gmail.com?subject='+encodeURIComponent('A lantern from '+(nm||'a visitor'))+'&body='+encodeURIComponent(msg+(nm?'\n\n— '+nm:''));
+  setTimeout(()=>{location.href=href;$('#sent').textContent='Lantern released ✦ your email app should open with your message.';},2600);setTimeout(()=>L.remove(),3800);});
+})();
+</script>
 </body>
 </html>
